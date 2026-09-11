@@ -253,6 +253,24 @@
 	color: var(--owc-burgundy);
 }
 
+.owc-neuropathy-page .owc-neuro-book-clinic-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.owc-neuropathy-page .owc-neuro-book-clinic-primary {
+	display: inline-block;
+	background: var(--owc-cta-bg);
+	color: var(--owc-burgundy);
+	border-radius: 999px;
+	padding: 2px 9px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
 .owc-neuropathy-page .owc-neuro-book-chevron--sm {
 	flex: none;
 	transform: translateY(-2px) rotate(45deg);
@@ -572,7 +590,8 @@
 	margin: 24px 0 0;
 }
 
-.owc-neuropathy-page .owc-neuro-approach-cards > .owc-neuro-card {
+.owc-neuropathy-page .owc-neuro-approach-cards > .owc-neuro-card,
+.owc-neuropathy-page .owc-neuro-protocol-cards > .owc-neuro-card {
 	flex: 1 1 210px;
 	background: #ffffff;
 	border-radius: 14px;
@@ -601,6 +620,12 @@
 	object-fit: cover;
 }
 
+/* Crop from the top instead of centring — the default centre crop cuts
+   heads off photos where the subject/equipment sits high in the frame. */
+.owc-neuropathy-page .owc-neuro-img-top {
+	object-position: top;
+}
+
 .owc-neuropathy-page .owc-neuro-card-body {
 	padding: 16px 18px 20px;
 }
@@ -611,46 +636,28 @@
 	margin: 0;
 }
 
-/* --- personalized approach: core treatments (top) + complementary ----- */
-/* Two full-width stacked blocks: the new core in-clinic treatments (still
-   a photo/copy scaffold — dashed cards + the draft badge flag that until
-   the Marlborough visit fills in real detail) sit above the existing
-   complementary-therapies cards, each block a matching 4-up row. */
+/* --- personalized approach: treatment protocol (6-up card grid) ------- */
+/* Same card look as elsewhere on the page, just a dedicated wrapper so the
+   6 treatments lay out 3-up (desktop) / 2-up / 1-up independently of the
+   4-up owc-neuro-approach-cards grid used on other sections/pages. */
 
-.owc-neuropathy-page .owc-neuro-approach-core {
-	margin-top: 32px;
+.owc-neuropathy-page .owc-neuro-protocol-cards {
+	display: flex;
+	flex-wrap: wrap !important;
+	gap: 14px;
+	margin: 20px 0 0;
 }
 
-.owc-neuropathy-page .owc-neuro-approach-existing {
-	margin-top: 48px;
+.owc-neuropathy-page .owc-neuro-protocol-cards > .owc-neuro-card {
+	flex: 1 1 calc(33.333% - 10px);
 }
 
-.owc-neuropathy-page .owc-neuro-draft-badge {
-	display: inline-block;
-	background: #fff3cd;
-	color: #7a5b00;
-	border: 1px solid #f2d98a;
-	border-radius: 999px;
-	padding: 4px 12px;
-	font-size: 12px;
-	font-weight: 700;
-	letter-spacing: 0.02em;
-	text-transform: uppercase;
-	margin: 0 0 12px;
+.owc-neuropathy-page .owc-neuro-protocol-cards .owc-neuro-card-body {
+	padding: 14px 16px 16px;
 }
 
-.owc-neuropathy-page .owc-neuro-card--draft {
-	box-shadow: none;
-	border: 1.5px dashed #cbadbf;
-}
-
-.owc-neuropathy-page .owc-neuro-card--draft .owc-neuro-card-img {
-	background: repeating-linear-gradient(45deg, #f7f0f5, #f7f0f5 10px, #f1e4ec 10px, #f1e4ec 20px);
-}
-
-.owc-neuropathy-page .owc-neuro-card--draft .owc-neuro-card-body p {
-	font-style: italic;
-	color: var(--owc-text-soft);
+.owc-neuropathy-page .owc-neuro-protocol-cards .owc-neuro-card-body .owc-neuro-h4 {
+	margin: 0 0 6px;
 }
 
 /* --- goals + final CTA --------------------------------------- */
@@ -710,9 +717,10 @@
    Responsive
    ========================================================================== */
 
-/* Tablet: 2x2 treatment cards */
+/* Tablet: 2-up treatment cards */
 @media (max-width: 1000px) {
-	.owc-neuropathy-page .owc-neuro-approach-cards > .owc-neuro-card {
+	.owc-neuropathy-page .owc-neuro-approach-cards > .owc-neuro-card,
+	.owc-neuropathy-page .owc-neuro-protocol-cards > .owc-neuro-card {
 		flex: 1 1 calc(50% - 10px);
 	}
 }
@@ -810,7 +818,8 @@
 
 /* One treatment card per row on narrow mobile */
 @media (max-width: 600px) {
-	.owc-neuropathy-page .owc-neuro-approach-cards > .owc-neuro-card {
+	.owc-neuropathy-page .owc-neuro-approach-cards > .owc-neuro-card,
+	.owc-neuropathy-page .owc-neuro-protocol-cards > .owc-neuro-card {
 		flex: 1 1 100%;
 	}
 
