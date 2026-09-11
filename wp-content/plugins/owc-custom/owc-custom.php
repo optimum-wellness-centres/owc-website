@@ -15,4 +15,5 @@ require_once __DIR__ . '/includes/taxonomy-practitioner-role.php';
 require_once __DIR__ . '/includes/meta-location.php';
 require_once __DIR__ . '/includes/meta-practitioner.php';
 require_once __DIR__ . '/includes/divi-integration.php';
+require_once __DIR__ . '/includes/neuropathy-page.php';
 require_once __DIR__ . '/includes/modality-sync/bootstrap.php';
