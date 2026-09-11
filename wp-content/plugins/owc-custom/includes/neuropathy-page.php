@@ -143,10 +143,10 @@ add_shortcode( 'owc_book_by_phone', 'owc_book_by_phone_shortcode' );
  * block pattern and the one-time page seed use exactly the same source.
  *
  * Photos are wired to the real files in owc-child/images/ (hero, causes,
- * and the four "personalized approach" service cards). The new core
- * in-clinic treatment cards (laser / vibration plate / foot baths) are
- * still a scaffold — icon-only, no photos yet — pending real detail from
- * the Marlborough clinic.
+ * and the four "complementary therapies" cards). The new "core in-clinic
+ * treatments" cards (laser / vibration plate / foot baths / additional)
+ * are still a scaffold — using the neutral "replace me" placeholder graphic
+ * until real photos come in from the Marlborough clinic.
  */
 function owc_neuropathy_block_markup() {
 	$phone_display = '403-555-0100';
@@ -161,6 +161,10 @@ function owc_neuropathy_block_markup() {
 	$img_acupuncture  = esc_url( $theme_images . 'neuro-card-accupuncture.jpeg' );
 	$img_manual       = esc_url( $theme_images . 'neuro-card-manual.jpeg' );
 	$img_massage      = esc_url( $theme_images . 'neuro-card-massage.jpeg' );
+
+	// Neutral "replace me" graphic for the core in-clinic treatment cards,
+	// which don't have real photos yet.
+	$ph = esc_url( $theme_images . 'neuro-placeholder.svg' );
 
 	$b = <<<HTML
 <!-- wp:group {"tagName":"div","className":"owc-neuropathy-page","layout":{"type":"default"}} -->
@@ -350,104 +354,103 @@ function owc_neuropathy_block_markup() {
 <section class="wp-block-group owc-neuro-fullbleed owc-neuro-approach">
 <!-- wp:group {"tagName":"div","className":"owc-neuro-container","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-container">
-<!-- wp:columns {"className":"owc-neuro-approach-split"} -->
-<div class="wp-block-columns owc-neuro-approach-split">
-
-<!-- wp:column {"width":"50%","className":"owc-neuro-approach-core"} -->
-<div class="wp-block-column owc-neuro-approach-core" style="flex-basis:50%">
-<!-- wp:paragraph {"className":"owc-neuro-draft-badge"} -->
-<p class="owc-neuro-draft-badge">Draft &mdash; details pending Marlborough visit</p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"className":"owc-neuro-h2"} -->
-<h2 class="wp-block-heading owc-neuro-h2">Core In-Clinic Neuropathy Treatments</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Alongside your broader care plan, our neuropathy program is built around dedicated in-clinic treatments &mdash; including equipment and protocols adopted from the clinic as we bring his clinic into Optimum Wellness Centres. Outline below, full detail to follow:</p>
-<!-- /wp:paragraph -->
-<!-- wp:group {"tagName":"div","className":"owc-neuro-approach-core-cards","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-approach-core-cards">
-
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card">
-<!-- wp:paragraph {"className":"owc-neuro-scaffold-card-icon"} -->
-<p class="owc-neuro-scaffold-card-icon"><i class="fa-solid fa-wave-square" aria-hidden="true"></i></p>
-<!-- /wp:paragraph -->
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card-body","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card-body">
-<!-- wp:heading {"level":3,"className":"owc-neuro-h4"} -->
-<h3 class="wp-block-heading owc-neuro-h4">Laser Therapy</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Low-level laser therapy to help reduce nerve pain and support tissue healing. <em>Protocol/details TBD.</em></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card">
-<!-- wp:paragraph {"className":"owc-neuro-scaffold-card-icon"} -->
-<p class="owc-neuro-scaffold-card-icon"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i></p>
-<!-- /wp:paragraph -->
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card-body","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card-body">
-<!-- wp:heading {"level":3,"className":"owc-neuro-h4"} -->
-<h3 class="wp-block-heading owc-neuro-h4">Vibration Plate Therapy</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Whole-body vibration platform used to help improve circulation, balance and nerve sensation. <em>Protocol/details TBD.</em></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card">
-<!-- wp:paragraph {"className":"owc-neuro-scaffold-card-icon"} -->
-<p class="owc-neuro-scaffold-card-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></p>
-<!-- /wp:paragraph -->
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card-body","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card-body">
-<!-- wp:heading {"level":3,"className":"owc-neuro-h4"} -->
-<h3 class="wp-block-heading owc-neuro-h4">Contrast Foot Baths</h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p>Electrolyte-solution foot baths used to help stimulate nerve function. <em>Protocol/details TBD.</em></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card owc-neuro-scaffold-card--more","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card owc-neuro-scaffold-card--more">
-<!-- wp:paragraph {"className":"owc-neuro-scaffold-card-icon"} -->
-<p class="owc-neuro-scaffold-card-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></p>
-<!-- /wp:paragraph -->
-<!-- wp:group {"tagName":"div","className":"owc-neuro-scaffold-card-body","layout":{"type":"default"}} -->
-<div class="wp-block-group owc-neuro-scaffold-card-body">
-<!-- wp:paragraph -->
-<p>Additional treatments/equipment from the clinic &mdash; to be added once confirmed.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:group -->
-
-</div>
-<!-- /wp:group -->
-</div>
-<!-- /wp:column -->
-
-<!-- wp:column {"width":"50%","className":"owc-neuro-approach-existing"} -->
-<div class="wp-block-column owc-neuro-approach-existing" style="flex-basis:50%">
 <!-- wp:heading {"className":"owc-neuro-h2"} -->
 <h2 class="wp-block-heading owc-neuro-h2">A Personalized Approach to Neuropathy Care</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>There isn&#8217;t a one-size-fits-all approach to managing neuropathy. Depending on your individual needs, your care plan may incorporate services such as:</p>
+<p>There isn&#8217;t a one-size-fits-all approach to managing neuropathy. Your care plan will be built around dedicated treatments, and depending on your individual needs, can incorporate a variety of other services.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"tagName":"div","className":"owc-neuro-approach-core","layout":{"type":"default"}} -->
+<div class="wp-block-group owc-neuro-approach-core">
+<!-- wp:paragraph {"className":"owc-neuro-draft-badge"} -->
+<p class="owc-neuro-draft-badge">Draft: details pending Marlborough visit</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"className":"owc-neuro-h3"} -->
+<h3 class="wp-block-heading owc-neuro-h3">Core In-Clinic Treatments</h3>
+<!-- /wp:heading -->
+<!-- wp:columns {"className":"owc-neuro-approach-cards"} -->
+<div class="wp-block-columns owc-neuro-approach-cards">
+<!-- wp:column {"className":"owc-neuro-card owc-neuro-card--draft"} -->
+<div class="wp-block-column owc-neuro-card owc-neuro-card--draft">
+<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$ph}" alt="Placeholder: photo of laser therapy treatment to be added" /></figure>
+<!-- /wp:image -->
+<!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
+<div class="wp-block-group owc-neuro-card-body">
+<!-- wp:heading {"level":3,"className":"owc-neuro-h4"} -->
+<h3 class="wp-block-heading owc-neuro-h4">Laser Therapy</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Low-level laser therapy used to help reduce nerve pain and support tissue healing.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"owc-neuro-card owc-neuro-card--draft"} -->
+<div class="wp-block-column owc-neuro-card owc-neuro-card--draft">
+<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$ph}" alt="Placeholder: photo of vibration plate therapy to be added" /></figure>
+<!-- /wp:image -->
+<!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
+<div class="wp-block-group owc-neuro-card-body">
+<!-- wp:heading {"level":3,"className":"owc-neuro-h4"} -->
+<h3 class="wp-block-heading owc-neuro-h4">Vibration Plate Therapy</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Whole-body vibration platform used to help improve circulation, balance and nerve sensation.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"owc-neuro-card owc-neuro-card--draft"} -->
+<div class="wp-block-column owc-neuro-card owc-neuro-card--draft">
+<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$ph}" alt="Placeholder: photo of contrast foot bath treatment to be added" /></figure>
+<!-- /wp:image -->
+<!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
+<div class="wp-block-group owc-neuro-card-body">
+<!-- wp:heading {"level":3,"className":"owc-neuro-h4"} -->
+<h3 class="wp-block-heading owc-neuro-h4">Contrast Foot Baths</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Electrolyte-solution foot baths used to help stimulate nerve function.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"owc-neuro-card owc-neuro-card--draft"} -->
+<div class="wp-block-column owc-neuro-card owc-neuro-card--draft">
+<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$ph}" alt="Placeholder: photo of additional in-clinic equipment to be added" /></figure>
+<!-- /wp:image -->
+<!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
+<div class="wp-block-group owc-neuro-card-body">
+<!-- wp:heading {"level":3,"className":"owc-neuro-h4"} -->
+<h3 class="wp-block-heading owc-neuro-h4">Additional Modalities</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Further in-clinic equipment and protocols from the clinic, to be confirmed.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"div","className":"owc-neuro-approach-existing","layout":{"type":"default"}} -->
+<div class="wp-block-group owc-neuro-approach-existing">
+<!-- wp:heading {"level":3,"className":"owc-neuro-h3"} -->
+<h3 class="wp-block-heading owc-neuro-h3">Complementary Therapies</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Depending on your individual needs, your care plan may also incorporate:</p>
 <!-- /wp:paragraph -->
 <!-- wp:columns {"className":"owc-neuro-approach-cards"} -->
 <div class="wp-block-columns owc-neuro-approach-cards">
@@ -525,10 +528,7 @@ function owc_neuropathy_block_markup() {
 <p class="owc-neuro-fineprint">Your recommended treatment will depend on your individual assessment. When necessary, we may also recommend that you speak with your family doctor or another healthcare provider for further medical investigation.</p>
 <!-- /wp:paragraph -->
 </div>
-<!-- /wp:column -->
-
-</div>
-<!-- /wp:columns -->
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </section>
@@ -622,7 +622,7 @@ function owc_register_neuropathy_pattern() {
 	register_block_pattern(
 		'owc/neuropathy-page',
 		array(
-			'title'       => __( 'OWC — Neuropathy Treatment page', 'owc-custom' ),
+			'title'       => __( 'OWC - Neuropathy Treatment page', 'owc-custom' ),
 			'description' => __( 'Full layout for the Neuropathy Treatment landing page as editable core blocks. Add your photos to the empty image blocks.', 'owc-custom' ),
 			'categories'  => array( 'owc' ),
 			'keywords'    => array( 'neuropathy', 'landing', 'service', 'owc' ),
