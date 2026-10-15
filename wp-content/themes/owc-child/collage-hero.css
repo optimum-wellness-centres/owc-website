@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Shared collage hero (see includes/collage-hero.php): Careers (page 44) and
+   Our Team (page 37). A justified contact sheet of photos — every tile gets
+   flex-grow = its aspect ratio (--r) and flex-basis = ratio x row height
+   (--c-row), so each row fills edge to edge whatever the photos' shapes, with
+   crops kept to a few percent — under a burgundy shade so the type reads.
+   Heading sizes use rem + !important: a global Divi rule
+   (`h1, h2 { font-size: 28px !important }`) otherwise wins.
+   ========================================================================== */
+
+.owc-collage-hero {
+	--c-row: 128px;
+	--c-pos: center 4%;
+	--c-burgundy-dark: #3d0f2b;
+
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: clamp(560px, 78vh, 760px);
+	overflow: hidden;
+	background: var(--c-burgundy-dark);
+	isolation: isolate;
+	color: #fff;
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+.owc-collage {
+	position: absolute;
+	inset: -2px;
+	z-index: -2;
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 3px;
+}
+.owc-collage::after { content: ""; flex-grow: 9999; } /* keep the clipped last row from stretching */
+
+.owc-collage-tile {
+	flex: var(--r) 1 calc(var(--r) * var(--c-row));
+	height: var(--c-row);
+	min-width: 0;
+	overflow: hidden;
+	background: #fff; /* some photos are transparent PNGs; the rest are on white */
+}
+.owc-collage-tile img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: var(--c-pos); /* rows stretch tiles a little, so crop from the bottom, never the hair */
+}
+
+.owc-collage-shade {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		linear-gradient(90deg, rgba(40, 8, 27, 0.94) 0%, rgba(61, 15, 43, 0.82) 48%, rgba(61, 15, 43, 0.5) 100%),
+		linear-gradient(0deg, rgba(40, 8, 27, 0.55), rgba(40, 8, 27, 0) 40%);
+}
+
+.owc-collage-inner {
+	width: 100%;
+	max-width: 1200px;
+	margin-inline: auto;
+	padding: 88px clamp(44px, 5vw, 64px); /* wide enough to clear the fixed "Book Appointment" tab */
+	box-sizing: border-box;
+}
+
+.owc-collage-eyebrow {
+	margin: 0 0 20px;
+	padding: 0;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.owc-collage-hero h1.owc-collage-title {
+	max-width: 12ch;
+	margin: 0 0 28px;
+	padding: 0;
+	color: #fff;
+	font-size: clamp(2.75rem, 8vw, 6.25rem) !important;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 0.96;
+}
+.owc-collage-title span { font-weight: 300; }
+
+.owc-collage-lede {
+	max-width: 36em;
+	margin: 0 0 36px;
+	padding: 0;
+	font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+	color: rgba(255, 255, 255, 0.92);
+}
+.owc-collage-lede:last-child { margin-bottom: 0; }
+
+.owc-collage-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+
+/* Careers: event photos are landscape and bigger, so rows are taller. */
+@media (max-width: 860px) {
+	.owc-collage-hero { --c-row: 92px; }
+	.owc-careers-hero { --c-row: 150px; }
+	.owc-collage-inner { padding-block: 64px; }
+	.owc-collage-shade { background: linear-gradient(0deg, rgba(40, 8, 27, 0.92), rgba(61, 15, 43, 0.78)); }
+}
+
+/* Tiles past what a narrower screen can show are display:none, so the browser
+   never downloads them (a clipped-but-displayed image is still fetched). */
+@media (max-width: 1100px) {
+	.owc-team-hero .owc-collage-tile:nth-child(n+57) { display: none; }
+}
+@media (max-width: 640px) {
+	.owc-team-hero .owc-collage-tile:nth-child(n+31) { display: none; }
+	.owc-careers-hero .owc-collage-tile:nth-child(n+13) { display: none; }
+}

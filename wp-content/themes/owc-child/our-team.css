@@ -258,3 +258,14 @@
 .owc-team-directory-page .owc-breadcrumb-sep {
 	margin-inline: 4px;
 }
+
+/* Collage hero replaces the Theme Builder banner; everything after it gets the
+   standard page gutters (this page uses a bare template, not a Divi row). */
+.owc-team-article .entry-content { margin-top: 0; }
+.owc-team-article .entry-content > :not(.owc-collage-hero) {
+	max-width: 1200px;
+	margin-inline: auto;
+	padding-inline: clamp(44px, 5vw, 64px);
+	box-sizing: border-box;
+}
+.owc-team-article .entry-content > .owc-team-directory-page { padding-top: 40px; }

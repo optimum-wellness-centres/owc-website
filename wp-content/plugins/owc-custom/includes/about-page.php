@@ -253,12 +253,12 @@ add_shortcode( 'owc_about_page', 'owc_about_page_shortcode' );
  * body layout that adds the photo hero + translucent title banner above the
  * content. The new page opens with its own type-led hero, so turn that body
  * layout off for this one page (and, same banner treatment, the FAQ page,
- * ID 39, Blogs, ID 40, Contact Us, ID 41, and the Services landing page, ID 12).
+ * ID 39, Blogs, ID 40, Contact Us, ID 41, Careers, ID 44, Our Team, ID 37, and the Services landing page, ID 12).
  * Header and footer layouts are untouched.
  * (Revert: delete this filter — or point page 38 back at the old content.)
  */
 function owc_about_disable_tb_body_layout( $layouts ) {
-	if ( ! is_page( array( 12, 38, 39, 40, 41 ) ) || ! isset( $layouts[ ET_THEME_BUILDER_BODY_LAYOUT_POST_TYPE ] ) ) {
+	if ( ! is_page( array( 12, 37, 38, 39, 40, 41, 44 ) ) || ! isset( $layouts[ ET_THEME_BUILDER_BODY_LAYOUT_POST_TYPE ] ) ) {
 		return $layouts;
 	}
 

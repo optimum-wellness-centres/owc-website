@@ -1,0 +1,280 @@
+/* ==========================================================================
+   "Careers" page — [owc_careers_page] output (page ID 44).
+   Hero is a justified contact-sheet collage of practitioner photos: every
+   tile gets flex-grow = its aspect ratio (--r) and flex-basis = ratio x row
+   height, so each row fills edge to edge whatever the photos' shapes, with
+   crops kept to a few percent. Burgundy shade on top keeps the type legible.
+   Scoped under .owc-careers-page; only loads on page 44 (see functions.php).
+   Heading sizes use rem + !important: a global Divi rule
+   (`h1, h2 { font-size: 28px !important }`) otherwise wins.
+   ========================================================================== */
+
+.owc-careers-page {
+	--c-burgundy: #511439;
+	--c-burgundy-dark: #3d0f2b;
+	--c-ink: #1a1a1a;
+	--c-text: #333333;
+	--c-soft: #6b6b6b;
+	--c-rule: #e4dde1;
+	--c-row: 128px; /* collage row height */
+
+	color: var(--c-text);
+	font-size: 16px;
+	line-height: 1.6;
+	overflow-x: clip;
+}
+
+.owc-careers-article .entry-content { margin-top: 0; }
+
+.owc-careers-container {
+	max-width: 1200px;
+	margin-inline: auto;
+	/* wide enough to clear the site's fixed "Book Appointment" side tab */
+	padding-inline: clamp(44px, 5vw, 64px);
+	box-sizing: border-box;
+}
+
+.owc-careers-page h1,
+.owc-careers-page h2 {
+	padding: 0;
+	color: var(--c-ink);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.owc-careers-eyebrow {
+	margin: 0 0 20px;
+	padding: 0;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--c-burgundy);
+}
+.owc-careers-eyebrow--light { color: rgba(255, 255, 255, 0.78); }
+
+.owc-careers-heading {
+	margin: 0 0 32px;
+	font-size: clamp(2rem, 4.6vw, 3.4rem) !important;
+	line-height: 1.04;
+}
+.owc-careers-heading--light { color: #fff !important; }
+
+.owc-careers-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 15px 28px;
+	border: 1.5px solid transparent;
+	font-size: 0.95rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+	transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.owc-careers-btn--solid { background: #fff; color: var(--c-burgundy); }
+.owc-careers-btn--solid:hover { background: transparent; color: #fff; border-color: #fff; }
+.owc-careers-btn--ghost { border-color: rgba(255, 255, 255, 0.7); color: #fff; }
+.owc-careers-btn--ghost:hover { background: #fff; color: var(--c-burgundy); }
+.owc-careers-btn--burgundy { background: var(--c-burgundy); color: #fff; }
+/* white fill, burgundy outline + text (bottom "Search jobs") */
+.owc-careers-btn--outline { background: #fff; border-color: var(--c-burgundy); color: var(--c-burgundy); }
+.owc-careers-btn--outline:hover { background: var(--c-burgundy); color: #fff; }
+.owc-careers-btn--burgundy:hover { background: var(--c-burgundy-dark); color: #fff; }
+.owc-careers-arrow { transition: transform 0.2s; }
+a:hover > .owc-careers-arrow { transform: translateX(4px); }
+
+
+/* --- stats strip ------------------------------------------------------ */
+
+.owc-careers-stats { border-bottom: 1px solid var(--c-rule); }
+.owc-careers-stats .owc-careers-container {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px 32px;
+	padding-block: 28px;
+}
+.owc-careers-stats p { margin: 0; padding: 0; color: var(--c-soft); }
+.owc-careers-stats strong { margin-right: 6px; font-size: 1.5rem; font-weight: 600; color: var(--c-burgundy); letter-spacing: -0.02em; }
+
+/* --- who we are ------------------------------------------------------- */
+
+.owc-careers-who { padding: 88px 0 56px; }
+.owc-careers-cols {
+	columns: 3 260px;
+	column-gap: clamp(28px, 4vw, 56px);
+}
+.owc-careers-cols p { margin: 0 0 1.1em; padding: 0; break-inside: avoid; }
+
+/* --- event-photo slideshow ------------------------------------------- */
+
+.owc-careers-gallery { position: relative; padding: 0 0 72px; }
+.owc-careers-track {
+	display: flex;
+	gap: 12px;
+	margin: 0;
+	padding: 0 clamp(44px, 5vw, 64px);
+	list-style: none;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: clamp(44px, 5vw, 64px);
+	scrollbar-width: none;
+}
+.owc-careers-track::-webkit-scrollbar { display: none; }
+.owc-careers-slide {
+	flex: 0 0 min(560px, 78vw);
+	height: clamp(260px, 32vw, 400px);
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	scroll-snap-align: start;
+	background: #eee;
+}
+.owc-careers-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.owc-careers-gallery-nav {
+	display: flex;
+	gap: 10px;
+	max-width: 1200px;
+	margin: 20px auto 0;
+	padding-inline: clamp(44px, 5vw, 64px);
+	box-sizing: border-box;
+}
+.owc-careers-gallery-btn {
+	width: 46px;
+	height: 46px;
+	border: 1.5px solid var(--c-burgundy);
+	background: transparent;
+	color: var(--c-burgundy);
+	font-size: 1.2rem;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+}
+.owc-careers-gallery-btn:hover { background: var(--c-burgundy); color: #fff; }
+
+/* --- why join us ------------------------------------------------------ */
+
+.owc-careers-why { padding: 24px 0 88px; }
+.owc-careers-page ol.owc-careers-reasons { margin: 0; padding: 0 !important; list-style: none !important; }
+.owc-careers-page .owc-careers-reasons li {
+	display: grid;
+	grid-template-columns: clamp(64px, 9vw, 120px) 1fr;
+	gap: 8px 24px;
+	list-style: none !important;
+	margin: 0;
+	padding: 36px 0;
+	border-top: 1px solid var(--c-rule);
+}
+.owc-careers-page .owc-careers-reasons li:last-child { border-bottom: 1px solid var(--c-rule); }
+.owc-careers-num {
+	font-size: clamp(1.6rem, 3vw, 2.4rem);
+	font-weight: 300;
+	letter-spacing: -0.02em;
+	color: var(--c-burgundy);
+}
+.owc-careers-reasons h2 { margin: 0 0 12px; font-size: clamp(1.6rem, 3vw, 2.2rem) !important; line-height: 1.1; }
+.owc-careers-reasons p { max-width: 52em; margin: 0 0 14px; padding: 0; }
+.owc-careers-link { font-weight: 600; color: var(--c-burgundy); text-decoration: none; }
+.owc-careers-link:hover { text-decoration: underline; }
+
+.owc-careers-photo { display: block; width: 100%; height: auto; }
+
+/* --- our people ------------------------------------------------------- */
+
+.owc-careers-people { padding: 88px 0 96px; background: #faf7f9; }
+.owc-careers-people-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 40px clamp(24px, 3vw, 44px);
+}
+.owc-careers-person { margin: 0; }
+.owc-careers-avatar { display: block; width: 104px; height: 104px; margin-bottom: 20px; border-radius: 50%; object-fit: cover; } /* image is already a transparent circle crop */
+.owc-careers-person blockquote { margin: 0 0 18px; padding: 0; border: 0; font-size: 1rem; }
+.owc-careers-person blockquote p { margin: 0; padding: 0; }
+.owc-careers-person figcaption { display: flex; flex-direction: column; gap: 2px; }
+.owc-careers-person figcaption strong { color: var(--c-ink); }
+.owc-careers-person figcaption span { font-size: 0.9rem; color: var(--c-soft); }
+
+/* --- grow band -------------------------------------------------------- */
+
+.owc-careers-grow { background: var(--c-burgundy); color: rgba(255, 255, 255, 0.9); padding: 88px 0; }
+.owc-careers-grow-grid {
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	gap: clamp(32px, 6vw, 80px);
+	align-items: center;
+}
+.owc-careers-grow p { margin: 0; font-size: 1.15rem; }
+
+/* --- join ------------------------------------------------------------- */
+
+.owc-careers-join { padding: 96px 0 112px; }
+.owc-careers-join-grid > div { max-width: 52em; }
+.owc-careers-join p { margin: 0 0 1.1em; padding: 0; }
+.owc-careers-card { padding: 36px; border: 1px solid var(--c-rule); background: #faf7f9; color: var(--c-text); }
+.owc-careers-grow .owc-careers-card { border-color: transparent; background: #fff; }
+.owc-careers-grow-side { display: flex; flex-direction: column; gap: 24px; }
+.owc-careers-grow-grid { align-items: stretch; }
+/* Text column spreads eyebrow / heading / paragraph so its last line lines up
+   with the bottom of the form card beside it. */
+.owc-careers-grow-grid > div:first-child { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.owc-careers-grow-grid > div:first-child > * { margin-block: 0; }
+.owc-careers-contact { display: flex; flex-direction: column; gap: 6px; margin: 0 0 28px !important; font-size: 1.1rem; }
+.owc-careers-contact a { font-weight: 600; color: var(--c-burgundy); text-decoration: none; word-break: break-word; }
+.owc-careers-contact a:hover { text-decoration: underline; }
+.owc-careers-contact span { color: var(--c-soft); }
+
+.owc-careers-card h3 { margin: 0 0 20px; padding: 0; font-size: 1.3rem; color: var(--c-ink); }
+.owc-careers-form { display: flex; flex-direction: column; gap: 16px; }
+.owc-careers-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--c-ink); }
+.owc-careers-form input,
+.owc-careers-form textarea {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid #cfc6cb;
+	border-radius: 0;
+	background: #fff;
+	font: inherit;
+	font-weight: 400;
+	box-sizing: border-box;
+}
+.owc-careers-form input:focus,
+.owc-careers-form textarea:focus { outline: 2px solid var(--c-burgundy); outline-offset: 1px; }
+.owc-careers-form .owc-careers-btn { align-self: flex-start; cursor: pointer; }
+.owc-careers-hp { position: absolute; left: -9999px; }
+.owc-careers-note { margin: 0; padding: 12px 14px; font-size: 0.95rem; }
+.owc-careers-note--ok { background: #e8f3ec; color: #1f5a35; }
+.owc-careers-note--err { background: #fbe9e9; color: #8a1f1f; }
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+	.owc-careers-people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+	.owc-careers-page { --c-row: 92px; }
+	.owc-careers-who { padding: 64px 0 40px; }
+	.owc-careers-why { padding-bottom: 64px; }
+	.owc-careers-page .owc-careers-reasons li { grid-template-columns: 1fr; padding: 28px 0; }
+	.owc-careers-people { padding: 64px 0; }
+	.owc-careers-people-grid { grid-template-columns: 1fr; }
+	.owc-careers-grow-grid,
+	.owc-careers-join-grid { grid-template-columns: 1fr; }
+	.owc-careers-grow { padding: 64px 0; }
+	.owc-careers-join { padding: 64px 0 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-careers-btn, .owc-careers-arrow { transition: none; }
+}
+
+/* Preceptorship band: the form card stretches to the bottom of the text column
+   beside it, with the message box taking up the slack. */
+@media (min-width: 861px) {
+	.owc-careers-grow-side .owc-careers-card { flex: 1 1 auto; display: flex; flex-direction: column; }
+	.owc-careers-grow-side .owc-careers-form { flex: 1 1 auto; }
+	.owc-careers-grow-side .owc-careers-form label:has(textarea) { flex: 1 1 auto; }
+	.owc-careers-grow-side .owc-careers-form textarea { flex: 1 1 auto; min-height: 120px; resize: vertical; }
+}

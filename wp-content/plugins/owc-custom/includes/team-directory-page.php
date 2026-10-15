@@ -179,17 +179,9 @@ function owc_clinic_directory_shortcode() {
 
 	$items = '';
 
-	// Clinics temporarily hidden from this grid only (page stays published,
-	// and still appears everywhere else). Remove the slug to bring it back.
-	$hidden_slugs = array( 'canyon-meadows' ); // closed
-
 	$index = 0;
 
 	foreach ( $locations as $location ) {
-		if ( in_array( $location->post_name, $hidden_slugs, true ) ) {
-			continue;
-		}
-
 		$page_id  = $location->ID;
 		$phone    = trim( (string) get_post_meta( $page_id, 'owc_location_phone', true ) );
 		$address1 = trim( (string) get_post_meta( $page_id, 'owc_location_address_line1', true ) );
@@ -231,11 +223,27 @@ function owc_clinic_directory_shortcode() {
 	}
 
 	return '<div class="owc-team-directory-page">'
-		. '<h2 class="owc-team-directory-heading">Our Team</h2>'
-		. '<div class="owc-team-directory-intro">'
-		. '<p>Chiropractic, physiotherapy, massage therapy and wellness care across the Calgary area. Choose a clinic to meet the team who&#8217;ll be looking after you.</p>'
-		. '</div>'
 		. '<ul class="owc-team-directory-grid">' . $items . '</ul>'
 		. '</div>';
 }
 add_shortcode( 'owc_clinic_directory', 'owc_clinic_directory_shortcode' );
+
+/**
+ * Hero banner for the Our Team page: the shared collage hero (see
+ * collage-hero.php) of every practitioner photo, with the page's headline and
+ * intro on top. Replaces the old Theme Builder logo + grey "Our Team" band,
+ * and the heading/intro that used to sit at the top of the directory grid.
+ */
+function owc_team_hero_shortcode() {
+	return owc_collage_hero_html(
+		array(
+			'photos' => owc_collage_practitioner_photos(),
+			'row'    => 128,
+			'class'  => 'owc-team-hero',
+			'inner'  => '<p class="owc-collage-eyebrow">Optimum Wellness Centres</p>'
+				. '<h1 class="owc-collage-title">Our <span>team.</span></h1>'
+				. '<p class="owc-collage-lede">Chiropractic, physiotherapy, massage therapy and wellness care across the Calgary area. Choose a clinic to meet the team who&#8217;ll be looking after you.</p>',
+		)
+	);
+}
+add_shortcode( 'owc_team_hero', 'owc_team_hero_shortcode' );

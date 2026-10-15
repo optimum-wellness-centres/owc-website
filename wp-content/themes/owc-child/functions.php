@@ -105,6 +105,62 @@ function owc_child_enqueue_faq_styles() {
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_faq_styles' );
 
 /**
+ * Shared collage hero (Careers + Our Team banners).
+ */
+function owc_child_enqueue_collage_hero_styles() {
+	if ( ! is_page( array( 37, 44 ) ) ) {
+		return;
+	}
+
+	$path = get_stylesheet_directory() . '/collage-hero.css';
+
+	wp_enqueue_style(
+		'owc-collage-hero',
+		get_stylesheet_directory_uri() . '/collage-hero.css',
+		array( 'owc-child-style' ),
+		file_exists( $path ) ? filemtime( $path ) : wp_get_theme()->get( 'Version' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_collage_hero_styles' );
+
+/**
+ * Page-specific CSS: only loads on the "Careers" page (ID 44). Rules are
+ * scoped under .owc-careers-page in the stylesheet itself.
+ */
+function owc_child_enqueue_careers_styles() {
+	if ( ! is_page( 44 ) ) {
+		return;
+	}
+
+	$path = get_stylesheet_directory() . '/careers.css';
+
+	wp_enqueue_style(
+		'owc-careers',
+		get_stylesheet_directory_uri() . '/careers.css',
+		array( 'owc-child-style' ),
+		file_exists( $path ) ? filemtime( $path ) : wp_get_theme()->get( 'Version' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_careers_styles' );
+
+function owc_child_enqueue_careers_script() {
+	if ( ! is_page( 44 ) ) {
+		return;
+	}
+
+	$path = get_stylesheet_directory() . '/careers-gallery.js';
+
+	wp_enqueue_script(
+		'owc-careers-gallery',
+		get_stylesheet_directory_uri() . '/careers-gallery.js',
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : wp_get_theme()->get( 'Version' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_careers_script' );
+
+/**
  * Page-specific CSS: only loads on the "Contact Us" page (ID 41). Rules are
  * scoped under .owc-contact-page in the stylesheet itself.
  */

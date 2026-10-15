@@ -90,8 +90,6 @@ function owc_modality_sync_config() {
 			'bow bottom'     => 'bow-bottom',
 			'bowness'        => 'bowness',
 			'brentwood'      => 'brentwood',
-			'canyon meadows' => 'canyon-meadows',
-			'canyon'         => 'canyon-meadows',
 			'crowfoot'       => 'crowfoot',
 			'glamorgan'      => 'glamorgan',
 			'high river'     => 'high-river',
