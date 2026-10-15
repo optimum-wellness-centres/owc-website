@@ -1,0 +1,172 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Homepage hero — [owc_home_hero].
+ *
+ * Replaces the old [et_pb_fullwidth_slider]: a 10-slide mix of real service
+ * copy, two product promos, an awards/reviews badge slide, and one
+ * leftover test slide (an unrelated safari/giraffes stock clip). Divi's
+ * Slide module only supports one background per slide, which can't do
+ * what was asked for here — two videos alternating in place within a
+ * single slide — so this is a small standalone component instead of a
+ * Divi shortcode: markup here, behaviour in home-hero.js, look in
+ * home-hero.css (all scoped under .owc-hero, enqueued only on the front
+ * page — see owc_child_enqueue_home_hero_assets() in functions.php).
+ *
+ * Four slots, auto-advancing, each holding two media items (video or
+ * photo) that alternate in place while that slot is showing:
+ *   0. video + video — chiropractic adjustment / kinesio taping
+ *   1. photo + photo — joggers / hockey (placeholder stock, see below)
+ *   2. video + video — shoulder mobilization / spine explanation
+ *   3. photo + photo — placeholder stock (placeholder, see below)
+ *
+ * The photo slots are the *existing* homepage stock photos (moved from
+ * wp-content/uploads into owc-child/images/hero/ so they're version
+ * controlled) — explicitly a placeholder per the request that made this:
+ * all the site's stock photography is due for a real replacement pass,
+ * just not in the same breath as the video work.
+ */
+function owc_home_hero_shortcode() {
+	$videos = get_stylesheet_directory_uri() . '/videos/';
+	$photos = get_stylesheet_directory_uri() . '/images/hero/';
+	$phone  = '403-555-0100';
+
+	// Primary (solid) + secondary (outline) rather than two identical solid
+	// maroon buttons — on a dark video background two matching dark slabs
+	// read as one odd double-width block. The pill shape (999px) matches
+	// the CTA buttons already used elsewhere on the site (location header,
+	// practitioner panel), rather than the old slider button's 6px corners.
+	$button_row = '<div class="owc-hero-buttons">'
+		. '<a href="/locations" class="owc-hero-button owc-hero-button--primary">Locations</a>'
+		. '<a href="/our-team" class="owc-hero-button owc-hero-button--secondary">Our Team</a>'
+		. '</div>';
+
+	$phone_row = '<p class="owc-hero-phone"><a href="' . esc_attr( 'tel:' . preg_replace( '/\D+/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></p>';
+
+	// Trust line — same idea as the old awards-badge slide (25 years,
+	// 4.9/4,200+ Google reviews, "Canadian Choice" award) but as one slim
+	// line on every slot instead of a whole white-box slide of its own,
+	// closer to how antleraddiction.com runs its rating line above the
+	// headline rather than as separate content.
+	$trust_row = '<p class="owc-hero-trust">'
+		. '<span class="owc-hero-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>'
+		. '<span>4.9 Rating from 4,200+ Google Reviews</span>'
+		. '</p>';
+
+	$slots = array(
+		array(
+			'media' => array(
+				array(
+					'type'   => 'video',
+					'src'    => $videos . 'hero-1-adjustment.mp4',
+					'poster' => $videos . 'hero-1-adjustment-poster.jpg',
+					'alt'    => 'Chiropractor performing a spinal adjustment',
+				),
+				array(
+					'type'   => 'video',
+					'src'    => $videos . 'hero-4-explain.mp4',
+					'poster' => $videos . 'hero-4-explain-poster.jpg',
+					'alt'    => 'Clinician explaining spine anatomy on a model',
+				),
+			),
+			'heading' => 'Chiropractors In Calgary Providing Unmatched Care',
+		),
+		array(
+			'media' => array(
+				array(
+					'type' => 'photo',
+					'src'  => $photos . 'hero-photo-1-joggers.jpg',
+					'alt'  => 'Two people jogging outdoors',
+				),
+				array(
+					'type' => 'photo',
+					'src'  => $photos . 'hero-photo-2-hockey.jpg',
+					'alt'  => 'Hockey players on the ice',
+				),
+			),
+			'heading' => 'Get Back to the Activities You Love',
+		),
+		array(
+			'media' => array(
+				array(
+					'type'   => 'video',
+					'src'    => $videos . 'hero-3-mobilization.mp4',
+					'poster' => $videos . 'hero-3-mobilization-poster.jpg',
+					'alt'    => 'Clinician mobilizing a patient\'s shoulder',
+				),
+				array(
+					'type'   => 'video',
+					'src'    => $videos . 'hero-2-taping.mp4',
+					'poster' => $videos . 'hero-2-taping-poster.jpg',
+					'alt'    => 'Kinesio taping being applied during a treatment',
+				),
+			),
+			'heading' => 'Hands-On Physiotherapy for Lasting Relief',
+		),
+		array(
+			'media' => array(
+				array(
+					'type' => 'photo',
+					'src'  => $photos . 'hero-photo-3-couple-beach.jpg',
+					'alt'  => 'Older couple walking together outdoors',
+				),
+				array(
+					'type' => 'photo',
+					'src'  => $photos . 'hero-photo-4-couple-piggyback.jpg',
+					'alt'  => 'Couple laughing together outdoors',
+				),
+			),
+			'heading' => 'Whole-Family Wellness Care, Close to Home',
+		),
+	);
+
+	$slots_html = '';
+	$dots_html  = '';
+
+	foreach ( $slots as $index => $slot ) {
+		$media_html = '';
+
+		foreach ( $slot['media'] as $media_index => $media ) {
+			$is_active = 0 === $media_index;
+
+			if ( 'video' === $media['type'] ) {
+				// No `autoplay` — home-hero.js explicitly plays/pauses/resets
+			// each video on swap so a hidden one never keeps advancing in
+			// the background (see that file's header comment for the two
+			// bugs that caused).
+			// preload only the item actually on screen — both items in a video
+			// slot used to carry preload="auto", so slot 0 (the first thing
+			// visible on the homepage) fired off two video downloads on page
+			// load (700KB-1.2MB apiece), fighting the LCP poster and critical
+			// CSS/JS for bandwidth before either video was even visible.
+			// home-hero.js idle-preloads the inactive item once the page
+			// settles, well ahead of the 8s media swap.
+			$media_html .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_active ? 'auto' : 'none' ) . '" poster="' . esc_url( $media['poster'] ) . '"' . ( $is_active && 0 === $index ? ' fetchpriority="high"' : '' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
+					. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
+					. '</video>';
+			} else {
+				$media_html .= '<img class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" src="' . esc_url( $media['src'] ) . '" alt="' . esc_attr( $media['alt'] ) . '" loading="' . ( 0 === $index ? 'eager' : 'lazy' ) . '"' . ( 0 === $index ? ' fetchpriority="high"' : '' ) . '>';
+			}
+		}
+
+		$slots_html .= '<div class="owc-hero-slot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot="' . esc_attr( $index ) . '">'
+			. '<div class="owc-hero-media">' . $media_html . '</div>'
+			. '<div class="owc-hero-overlay"></div>'
+			. '<div class="owc-hero-content">'
+			. $trust_row
+			. '<h2 class="owc-hero-heading">' . esc_html( $slot['heading'] ) . '</h2>'
+			. $phone_row
+			. $button_row
+			. '</div>'
+			. '</div>';
+
+		$dots_html .= '<button type="button" class="owc-hero-dot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot-target="' . esc_attr( $index ) . '" aria-label="Show slide ' . esc_attr( $index + 1 ) . '"></button>';
+	}
+
+	return '<div class="owc-hero" data-slot-interval="16000" data-media-interval="8000">'
+		. $slots_html
+		. '<div class="owc-hero-dots">' . $dots_html . '</div>'
+		. '</div>';
+}
+add_shortcode( 'owc_home_hero', 'owc_home_hero_shortcode' );

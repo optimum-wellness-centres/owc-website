@@ -621,8 +621,11 @@
 }
 
 /* Crop from the top instead of centring — the default centre crop cuts
-   heads off photos where the subject/equipment sits high in the frame. */
-.owc-neuropathy-page .owc-neuro-img-top {
+   heads off photos where the subject/equipment sits high in the frame.
+   Lives on the figure (declared in the block's own className) rather than
+   as a raw attribute on the <img>, so the block editor doesn't flag the
+   saved markup as invalid. */
+.owc-neuropathy-page .owc-neuro-img-top img {
 	object-position: top;
 }
 

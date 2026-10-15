@@ -1,0 +1,281 @@
+/* ==========================================================================
+   "FAQ" page — [owc_faq_page] output (page ID 39).
+   Same editorial language as the About Us page: oversized type, numbered
+   rows separated by hairline rules, no cards. Questions are native
+   <details> elements (one open at a time via the shared `name`).
+   Scoped under .owc-faq-page; only loads on page 39 (see functions.php).
+   Heading sizes use rem + !important: a global Divi rule
+   (`h1, h2 { font-size: 28px !important }`) otherwise wins.
+   ========================================================================== */
+
+.owc-faq-page {
+	--faq-burgundy: #511439;
+	--faq-burgundy-dark: #3d0f2b;
+	--faq-ink: #1a1a1a;
+	--faq-text: #333333;
+	--faq-soft: #6b6b6b;
+	--faq-rule: #e4dde1;
+
+	color: var(--faq-text);
+	font-size: 16px;
+	line-height: 1.6;
+	overflow-x: clip;
+}
+
+.owc-faq-article .entry-content {
+	margin-top: 0;
+}
+
+.owc-faq-container {
+	max-width: 1200px;
+	margin-inline: auto;
+	/* wide enough to clear the site's fixed "Book Appointment" side tab */
+	padding-inline: clamp(44px, 5vw, 64px);
+	box-sizing: border-box;
+}
+
+.owc-faq-page h1,
+.owc-faq-page h2 {
+	padding: 0;
+	color: var(--faq-ink);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.owc-faq-eyebrow {
+	margin: 0 0 20px;
+	padding: 0;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--faq-burgundy);
+}
+
+/* --- hero ------------------------------------------------------------- */
+
+.owc-faq-hero {
+	padding: 72px 0 56px;
+}
+
+.owc-faq-title {
+	max-width: 12ch;
+	margin: 0;
+	font-size: clamp(2.75rem, 8vw, 6.5rem) !important;
+	line-height: 0.96;
+}
+
+.owc-faq-title span {
+	color: var(--faq-burgundy);
+}
+
+/* --- question list ------------------------------------------------------ */
+
+.owc-faq-list {
+	padding-bottom: 96px;
+}
+
+.owc-faq-item {
+	border-top: 1px solid var(--faq-rule);
+}
+
+.owc-faq-item:first-child {
+	border-top-color: var(--faq-ink);
+}
+
+.owc-faq-item:last-child {
+	border-bottom: 1px solid var(--faq-rule);
+}
+
+.owc-faq-item summary {
+	display: grid;
+	grid-template-columns: 2.5rem 1fr 1.5rem;
+	align-items: baseline;
+	gap: 0 16px;
+	padding: 26px 0;
+	cursor: pointer;
+	list-style: none;
+}
+
+.owc-faq-item summary::-webkit-details-marker {
+	display: none;
+}
+
+.owc-faq-item summary:focus-visible {
+	outline: 2px solid var(--faq-burgundy);
+	outline-offset: 4px;
+}
+
+.owc-faq-num {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--faq-burgundy);
+}
+
+.owc-faq-q {
+	font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+	color: var(--faq-ink);
+	transition: color 0.2s ease;
+}
+
+.owc-faq-item summary:hover .owc-faq-q,
+.owc-faq-item[open] .owc-faq-q {
+	color: var(--faq-burgundy);
+}
+
+/* plus that turns into a minus */
+.owc-faq-toggle {
+	position: relative;
+	width: 1.1rem;
+	height: 1.1rem;
+	justify-self: end;
+	align-self: center;
+}
+
+.owc-faq-toggle::before,
+.owc-faq-toggle::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 100%;
+	height: 2px;
+	margin-top: -1px;
+	background: var(--faq-ink);
+	transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.owc-faq-toggle::after {
+	transform: rotate(90deg);
+}
+
+.owc-faq-item[open] .owc-faq-toggle::after {
+	transform: rotate(0);
+	opacity: 0;
+}
+
+/* --- answers ------------------------------------------------------------ */
+
+.owc-faq-a {
+	/* number column + gap on the left, then runs to the toggle column on the right */
+	padding: 0 calc(1.5rem + 16px) 32px calc(2.5rem + 16px);
+	font-size: 0.95rem;
+	line-height: 1.65;
+}
+
+.owc-faq-a p {
+	margin: 0 0 14px;
+	padding: 0;
+}
+
+.owc-faq-a p:last-child,
+.owc-faq-a ul:last-child {
+	margin-bottom: 0;
+}
+
+.owc-faq-a ul {
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+
+.owc-faq-a li {
+	position: relative;
+	margin: 0;
+	padding: 8px 0 8px 20px;
+	border-top: 1px solid var(--faq-rule);
+}
+
+.owc-faq-a li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 1.1em;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--faq-burgundy);
+}
+
+.owc-faq-a ul ul {
+	margin: 8px 0 0;
+}
+
+.owc-faq-a a {
+	color: var(--faq-burgundy);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	overflow-wrap: anywhere;
+}
+
+.owc-faq-a a:hover {
+	color: var(--faq-burgundy-dark);
+}
+
+@media (max-width: 640px) {
+	.owc-faq-item summary {
+		grid-template-columns: 2rem 1fr 1.25rem;
+		gap: 0 12px;
+	}
+
+	.owc-faq-a {
+		padding-left: calc(2rem + 12px);
+	}
+}
+
+/* --- closing call to action --------------------------------------------- */
+
+.owc-faq-cta {
+	padding: 88px 0;
+	background: #f6eff3; /* light, so it doesn't merge into the burgundy site footer below */
+}
+
+.owc-faq-heading {
+	margin: 0 0 32px;
+	font-size: clamp(2.25rem, 5.5vw, 4.25rem) !important;
+	line-height: 1;
+}
+
+.owc-faq-cta-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 40px;
+	margin: 0;
+	padding: 0;
+}
+
+.owc-faq-cta-links a {
+	color: var(--faq-burgundy);
+	font-size: clamp(1.1rem, 2vw, 1.5rem);
+	font-weight: 600;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(81, 20, 57, 0.4);
+	padding-bottom: 3px;
+	transition: border-color 0.2s ease;
+}
+
+.owc-faq-cta-links a:hover {
+	color: var(--faq-burgundy-dark);
+	border-color: var(--faq-burgundy-dark);
+}
+
+.owc-faq-arrow {
+	display: inline-block;
+	transition: transform 0.2s ease;
+}
+
+.owc-faq-cta-links a:hover .owc-faq-arrow {
+	transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-faq-arrow,
+	.owc-faq-toggle::before,
+	.owc-faq-toggle::after,
+	.owc-faq-q {
+		transition: none;
+	}
+}

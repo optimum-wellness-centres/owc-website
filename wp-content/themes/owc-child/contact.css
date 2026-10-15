@@ -1,0 +1,164 @@
+/* ==========================================================================
+   "Contact Us" page — [owc_contact_page] output (page ID 41).
+   Same editorial language as About Us / FAQ. The Gravity Form (ID 2) keeps
+   its markup and behaviour; its look is in contact-form.css. Scoped under .owc-contact-page; only
+   loads on page 41 (see functions.php). Heading sizes use rem + !important:
+   a global Divi rule (`h1, h2 { font-size: 28px !important }`) otherwise wins.
+   ========================================================================== */
+
+.owc-contact-page {
+	--c-burgundy: #511439;
+	--c-burgundy-dark: #3d0f2b;
+	--c-ink: #1a1a1a;
+	--c-text: #333333;
+	--c-soft: #6b6b6b;
+	--c-rule: #e4dde1;
+
+	color: var(--c-text);
+	font-size: 16px;
+	line-height: 1.6;
+	overflow-x: clip;
+}
+
+.owc-contact-article .entry-content {
+	margin-top: 0;
+}
+
+.owc-contact-container {
+	max-width: 1200px;
+	margin-inline: auto;
+	/* wide enough to clear the site's fixed "Book Appointment" side tab */
+	padding-inline: clamp(44px, 5vw, 64px);
+	box-sizing: border-box;
+}
+
+.owc-contact-page h1,
+.owc-contact-page h2 {
+	padding: 0;
+	color: var(--c-ink);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.owc-contact-eyebrow {
+	margin: 0 0 20px;
+	padding: 0;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--c-burgundy);
+}
+
+/* --- hero + booking actions -------------------------------------------- */
+
+.owc-contact-hero {
+	padding: 40px 0 8px;
+}
+
+.owc-contact-hero-grid {
+	display: grid;
+	gap: 28px;
+	align-items: end;
+}
+
+@media (min-width: 900px) {
+	.owc-contact-hero-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		gap: 72px;
+	}
+}
+
+.owc-contact-title {
+	margin: 0 0 16px;
+	font-size: clamp(2.5rem, 6.5vw, 5rem) !important;
+	line-height: 0.96;
+}
+
+.owc-contact-title span {
+	color: var(--c-burgundy);
+}
+
+.owc-contact-lede {
+	max-width: 440px;
+	margin: 0;
+	padding: 0;
+	font-size: 1.05rem;
+	color: var(--c-text);
+}
+
+.owc-contact-page .owc-contact-actions {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--c-ink);
+}
+
+.owc-contact-page .owc-contact-actions li {
+	margin: 0;
+	padding: 0;
+	border-bottom: 1px solid var(--c-rule);
+}
+
+.owc-contact-actions a {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0 24px;
+	align-items: center;
+	padding: 14px 0;
+	text-decoration: none;
+	color: var(--c-ink);
+	transition: color 0.2s ease, padding-left 0.25s ease;
+}
+
+.owc-contact-action-kind {
+	grid-column: 1;
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--c-burgundy);
+}
+
+.owc-contact-action-label {
+	grid-column: 1;
+	font-size: clamp(1.1rem, 2vw, 1.45rem);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.owc-contact-action-go {
+	grid-column: 2;
+	grid-row: 1 / span 2;
+	font-size: 1.4rem;
+	transition: transform 0.25s ease;
+}
+
+.owc-contact-actions a:hover {
+	color: var(--c-burgundy);
+	padding-left: 10px;
+}
+
+.owc-contact-actions a:hover .owc-contact-action-go {
+	transform: translateX(6px);
+}
+
+/* --- form + details ------------------------------------------------------
+   The form/details block itself is styled in contact-form.css (shared with
+   the homepage); only the section spacing lives here. */
+
+.owc-contact-body {
+	/* blush band, same as the homepage contact section, to set the form apart
+	   from the white booking links above */
+	margin-top: 40px;
+	padding: 56px 0 64px;
+	background: #f7f1f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-contact-actions a,
+	.owc-contact-action-go {
+		transition: none;
+	}
+}

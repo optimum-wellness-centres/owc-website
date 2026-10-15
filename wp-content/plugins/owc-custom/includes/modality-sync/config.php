@@ -57,6 +57,15 @@ function owc_modality_sync_config() {
 			'Shockwave Therapy'            => 'shockwave-therapy',
 		),
 
+		// Some free-text services should only ever be derived for providers on
+		// certain base-discipline tabs — e.g. a chiropractor's note mentioning
+		// "acupuncture" almost always means chiropractic/dry-needling
+		// acupuncture, not a Traditional Chinese Medicine practice. A service
+		// with no entry here is eligible from any tab.
+		'llm_service_tabs' => array(
+			'Traditional Chinese Medicine' => array( 'ACUP', 'NATUROPATH' ),
+		),
+
 		// Known alternate spellings for names that already exist on location
 		// pages, so the diff recognises them as the same service instead of
 		// proposing a duplicate. (Comparison is otherwise case/space-insensitive.)
@@ -86,8 +95,6 @@ function owc_modality_sync_config() {
 			'crowfoot'       => 'crowfoot',
 			'glamorgan'      => 'glamorgan',
 			'high river'     => 'high-river',
-			'macleod trail'  => 'macleod-trail',
-			'mcleod trail'   => 'macleod-trail',
 			'marlborough'    => 'marlborough',
 			'renfrew'        => 'renfrew',
 			'shawnessy'      => 'shawnessy',

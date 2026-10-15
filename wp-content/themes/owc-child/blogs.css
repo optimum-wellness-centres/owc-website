@@ -1,0 +1,262 @@
+/* ==========================================================================
+   "Blogs" landing page — [owc_blogs_page] output (page ID 40).
+   Same editorial language as About Us / FAQ / Contact: oversized heading,
+   hairline rules, unrounded photography. Cards are in blog-cards.css.
+   Scoped under .owc-blogs-page; only loads on page 40 (see functions.php).
+   Heading sizes use rem + !important: a global Divi rule
+   (`h1, h2 { font-size: 28px !important }`) otherwise wins.
+   ========================================================================== */
+
+.owc-blogs-page {
+	--b-burgundy: #511439;
+	--b-burgundy-dark: #3d0f2b;
+	--b-ink: #1a1a1a;
+	--b-text: #333333;
+	--b-rule: #e4dde1;
+
+	color: var(--b-text);
+	font-size: 16px;
+	line-height: 1.6;
+	overflow-x: clip;
+}
+
+.owc-blogs-article .entry-content {
+	margin-top: 0;
+}
+
+.owc-blogs-container {
+	max-width: 1200px;
+	margin-inline: auto;
+	/* wide enough to clear the site's fixed "Book Appointment" side tab */
+	padding-inline: clamp(44px, 5vw, 64px);
+	box-sizing: border-box;
+}
+
+.owc-blogs-eyebrow {
+	margin: 0 0 20px;
+	padding: 0;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--b-burgundy);
+}
+
+/* --- hero + filter chips ------------------------------------------------ */
+
+.owc-blogs-hero {
+	padding: 56px 0 8px;
+}
+
+.owc-blogs-page .owc-blogs-title {
+	margin: 0 0 32px;
+	padding: 0;
+	font-size: clamp(2.75rem, 8vw, 6.5rem) !important;
+	font-weight: 600;
+	line-height: 0.96;
+	letter-spacing: -0.02em;
+	color: var(--b-ink);
+}
+
+.owc-blogs-title span {
+	color: var(--b-burgundy);
+}
+
+.owc-blogs-page .owc-blogs-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.owc-blogs-page .owc-blogs-chips li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.owc-blogs-page .owc-blogs-chips li::before {
+	content: none;
+}
+
+.owc-blogs-chips a {
+	display: inline-block;
+	padding: 8px 16px;
+	border: 1px solid var(--b-rule);
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--b-ink);
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.owc-blogs-chips a:hover {
+	border-color: var(--b-burgundy);
+	color: var(--b-burgundy);
+}
+
+.owc-blogs-chips a[aria-current="page"] {
+	background: var(--b-burgundy);
+	border-color: var(--b-burgundy);
+	color: #ffffff;
+}
+
+/* --- list ---------------------------------------------------------------- */
+
+.owc-blogs-list {
+	padding: 40px 0 96px;
+}
+
+/* feature: newest post, large (unfiltered first page only) */
+.owc-blogs-feature {
+	display: grid;
+	gap: 24px;
+	margin-bottom: 56px;
+	padding-bottom: 56px;
+	border-bottom: 1px solid var(--b-ink);
+	color: inherit;
+	text-decoration: none;
+}
+
+@media (min-width: 900px) {
+	.owc-blogs-feature {
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+		gap: 56px;
+		align-items: center;
+	}
+}
+
+.owc-blogs-feature-photo {
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: #f2f0f1;
+}
+
+.owc-blogs-feature-photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.6s ease;
+}
+
+.owc-blogs-feature:hover .owc-blogs-feature-photo img {
+	transform: scale(1.03);
+}
+
+.owc-blogs-feature-body {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.owc-blogs-feature-title {
+	font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+	font-weight: 600;
+	line-height: 1.12;
+	letter-spacing: -0.02em;
+	color: var(--b-ink);
+	transition: color 0.2s ease;
+}
+
+.owc-blogs-feature:hover .owc-blogs-feature-title {
+	color: var(--b-burgundy);
+}
+
+.owc-blogs-feature-excerpt {
+	font-size: 1.05rem;
+	line-height: 1.6;
+	color: #444444;
+}
+
+.owc-blogs-page .owc-blogs-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 48px 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 700px) {
+	.owc-blogs-page .owc-blogs-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1000px) {
+	.owc-blogs-page .owc-blogs-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.owc-blogs-empty {
+	margin: 0;
+	padding: 24px 0;
+	font-size: 1.1rem;
+}
+
+/* --- pagination ---------------------------------------------------------- */
+
+.owc-blogs-pager {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin-top: 64px;
+	padding-top: 24px;
+	border-top: 1px solid var(--b-ink);
+}
+
+.owc-blogs-pager a,
+.owc-blogs-current {
+	font-weight: 600;
+	color: var(--b-burgundy);
+	text-decoration: none;
+}
+
+.owc-blogs-prev,
+.owc-blogs-next {
+	border-bottom: 1px solid currentColor;
+	padding-bottom: 2px;
+}
+
+.owc-blogs-pager a:hover {
+	color: var(--b-burgundy-dark);
+}
+
+.owc-blogs-pages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-inline: auto;
+}
+
+.owc-blogs-pages a,
+.owc-blogs-current {
+	min-width: 2.25rem;
+	padding: 6px 10px;
+	text-align: center;
+	border: 1px solid transparent;
+}
+
+.owc-blogs-pages a:hover {
+	border-color: var(--b-burgundy);
+}
+
+.owc-blogs-current {
+	background: var(--b-burgundy);
+	color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-blogs-feature-photo img,
+	.owc-blogs-feature-title,
+	.owc-blogs-chips a {
+		transition: none;
+	}
+}

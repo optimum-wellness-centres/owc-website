@@ -9,8 +9,191 @@ Text Domain: owc-child
 */
 
 /* ==========================================================================
+   Site header nav — Divi's Menu Module (.et_pb_menu_0_tb_header) is the
+   visible desktop/tablet nav (the Max Mega Menu code module in the second
+   header row is display:none above 767px, so it isn't what renders here).
+
+   Two fixes, confirmed against the live computed styles (getBoundingClientRect
+   + getComputedStyle via CDP), not guessed from static CSS:
+   1. The logo/nav content inside the menu module is already centered fine —
+      logo and nav fill the module's box edge-to-edge. The "extends down too
+      low" look is Divi's default .et_pb_module margin-bottom (33px) on
+      .et_pb_menu_0_tb_header itself: since it's the last module in its
+      column, that margin isn't collapsed by anything below it, so it just
+      adds 33px of dead space under the nav with nothing balancing it above.
+      Zeroing it removes exactly that dead strip.
+   2. Hover swaps text to white (menu.css critical CSS: `ul li:hover>a{
+      color:#FFFFFF}`) with no background to go with it except on the
+      current page, so a plain hover went white-on-white and disappeared.
+      Two different treatments, deliberately different selectors:
+
+      a) Top-level items get a thin underline that scales in from the
+         center, text color left unchanged (just cancelling Divi's white
+         swap back to the normal maroon). Scoped with the `> nav > ul > li`
+         direct-child chain so it only ever matches the seven top-level
+         items, never the dropdown/sub-menu links. That scoping is
+         load-bearing: a bare descendant `li > a` selector also matches
+         the nested sub-menu links, whose boxes use much shallower padding
+         than the top-level links, so the same underline bottom-offset
+         badly overshoots their shorter boxes and draws the line through
+         the text instead of under it. The underline is on ::before rather
+         than ::after because Divi's own menu.css already puts the
+         dropdown-caret pseudo-element on ::after with `top:50%!important`
+         plus a transform, which fights an ::after here for both position
+         and the scale transform.
+      b) Dropdown/sub-menu links (Services' dropdown, Call Us' phone
+         numbers) get a lighter-text hover instead — no underline, per
+         feedback that the list that drops down doesn't need one. #a8a8a8
+         is lighter than the sub-menu's default #767676 (a darker version
+         was tried first but kept flickering at the item's edge even after
+         the fix below, so reverted to lightening per feedback — not worth
+         more time chasing it). Scoped to `.sub-menu`, can't collide with (a).
+         The selector repeats Divi's own `.nav li ul.sub-menu ... a` shape
+         (its default-color rule for these links) rather than a shorter
+         version: a first attempt using just `.sub-menu li:hover>a` had
+         fewer element-type selectors than Divi's rule and lost on
+         specificity's element-count tiebreaker despite both having
+         !important and the same class count — confirmed by checking the
+         forced-:hover computed color, which came back unchanged.
+         It's `a:hover` directly, not `li:hover>a`: measured via CDP that
+         each sub-menu <li> renders ~100px wider than its own <a> (li
+         412–712px, a only 412–612px in one sample) — an unexplained gap
+         inherited from Divi's default list layout. Keying off the <li>'s
+         hover state meant the "hover zone" included that dead strip,
+         which is what caused the reported flicker right at the edge of
+         the visible link as the pointer crossed in/out of the mismatched
+         box. Hovering the link's own box directly removes that mismatch.
+         Also drops the inherited 300ms color transition (menu.css:
+         `ul li a{transition:color 300ms ease}`) to an instant swap, so
+         there's nothing left mid-fade for a fast pointer to catch.
+   ========================================================================== */
+
+.et_pb_menu_0_tb_header.et_pb_menu {
+	margin-bottom: 0 !important;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li > a {
+	position: relative;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li > a::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 22px;
+	height: 2px;
+	background-color: #511439;
+	transform: scaleX(0);
+	transition: transform 0.25s ease;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li:hover > a {
+	color: #5e033e !important;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li:hover > a::before {
+	transform: scaleX(1);
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .nav li ul.sub-menu a:hover {
+	color: #a8a8a8 !important;
+	transition: none;
+}
+
+/* Current-page indicator: reuses the hover underline above instead of
+   Divi's own default — a solid, full-height background block behind the
+   active item's text (its own menu.css sets this via the Divi Theme
+   Builder's "active link" colour option). That read as a heavy, dated
+   slab against this nav's otherwise flat/text-based style, and taking it
+   over the ::before underline already used for hover keeps "you're here"
+   and "hovering this" visually related instead of two unrelated
+   treatments. Text colour is reset alongside it — Divi's white swap for
+   this state assumed the background would still be there to read
+   against. */
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li.current-menu-item > a,
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li.current_page_item > a {
+	background-color: transparent !important;
+	color: #5e033e !important;
+}
+
+/* Divi's own auto-generated rule for this (Theme Builder header colour
+   settings, injected as an inline <style> — not this file, so not
+   editable at the source) is `.et-menu-nav li.current-menu-item a`, with
+   no direct-child combinator. That means it matches every link *nested
+   inside* the current top-level item too, not just its own — so on a
+   mega-menu item (Services, About Us, Call Us all have one), whichever
+   one is the current page painted its entire dropdown with this same
+   solid background, not just its own top-level link. The override above
+   only ever matched the top-level `> a`, so it never touched these.
+   Confirmed via computed style on a live sub-menu link before/after. */
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.current-menu-item .sub-menu a,
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.current_page_item .sub-menu a {
+	background-color: transparent !important;
+}
+
+/* Services' (and any other mega-menu item's) dropdown: 24 flat <li>s laid
+   out with Divi's default float:left + fixed 300px width, wrapping every
+   4 into what reads as a grid. Floats don't equalize row height though —
+   a single two-line title (e.g. "Active Release Technique") in one column
+   pushes only *that* column's next item down, while its row-neighbours in
+   other columns stay put. The result is a different amount of drift after
+   almost every row, which is what actually read as "disorganized"/hard to
+   scan, not the (now-fixed) background colour. Grid fixes this natively:
+   each row-track sizes to its tallest item and stretches every item in
+   that row to match, so all 4 columns stay aligned regardless of which
+   titles happen to wrap. */
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu {
+	display: grid !important;
+	grid-template-columns: repeat(4, 1fr);
+	column-gap: 40px;
+	row-gap: 6px;
+	padding: 24px 32px !important;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu > li {
+	float: none !important;
+	width: auto !important;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu > li > a {
+	display: block;
+	padding: 10px 0 !important;
+	border-bottom: 1px solid #eee2ea;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li.current-menu-item > a::before,
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li.current_page_item > a::before {
+	transform: scaleX(1);
+}
+
+/* Current page *inside* a dropdown (e.g. "Psychological Support" in the
+   Services list while you're on that page). Divi paints the active link with
+   a solid purple block (the same Theme Builder "active link" colour the
+   top-level override above removes) — and the earlier sub-menu override only
+   covered links *nested inside* the current top-level item, not the
+   sub-item that is itself current. Same language as the top-level "you're
+   here" treatment: no block, an underline under the title instead. At rest
+   it keeps the normal grey text; hovering still gives the normal lighter-text
+   hover (the :not(:hover) keeps this from fighting that rule), and the
+   underline stays so it still reads as the current page. */
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu li.current-menu-item > a,
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu li.current_page_item > a {
+	background-color: transparent !important;
+	text-decoration: underline;
+	text-decoration-color: #5e033e;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 5px;
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu li.current-menu-item > a:not(:hover),
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu li.current_page_item > a:not(:hover) {
+	color: #767676 !important;
+}
+
+/* ==========================================================================
    Location header — replaces what used to be a hand-authored raw HTML/CSS
-   blob duplicated independently on all 18 location pages (own inline
+   blob duplicated independently on every location page (own inline
    <style>, own button markup, a bare <table> for the services list, and a
    redundant lead-in sentence restating the H1). Now driven entirely by
    owc_location_* / owc_hours_* post meta through the shared
@@ -550,4 +733,88 @@ Text Domain: owc-child
 .owc-practitioner-grid-empty {
 	font-style: italic;
 	opacity: 0.7;
+}
+
+/* ==========================================================================
+   Mega Menu dropdown sub-items (the "Max Mega Menu" plugin — the mobile/
+   narrow-viewport nav, separate from Divi's own .et_pb_menu module fixed
+   above; #mega-menu-wrap-primary-menu is its own DOM tree with no shared
+   ancestor with that one). Its sub-menu links render in the site's dark
+   accent colour (#5e033e) as their *resting* state with no hover change at
+   all — confirmed via computed styles that this is constant regardless of
+   whether that top-level item's own page is the one currently being
+   viewed (not page-conditional, despite how it read). Reads as "always
+   highlighted" rather than a neutral default. Bringing it in line with
+   Divi's own sub-menu treatment elsewhere on the site: neutral grey at
+   rest, the accent colour reserved for hover.
+   One item (id 135-0, "Call Us") has its own black-text override
+   configured in the plugin's per-item settings — that's an ID selector,
+   so it keeps winning over this class-based rule regardless.
+   ========================================================================== */
+#mega-menu-wrap-primary-menu .mega-sub-menu a.mega-menu-link {
+	color: #767676 !important;
+	transition: color 0.2s ease;
+}
+
+#mega-menu-wrap-primary-menu .mega-sub-menu a.mega-menu-link:hover {
+	color: #5e033e !important;
+}
+
+/* The plugin's own hover state (Mega Menu > Menu Themes > Mega Menus >
+   Second Level Menu Items (Hover)) fills the whole item with a solid
+   background-color: #5e033e AND sets text color to that same #5e033e —
+   i.e. maroon-on-maroon, the text is only visible because color above
+   wins on specificity via !important; the plugin's own solid fill still
+   applies underneath it, reading as a heavy "block" out of step with the
+   underline language used everywhere else in this nav (top-level items,
+   the divider lines between sub-items). Swapping the fill for a bottom
+   underline via box-shadow (not border, so it doesn't shift layout/height
+   like a real border would) to match. */
+#mega-menu-wrap-primary-menu .mega-sub-menu a.mega-menu-link:hover,
+#mega-menu-wrap-primary-menu .mega-sub-menu a.mega-menu-link:focus {
+	background-color: transparent !important;
+	box-shadow: inset 0 -2px 0 0 #5e033e;
+	transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ==========================================================================
+   "Book Appointment" side tab (.icon-bar-tcul — defined in the site's custom
+   CSS, not this repo). The fixed, rotated box is 200px x 200px but only its
+   ~30px-wide link is the visible tab; the rest is transparent. That empty box
+   sits above the header (z-index 2) and was swallowing the pointer over the
+   left ~15% of the wide Services / Call Us dropdowns (x 113-200px), so the
+   menu closed as soon as the cursor reached that edge. Make the box itself
+   click-through and keep only the tab link interactive.
+   ========================================================================== */
+.icon-bar-tcul {
+	pointer-events: none;
+}
+
+.icon-bar-tcul a {
+	pointer-events: auto;
+}
+
+/* ==========================================================================
+   Full-bleed sections inside page content (see owc-custom
+   includes/layout-fixes.php: it swaps the old `width: 1920px; left: -30%`
+   hack for this class). A section nested in a narrow content row breaks out
+   to the full viewport width, centred on the viewport.
+   ========================================================================== */
+.et_pb_section.owc-breakout {
+	width: 100vw !important;
+	max-width: 100vw !important;
+	margin-left: calc(50% - 50vw) !important;
+	left: 0 !important;
+	position: relative;
+}
+
+/* 100vw includes the vertical scrollbar's width on desktop; clip that last
+   sliver rather than letting it create a horizontal scrollbar. */
+html:has(body.parent-pageid-12),
+html:has(body.page-id-12),
+html:has(body.page-id-44),
+html:has(body.page-id-46) {
+	/* `hidden`, not `clip`: a root element's `clip` isn't propagated to the
+	   viewport, so the page would still scroll sideways */
+	overflow-x: hidden;
 }

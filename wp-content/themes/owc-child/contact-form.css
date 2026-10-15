@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Contact form + details block (owc_contact_form_details_html()).
+   Shared by the Contact page and the homepage "Begin your journey" section.
+   Boxed fields, icon squares for the details, award badge — a light polish of
+   the original layout. Loads on page 41 and the front page (see functions.php).
+   ========================================================================== */
+
+.owc-cform {
+	color: #333333;
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.owc-cform h3 {
+	margin: 0 0 14px;
+	padding: 0;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #1a1a1a;
+}
+
+.owc-cform-grid {
+	display: grid;
+	gap: 40px;
+}
+
+@media (min-width: 900px) {
+	.owc-cform-grid {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		gap: 56px;
+	}
+}
+
+/* form: same boxed fields, just lighter + consistent */
+.owc-cform .gform_wrapper {
+	margin: 0;
+	padding: 0;
+}
+
+.owc-cform .gform_wrapper .gform_body {
+	width: 100%;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.owc-cform .gform_wrapper .gform_fields {
+	row-gap: 14px;
+	column-gap: 16px;
+}
+
+.owc-cform .gform_wrapper input[type="text"],
+.owc-cform .gform_wrapper input[type="email"],
+.owc-cform .gform_wrapper input[type="tel"],
+.owc-cform .gform_wrapper textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px 12px;
+	border: 1px solid #d3cbd0;
+	border-radius: 4px;
+	background: #ffffff;
+	font: inherit;
+	font-size: 14px;
+	color: #1a1a1a;
+	box-shadow: none;
+}
+
+.owc-cform .gform_wrapper textarea {
+	min-height: 110px;
+}
+
+.owc-cform .gform_wrapper input:focus,
+.owc-cform .gform_wrapper textarea:focus {
+	outline: 0;
+	border-color: #511439;
+	box-shadow: 0 0 0 2px rgba(81, 20, 57, 0.15);
+}
+
+.owc-cform .gform_wrapper .gfield_label,
+.owc-cform .gform_wrapper legend.gfield_label {
+	margin: 0 0 4px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1a1a1a;
+}
+
+.owc-cform .gform_wrapper .gfield_consent_label,
+.owc-cform .gform_wrapper .gfield_description {
+	font-size: 13px;
+	line-height: 1.5;
+	color: #666666;
+}
+
+.owc-cform .gform_wrapper .gform_footer {
+	margin: 20px 0 0;
+	padding: 0;
+}
+
+.owc-cform .gform_wrapper input[type="submit"],
+.owc-cform .gform_wrapper .gform_button {
+	padding: 12px 32px;
+	border: 0;
+	border-radius: 4px;
+	background: #511439;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.owc-cform .gform_wrapper input[type="submit"]:hover,
+.owc-cform .gform_wrapper .gform_button:hover {
+	background: #3d0f2b;
+}
+
+/* details: icon squares kept */
+.owc-cform-details p {
+	margin: 0 0 18px;
+	padding: 0;
+}
+
+.owc-cform .owc-cform-list {
+	display: grid;
+	gap: 14px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.owc-cform .owc-cform-list li {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.owc-cform .owc-cform-list li::before {
+	content: none;
+}
+
+.owc-cform-icon {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	background: #511439;
+	color: #ffffff;
+	font-size: 15px;
+}
+
+.owc-cform-list strong {
+	display: block;
+	font-weight: 600;
+	color: #1a1a1a;
+}
+
+.owc-cform-list a,
+.owc-cform a {
+	color: #511439;
+	overflow-wrap: anywhere;
+}
+
+.owc-cform .owc-cform-social {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.owc-cform .owc-cform-social li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.owc-cform .owc-cform-social li::before {
+	content: none;
+}
+
+.owc-cform .owc-cform-social a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	background: #511439;
+	color: #ffffff;
+	font-size: 15px;
+	text-decoration: none;
+}
+
+.owc-cform .owc-cform-social a:hover {
+	background: #3d0f2b;
+}
+
+.owc-cform-award {
+	display: block;
+	width: min(100%, 150px);
+	height: auto;
+	margin-top: 24px;
+}
+
+.owc-cform-legal {
+	margin: 16px 0 0;
+	padding: 0;
+	font-size: 13px;
+	color: #666666;
+}
+
+.owc-cform .owc-cform-clinic {
+	margin: 4px 0 18px;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-cform .gform_wrapper input[type="submit"],
+	.owc-cform .gform_wrapper .gform_button {
+		transition: none;
+	}
+}

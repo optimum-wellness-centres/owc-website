@@ -12,12 +12,16 @@ define( 'OWC_LOCATION_PARENT_PAGE_ID', 37 );
 function owc_location_field_keys() {
 	$keys = array(
 		'owc_location_phone',
+		'owc_location_fax',
+		'owc_location_email',
 		'owc_location_address_line1',
 		'owc_location_address_line2',
 		'owc_location_city',
 		'owc_location_province',
 		'owc_location_postal_code',
 		'owc_location_map_embed_url',
+		'owc_location_lat',
+		'owc_location_lng',
 		'owc_location_booking_url',
 		'owc_location_intro_heading',
 		'owc_location_intro_body',
@@ -39,12 +43,15 @@ function owc_is_location_page( $post_id ) {
 function owc_register_location_meta() {
 	$rich_text_fields  = array( 'owc_location_intro_body' );
 	$multiline_fields  = array( 'owc_location_services' );
+	$email_fields      = array( 'owc_location_email' );
 
 	foreach ( owc_location_field_keys() as $key ) {
 		if ( in_array( $key, $rich_text_fields, true ) ) {
 			$sanitize_callback = 'wp_kses_post';
 		} elseif ( in_array( $key, $multiline_fields, true ) ) {
 			$sanitize_callback = 'sanitize_textarea_field';
+		} elseif ( in_array( $key, $email_fields, true ) ) {
+			$sanitize_callback = 'sanitize_email';
 		} else {
 			$sanitize_callback = 'sanitize_text_field';
 		}
@@ -115,6 +122,16 @@ function owc_render_location_meta_box( $post ) {
 			<input type="text" id="owc_location_phone" name="owc_location_phone" value="<?php echo $v( 'owc_location_phone' ); ?>">
 		</div>
 		<div class="owc-field">
+			<label for="owc_location_fax">Fax</label>
+			<input type="text" id="owc_location_fax" name="owc_location_fax" value="<?php echo $v( 'owc_location_fax' ); ?>">
+		</div>
+		<div class="owc-field">
+			<label for="owc_location_email">Email</label>
+			<input type="email" id="owc_location_email" name="owc_location_email" value="<?php echo $v( 'owc_location_email' ); ?>">
+		</div>
+	</div>
+	<div class="owc-field-row">
+		<div class="owc-field">
 			<label for="owc_location_booking_url">Booking URL (Juvonno, overrides sitewide default)</label>
 			<input type="url" id="owc_location_booking_url" name="owc_location_booking_url" value="<?php echo $v( 'owc_location_booking_url' ); ?>">
 		</div>
@@ -149,6 +166,17 @@ function owc_render_location_meta_box( $post ) {
 		<div class="owc-field">
 			<label for="owc_location_map_embed_url">Google Maps Embed URL</label>
 			<input type="url" id="owc_location_map_embed_url" name="owc_location_map_embed_url" value="<?php echo $v( 'owc_location_map_embed_url' ); ?>">
+		</div>
+	</div>
+	<div class="owc-field-row">
+		<div class="owc-field">
+			<label for="owc_location_lat">Latitude</label>
+			<input type="text" id="owc_location_lat" name="owc_location_lat" value="<?php echo $v( 'owc_location_lat' ); ?>">
+		</div>
+		<div class="owc-field">
+			<label for="owc_location_lng">Longitude</label>
+			<input type="text" id="owc_location_lng" name="owc_location_lng" value="<?php echo $v( 'owc_location_lng' ); ?>">
+			<p class="description">Used to plot this clinic on the all-locations map on the Locations page. Right-click the spot on Google Maps and copy the coordinates shown at the top of the menu.</p>
 		</div>
 	</div>
 

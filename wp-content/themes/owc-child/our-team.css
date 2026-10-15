@@ -1,0 +1,260 @@
+/* ==========================================================================
+   "Our Team" directory page — [owc_clinic_directory] output.
+   Same editorial, no-card-chrome language as the practitioner panel and
+   location header: big confident type, a hairline rule instead of a boxed
+   card, generous whitespace instead of borders doing the separating.
+   Scoped under .owc-team-directory-page so it can't leak onto any other
+   page — this stylesheet only loads on page ID 37 (see functions.php).
+   ========================================================================== */
+
+.owc-team-directory-page {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 8px 0 64px;
+}
+
+/* Deliberately oversized, same treatment as .owc-practitioner-grid-heading
+   — the shared "Divi banner" above this (dynamic post_title, on every
+   "Specific Page" template) is plain and small, so this is the page's
+   real visual opener. rem + !important for the same reason documented
+   there: a global Divi rule (`h1, h2 { font-size: 28px !important }`)
+   otherwise wins, and em would be at the mercy of the ambient font-size. */
+.owc-team-directory-heading {
+	margin: 0 0 20px;
+	font-size: 3.5rem !important;
+	font-weight: 600;
+	line-height: 0.98;
+	letter-spacing: -0.02em;
+	color: #1a1a1a;
+}
+
+@media (max-width: 640px) {
+	.owc-team-directory-heading {
+		font-size: 2.25rem !important;
+	}
+}
+
+.owc-team-directory-intro {
+	max-width: 640px;
+	margin: 0 0 48px;
+}
+
+.owc-team-directory-intro p {
+	font-size: 1.05em;
+	line-height: 1.6;
+	color: #333333;
+	margin: 0;
+}
+
+.owc-team-directory-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	column-gap: 40px;
+	/* no row-gap: with subgrid tiles it also lands *between* each tile's own
+	   photo/name/address/phone tracks. The space between visual rows is each
+	   tile's margin-bottom instead (below). */
+	row-gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+@media (min-width: 640px) {
+	.owc-team-directory-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (min-width: 981px) {
+	.owc-team-directory-grid {
+		grid-template-columns: repeat(4, 1fr);
+		column-gap: 48px;
+	}
+}
+
+/* Subgrid, not a fixed/guessed height: each item spans the same 4 row
+   tracks (photo/name/address/phone) as its siblings, and the grid
+   sizes every track to the tallest thing actually in it *for that visual
+   row of clinics* — so a short row (all one-line addresses) stays tight,
+   and only the row containing a long address (e.g. Brentwood) grows, and
+   only by as much as that address actually needs. No line-count guessing,
+   and it can't drift no matter how an address wraps in the future. */
+.owc-team-directory-item {
+	/* anchors the title link's stretched ::after (whole-tile click target) */
+	position: relative;
+	list-style: none;
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-row: span 4;
+	row-gap: 0;
+	/* space between one visual row of clinics and the next */
+	margin-bottom: 40px;
+}
+
+@media (min-width: 981px) {
+	.owc-team-directory-item {
+		margin-bottom: 48px;
+	}
+}
+
+/* Square corners, matching .owc-practitioner-tile-trigger's "deliberately
+   un-rounded" precedent. 4:3 landscape (storefront/interior shots read
+   better wide than the practitioner grid's portrait 3:4) — set with
+   aspect-ratio rather than a fixed height so it scales with the column. */
+.owc-team-directory-photo {
+	grid-row: 1;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: #f2f0f1;
+	margin: 0 0 10px;
+}
+
+.owc-team-directory-photo-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Exterior (default) and interior (hover) stack in the same 4:3 box; the
+   interior sits on top at opacity 0 and fades in. Only present when both
+   photos exist for a clinic. */
+.owc-team-directory-photo {
+	position: relative;
+}
+
+.owc-team-directory-photo-hover {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+
+.owc-team-directory-item:hover .owc-team-directory-photo-hover,
+.owc-team-directory-item:focus-within .owc-team-directory-photo-hover {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-team-directory-photo-hover {
+		transition: none;
+	}
+}
+
+.owc-team-directory-photo-placeholder {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: #f2f0f1;
+}
+
+.owc-team-directory-name {
+	grid-row: 2;
+	align-self: start;
+	/* zero Divi's default heading/paragraph bottom padding so the text block
+	   stays compact now that the button row is gone */
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 1.15rem !important;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0.03em;
+	color: #1a1a1a;
+	text-transform: uppercase;
+}
+
+.owc-team-directory-address {
+	grid-row: 3;
+	align-self: start;
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 0.92em;
+	line-height: 1.4;
+	color: #333333;
+}
+
+.owc-team-directory-phone {
+	grid-row: 4;
+	align-self: start;
+	margin: 0;
+	padding: 0;
+	font-size: 0.92em;
+	line-height: 1.4;
+}
+
+.owc-team-directory-phone a {
+	color: #333333;
+	text-decoration: none;
+}
+
+.owc-team-directory-phone a:hover {
+	color: #511439;
+}
+
+/* The clinic title is the link: its ::after stretches over the whole tile
+   (photo included), and the phone number stays separately tappable above
+   it. Up-right arrow after the name nudges on hover. */
+.owc-team-directory-name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.owc-team-directory-name a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.owc-team-directory-arrow {
+	display: inline-block;
+	width: 0.85em;
+	height: 0.85em;
+	margin-left: 0.3em;
+	vertical-align: -0.02em;
+	transition: transform 0.25s ease;
+}
+
+.owc-team-directory-item.has-link:hover .owc-team-directory-name,
+.owc-team-directory-item.has-link:focus-within .owc-team-directory-name {
+	color: #511439;
+}
+
+.owc-team-directory-item.has-link:hover .owc-team-directory-arrow,
+.owc-team-directory-item.has-link:focus-within .owc-team-directory-arrow {
+	transform: translate(3px, -3px);
+}
+
+.owc-team-directory-name a:focus-visible {
+	outline: 2px solid #511439;
+	outline-offset: 4px;
+}
+
+.owc-team-directory-phone a {
+	position: relative;
+	z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-team-directory-arrow {
+		transition: none;
+	}
+}
+
+/* --- breadcrumb, matching the neuropathy page's treatment ------------- */
+
+.owc-team-directory-page .owc-breadcrumb,
+.owc-team-directory-page .owc-breadcrumb a,
+.owc-team-directory-page .owc-breadcrumb span {
+	font-size: 13px;
+	color: #8a8a8a;
+	text-decoration: none;
+}
+
+.owc-team-directory-page .owc-breadcrumb a:hover {
+	color: #511439;
+}
+
+.owc-team-directory-page .owc-breadcrumb-sep {
+	margin-inline: 4px;
+}

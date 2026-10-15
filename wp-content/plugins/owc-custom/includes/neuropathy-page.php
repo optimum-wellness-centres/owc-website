@@ -158,14 +158,17 @@ function owc_neuropathy_block_markup() {
 	// Real photos, live on the page. Referenced via the child theme URL so
 	// this resolves correctly in any environment.
 	$theme_images    = get_stylesheet_directory_uri() . '/images/';
-	$img_hero        = esc_url( $theme_images . 'neuro-hero.jpg' );
-	$img_causes      = esc_url( $theme_images . 'neuro-causes.jpeg' );
-	$img_manual      = esc_url( $theme_images . 'neuro-card-manual.jpeg' );
-	$img_shaker      = esc_url( $theme_images . 'neuro-shaker.jpg' );
-	$img_vibracussor = esc_url( $theme_images . 'neuro-vibracussor.jpg' );
-	$img_electrical  = esc_url( $theme_images . 'neuro-electrical.jpg' );
-	$img_light       = esc_url( $theme_images . 'neuro-light.jpg' );
-	$img_laser       = esc_url( $theme_images . 'neuro-laser.jpg' );
+	// .webp, resized to their actual rendered width (2x for retina) — the
+	// originals were straight-from-camera masters (up to 9920px wide,
+	// several MB apiece) served at full size with no compression pass.
+	$img_hero        = esc_url( $theme_images . 'neuro-hero.webp' );
+	$img_causes      = esc_url( $theme_images . 'neuro-causes.webp' );
+	$img_manual      = esc_url( $theme_images . 'neuro-card-manual.webp' );
+	$img_shaker      = esc_url( $theme_images . 'neuro-shaker.webp' );
+	$img_vibracussor = esc_url( $theme_images . 'neuro-vibracussor.webp' );
+	$img_electrical  = esc_url( $theme_images . 'neuro-electrical.webp' );
+	$img_light       = esc_url( $theme_images . 'neuro-light.webp' );
+	$img_laser       = esc_url( $theme_images . 'neuro-laser.webp' );
 
 	$b = <<<HTML
 <!-- wp:group {"tagName":"div","className":"owc-neuropathy-page","layout":{"type":"default"}} -->
@@ -204,11 +207,8 @@ function owc_neuropathy_block_markup() {
 <!-- wp:group {"tagName":"div","className":"owc-neuro-media-frame","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-media-frame">
 <!-- wp:image {"className":"owc-neuro-img owc-neuro-img-hero","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-img-hero"><img src="{$img_hero}" alt="A person seated on a couch holding one foot, experiencing discomfort in the foot and lower leg" /></figure>
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-img-hero"><img src="{$img_hero}" alt="A person seated on a couch holding one foot, experiencing discomfort in the foot and lower leg" width="2200" height="880" loading="eager" fetchpriority="high" /></figure>
 <!-- /wp:image -->
-<!-- wp:paragraph {"className":"owc-neuro-script"} -->
-<p class="owc-neuro-script">Move Better<br>Feel Better<br>Live Better</p>
-<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -292,7 +292,7 @@ function owc_neuropathy_block_markup() {
 <!-- wp:group {"tagName":"div","className":"owc-neuro-media-frame","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-media-frame">
 <!-- wp:image {"className":"owc-neuro-img owc-neuro-img-causes","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-img-causes"><img src="{$img_causes}" alt="A person walking outdoors on a tree-lined path, seen from behind at ground level" /></figure>
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-img-causes"><img src="{$img_causes}" alt="A person walking outdoors on a tree-lined path, seen from behind at ground level" width="1100" height="880" loading="lazy" /></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"owc-neuro-script owc-neuro-script-causes"} -->
 <p class="owc-neuro-script owc-neuro-script-causes">Support for a More Active You</p>
@@ -359,14 +359,14 @@ function owc_neuropathy_block_markup() {
 <h2 class="wp-block-heading owc-neuro-h2">A Personalized Approach to Neuropathy Care</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Our multidisciplinary approach uses advanced therapies to reduce symptoms, improve nerve function and support your body&#8217;s natural healing process. Depending on your individual needs, your treatment plan may include:</p>
+<p>Our multi-modal approach uses therapies to reduce symptoms, improve nerve function and support your body&#8217;s natural healing process. Depending on your individual needs, your treatment plan may include:</p>
 <!-- /wp:paragraph -->
 <!-- wp:columns {"className":"owc-neuro-protocol-cards"} -->
 <div class="wp-block-columns owc-neuro-protocol-cards">
 <!-- wp:column {"className":"owc-neuro-card"} -->
 <div class="wp-block-column owc-neuro-card">
-<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_shaker}" alt="A patient standing on a vibration plate, supported by a clinician" class="owc-neuro-img-top" /></figure>
+<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img owc-neuro-img-top","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img owc-neuro-img-top"><img src="{$img_shaker}" alt="A patient standing on a vibration plate, supported by a clinician" width="900" height="676" loading="lazy" /></figure>
 <!-- /wp:image -->
 <!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-card-body">
@@ -383,7 +383,7 @@ function owc_neuropathy_block_markup() {
 <!-- wp:column {"className":"owc-neuro-card"} -->
 <div class="wp-block-column owc-neuro-card">
 <!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_laser}" alt="A clinician administering laser therapy to a patient&apos;s foot" /></figure>
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_laser}" alt="A clinician administering laser therapy to a patient&apos;s foot" width="900" height="676" loading="lazy" /></figure>
 <!-- /wp:image -->
 <!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-card-body">
@@ -400,7 +400,7 @@ function owc_neuropathy_block_markup() {
 <!-- wp:column {"className":"owc-neuro-card"} -->
 <div class="wp-block-column owc-neuro-card">
 <!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_electrical}" alt="A bio-mimetic electrical stimulation device with electrode pads" /></figure>
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_electrical}" alt="A bio-mimetic electrical stimulation device with electrode pads" width="900" height="600" loading="lazy" /></figure>
 <!-- /wp:image -->
 <!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-card-body">
@@ -417,7 +417,7 @@ function owc_neuropathy_block_markup() {
 <!-- wp:column {"className":"owc-neuro-card"} -->
 <div class="wp-block-column owc-neuro-card">
 <!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_light}" alt="A photobiomodulation light therapy panel emitting red near-infrared light" /></figure>
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_light}" alt="A photobiomodulation light therapy panel emitting red near-infrared light" width="900" height="600" loading="lazy" /></figure>
 <!-- /wp:image -->
 <!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-card-body">
@@ -433,8 +433,8 @@ function owc_neuropathy_block_markup() {
 <!-- /wp:column -->
 <!-- wp:column {"className":"owc-neuro-card"} -->
 <div class="wp-block-column owc-neuro-card">
-<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_vibracussor}" alt="A clinician using a Vibracussor percussive therapy device on a patient&apos;s leg" class="owc-neuro-img-top" /></figure>
+<!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img owc-neuro-img-top","sizeSlug":"large"} -->
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img owc-neuro-img-top"><img src="{$img_vibracussor}" alt="A clinician using a Vibracussor percussive therapy device on a patient&apos;s leg" width="900" height="676" loading="lazy" /></figure>
 <!-- /wp:image -->
 <!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-card-body">
@@ -451,7 +451,7 @@ function owc_neuropathy_block_markup() {
 <!-- wp:column {"className":"owc-neuro-card"} -->
 <div class="wp-block-column owc-neuro-card">
 <!-- wp:image {"className":"owc-neuro-img owc-neuro-card-img","sizeSlug":"large"} -->
-<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_manual}" alt="A chiropractor performing a spinal adjustment on a patient" /></figure>
+<figure class="wp-block-image size-large owc-neuro-img owc-neuro-card-img"><img src="{$img_manual}" alt="A chiropractor performing a spinal adjustment on a patient" width="900" height="600" loading="lazy" /></figure>
 <!-- /wp:image -->
 <!-- wp:group {"tagName":"div","className":"owc-neuro-card-body","layout":{"type":"default"}} -->
 <div class="wp-block-group owc-neuro-card-body">

@@ -21,6 +21,11 @@ class OWC_Llm_Classifier {
 	const ENDPOINT    = 'https://api.anthropic.com/v1/messages';
 	const API_VERSION = '2023-06-01';
 
+	// Bump this whenever the prompt/payload shape changes, so cached results
+	// (keyed by provider-text hash) get invalidated and re-classified even
+	// though the provider's own text didn't change.
+	const PROMPT_VERSION = 3;
+
 	private $config;
 	private $cache_file;
 	private $errors = array();
@@ -89,7 +94,7 @@ class OWC_Llm_Classifier {
 	}
 
 	private function hash_provider( array $p ) {
-		return hash( 'sha256', implode( '|', array( $p['tab'], $p['col_a'], $p['areas'], $p['modalities'] ) ) );
+		return hash( 'sha256', self::PROMPT_VERSION . '|' . implode( '|', array( $p['tab'], $p['col_a'], $p['areas'], $p['modalities'] ) ) );
 	}
 
 	/**
@@ -99,18 +104,22 @@ class OWC_Llm_Classifier {
 		$payload = array();
 		foreach ( $chunk as $key => $p ) {
 			$payload[] = array(
-				'key'        => $key,
-				'discipline' => $p['tab'],
-				'label'      => $p['col_a'],
-				'areas_of_interest' => $p['areas'],
-				'modalities' => $p['modalities'],
+				'key'                => $key,
+				'discipline_tab'     => $p['tab'],
+				'sheet_column_a_note' => $p['col_a'],
+				'areas_of_interest'  => $p['areas'],
+				'modalities'         => $p['modalities'],
 			);
 		}
 
-		$system = "You classify healthcare providers into additional clinical services they offer, based on free-text notes a clinic manager wrote. "
+		$system = "You classify healthcare providers into additional clinical services they offer, based on free-text notes a clinic manager wrote in a spreadsheet. "
+			. 'Each provider has: discipline_tab (their base discipline, already handled separately — do not re-derive it), '
+			. 'sheet_column_a_note (a short freeform note that sometimes states a specialty directly and plainly, e.g. "OSTEOPATH", "RMT & OSTEOPATH", "ACUP & OSTEOPATH" — treat an exact or near-exact mention of a service name here as a strong, sufficient signal on its own), '
+			. 'areas_of_interest and modalities (longer free text, may be empty). '
 			. 'Only choose from this exact list of services: ' . implode( ', ', $services ) . ". "
-			. 'Be conservative: include a service for a provider ONLY if their text clearly and specifically indicates it (a plain mention of the modality name, or an unambiguous synonym). '
-			. "If the text is vague, unrelated, or you are not confident, omit that service for that provider — do not guess. "
+			. 'Include a service for a provider when ANY of their fields clearly indicates it — either a direct mention in sheet_column_a_note, or a clear, specific, unambiguous mention in areas_of_interest/modalities. '
+			. "If nothing across all fields is clear, omit that service for that provider — do not guess from vague or unrelated text. "
+			. 'Traditional Chinese Medicine specifically needs more than a bare "acupuncture" mention — a chiropractor or physiotherapist listing "acupuncture" almost always means dry-needling/chiropractic acupuncture, not TCM. Only include Traditional Chinese Medicine when the text itself names Chinese medicine, TCM, herbal medicine, cupping+TCM, or similar — not from the word "acupuncture" alone. '
 			. 'A provider commonly has zero, one, or a few of these; most providers will match none. '
 			. 'Respond with ONLY a single JSON object mapping each input "key" to an array of matched service names (using the exact spelling from the list). '
 			. 'Include every input key, using an empty array [] when nothing matches. No prose, no markdown fences, no explanation — JSON only.';
@@ -164,13 +173,23 @@ class OWC_Llm_Classifier {
 			return array();
 		}
 
-		// Guard against the model inventing service names.
+		// Guard against the model inventing service names, and enforce any
+		// tab restrictions (e.g. TCM only from ACUP/NATUROPATH) regardless of
+		// what the model returned.
+		$tab_restrictions = $this->config['llm_service_tabs'] ?? array();
 		$clean = array();
 		foreach ( $parsed as $key => $list ) {
 			if ( ! is_array( $list ) ) {
 				continue;
 			}
-			$clean[ $key ] = array_values( array_intersect( $list, $services ) );
+			$list = array_intersect( $list, $services );
+			$tab  = $chunk[ $key ]['tab'] ?? null;
+			foreach ( $list as $i => $service_name ) {
+				if ( isset( $tab_restrictions[ $service_name ] ) && ! in_array( $tab, $tab_restrictions[ $service_name ], true ) ) {
+					unset( $list[ $i ] );
+				}
+			}
+			$clean[ $key ] = array_values( $list );
 		}
 
 		return $clean;
