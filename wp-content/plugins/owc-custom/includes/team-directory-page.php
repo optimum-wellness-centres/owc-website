@@ -238,7 +238,7 @@ function owc_team_hero_shortcode() {
 	return owc_collage_hero_html(
 		array(
 			'photos' => owc_collage_practitioner_photos(),
-			'row'    => 128,
+			'row'    => 120,
 			'class'  => 'owc-team-hero',
 			'inner'  => '<p class="owc-collage-eyebrow">Optimum Wellness Centres</p>'
 				. '<h1 class="owc-collage-title">Our <span>team.</span></h1>'

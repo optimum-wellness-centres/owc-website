@@ -251,6 +251,25 @@ function owc_child_enqueue_service_hero_styles() {
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_service_hero_styles' );
 
 /**
+ * Clinic pages hero (clinic-hero.css): every child page of Our Team (page 37).
+ */
+function owc_child_enqueue_clinic_hero_styles() {
+	if ( ! is_page() || 37 !== (int) wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return;
+	}
+
+	$path = get_stylesheet_directory() . '/clinic-hero.css';
+
+	wp_enqueue_style(
+		'owc-clinic-hero',
+		get_stylesheet_directory_uri() . '/clinic-hero.css',
+		array( 'owc-child-style' ),
+		file_exists( $path ) ? filemtime( $path ) : wp_get_theme()->get( 'Version' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_clinic_hero_styles' );
+
+/**
  * Services landing page (ID 12) CSS — [owc_services_page]. Scoped under
  * .owc-services-page in the stylesheet itself.
  */

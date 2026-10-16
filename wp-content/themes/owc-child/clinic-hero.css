@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Clinic pages hero — the Theme Builder "Children of Specific Pages: Our Team"
+   body layout (ID 824: every clinic page under Our Team). It was a stock photo
+   with a flat 40% black box and a small centred title; now the photo sits under
+   the same burgundy shade as the Our Team / Careers banners, with a left-aligned
+   eyebrow + title at the bottom-left, like the Services pages.
+
+   The classes (.owc-clinic-hero / -row / -title) are module classes set in that
+   layout — the layout edit must exist in the DB for this CSS to apply (original
+   saved in _clinic_hero_backup/, see REVERT.md there). Loads on children of
+   page 37 only (see functions.php). Title size uses rem + !important like the
+   other pages (global Divi `h1, h2 { font-size: 28px !important }`).
+   ========================================================================== */
+
+.owc-clinic-hero.et_pb_section {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	min-height: clamp(320px, 34vw, 460px);
+	padding: 0 !important;
+	background-color: #3d0f2b; /* readable fallback if the image is missing */
+	background-size: cover;
+	background-position: 62% center; /* the clinician and patient sit right of centre */
+	overflow: hidden;
+}
+
+.owc-clinic-hero.et_pb_section::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background:
+		linear-gradient(90deg, rgba(40, 8, 27, 0.9) 0%, rgba(61, 15, 43, 0.66) 38%, rgba(61, 15, 43, 0.2) 72%, rgba(61, 15, 43, 0) 100%),
+		linear-gradient(0deg, rgba(40, 8, 27, 0.5), rgba(40, 8, 27, 0) 45%);
+	pointer-events: none;
+}
+
+.owc-clinic-hero .owc-clinic-hero-row.et_pb_row {
+	position: relative;
+	z-index: 1;
+	width: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	box-sizing: border-box;
+	/* clear of the fixed "Book Appointment" side tab */
+	padding: 0 24px clamp(32px, 4.5vw, 56px) clamp(56px, 5vw, 80px) !important;
+	background: none !important;
+}
+
+.owc-clinic-hero-row .et_pb_column,
+.owc-clinic-hero-row .et_pb_module { margin-bottom: 0 !important; }
+
+.owc-clinic-hero-title .et_pb_text_inner { text-align: left; }
+
+.owc-clinic-hero-title .owc-clinic-hero-eyebrow {
+	margin: 0 0 16px;
+	padding: 0;
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.78);
+}
+
+.owc-clinic-hero-title h2.owc-clinic-hero-title-text {
+	max-width: 16ch;
+	margin: 0;
+	padding: 0;
+	font-size: clamp(2.25rem, 5vw, 4.25rem) !important;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	text-align: left;
+	color: #fff;
+	text-shadow: 0 1px 24px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 640px) {
+	.owc-clinic-hero .owc-clinic-hero-row.et_pb_row {
+		padding-left: 48px !important;
+		padding-right: 20px !important;
+	}
+}

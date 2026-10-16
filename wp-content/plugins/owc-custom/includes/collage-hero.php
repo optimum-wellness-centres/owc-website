@@ -39,13 +39,19 @@ const OWC_COLLAGE_SWAPS = array(
 	array( 2979, 940 ),
 	array( 2979, 1000 ),
 	array( 3093, 881 ),
+	array( 863, 893 ),
+	array( 932, 3112 ),
+	array( 2979, 958 ),
+	array( 879, 3239 ),
+	array( 879, 2722 ),
+	array( 2979, 3150 ),
 );
 
 /**
  * Practitioner photos as array( url, ratio, attachment id ), in a fixed
  * shuffled order so neighbouring tiles don't cluster one clinic's staff.
  */
-function owc_collage_practitioner_photos( $limit = 80 ) {
+function owc_collage_practitioner_photos( $limit = 96 ) {
 	$ids = get_posts(
 		array(
 			'post_type'      => 'owc_practitioner',
@@ -186,7 +192,7 @@ function owc_collage_hero_html( array $args ) {
 
 	$tiles = '';
 	foreach ( $args['photos'] as $p ) {
-		$tiles .= '<span class="owc-collage-tile" style="--r:' . esc_attr( $p[1] ) . '"><img class="no-lazyload" src="' . esc_url( $p[0] ) . '" alt="" width="' . (int) round( $p[1] * 128 ) . '" height="128" loading="lazy" decoding="async"></span>';
+		$tiles .= '<span class="owc-collage-tile" style="--r:' . esc_attr( $p[1] ) . '"><img class="no-lazyload" src="' . esc_url( $p[0] ) . '" alt="" width="' . (int) round( $p[1] * $args['row'] ) . '" height="' . (int) $args['row'] . '" loading="lazy" decoding="async"></span>';
 	}
 
 	return '<section class="owc-collage-hero ' . esc_attr( $args['class'] ) . '" style="--c-row:' . (int) $args['row'] . 'px;--c-pos:' . esc_attr( $args['pos'] ) . '">'
