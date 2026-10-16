@@ -89,7 +89,7 @@ function owc_services_descriptions() {
  * as the homepage services grid: page ID => either a file in uploads/2025/01/ ('upload:')
  * or one in the theme's images/ folder ('theme:'). Both are versioned by file mtime.
  * Chiropractic 485, Physiotherapy 595, Massage 560, Psychological Support 605,
- * Naturopathic Medicine 583, Custom Orthotics 529, Laser Therapy 556, Cosmetic (facial) Acupuncture 1673.
+ * Naturopathic Medicine 583, Custom Orthotics 529, Laser Therapy 556, Cosmetic (facial) Acupuncture 1673, Kinesiology 3191.
  */
 function owc_services_tile_photo_overrides() {
 	return array(
@@ -100,6 +100,7 @@ function owc_services_tile_photo_overrides() {
 		583 => array( 'upload:services17.jpg', 'Herbs and a mortar and pestle' ),
 		529 => array( 'theme:home-service-orthotics.webp', 'Placing a custom orthotic insole into a shoe' ),
 		1673 => array( 'theme:service-cosmetic-acupuncture.webp', 'Facial acupuncture needle placed on the forehead' ),
+		3191 => array( 'theme:service-kinesiology.webp', 'Physiotherapist guiding a patient through a dumbbell exercise' ),
 		556 => array( 'theme:home-service-laser.webp', 'Laser therapy applied to a knee' ),
 	);
 }
@@ -246,25 +247,35 @@ function owc_services_page_shortcode() {
 add_shortcode( 'owc_services_page', 'owc_services_page_shortcode' );
 
 /**
- * Cosmetic (facial) Acupuncture: use the facial-acupuncture photo as that page's banner.
- * The banner is Divi's dynamic "featured image" background; swapping it here keeps the
- * shared featured image (also used by other acupuncture pages) and the database untouched.
+ * Service pages whose banner uses a dedicated photo: page ID => [ theme image, CSS background-position ].
+ * The banner is Divi's dynamic "featured image" background; swapping it here keeps the shared
+ * featured image (other pages use it too) and the database untouched. The position frames the
+ * subject in the wide crop.
  */
-function owc_cosmetic_acupuncture_banner_url( $url, $post ) {
-	$post_id = $post ? get_post( $post )->ID : 0;
-	if ( 1673 === (int) $post_id && is_singular( 'page' ) ) {
-		return owc_child_versioned_image( 'service-cosmetic-acupuncture.webp' );
+function owc_service_banner_photos() {
+	return array(
+		1673 => array( 'service-cosmetic-acupuncture.webp', 'center 50%' ), // Cosmetic (facial) Acupuncture.
+		3191 => array( 'service-kinesiology.webp', 'center 45%' ),         // Kinesiology.
+	);
+}
+
+function owc_service_banner_url( $url, $post ) {
+	$photos  = owc_service_banner_photos();
+	$post_id = $post ? (int) get_post( $post )->ID : 0;
+	if ( isset( $photos[ $post_id ] ) && is_singular( 'page' ) ) {
+		return owc_child_versioned_image( $photos[ $post_id ][0] );
 	}
 	return $url;
 }
-add_filter( 'post_thumbnail_url', 'owc_cosmetic_acupuncture_banner_url', 10, 2 );
+add_filter( 'post_thumbnail_url', 'owc_service_banner_url', 10, 2 );
 
-// Frame the face in the wide banner (keep the eyes in the wide crop).
 add_action(
 	'wp_head',
 	function () {
-		if ( is_page( 1673 ) ) {
-			echo '<style>body.page-id-1673 .owc-service-hero.et_pb_section{background-position:center 50%!important}</style>' . "\n";
+		$photos = owc_service_banner_photos();
+		$id     = is_page() ? get_queried_object_id() : 0;
+		if ( isset( $photos[ $id ] ) ) {
+			echo '<style>body.page-id-' . (int) $id . ' .owc-service-hero.et_pb_section{background-position:' . esc_html( $photos[ $id ][1] ) . '!important}</style>' . "\n";
 		}
 	},
 	99
