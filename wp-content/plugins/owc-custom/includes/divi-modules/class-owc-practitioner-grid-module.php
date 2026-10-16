@@ -98,7 +98,23 @@ class OWC_Practitioner_Grid_Module extends ET_Builder_Module {
 				?>
 				<button type="button" class="owc-practitioner-tile-trigger" data-owc-panel="<?php echo esc_attr( $panel_id ); ?>" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">
 					<span class="owc-practitioner-photo">
-						<?php if ( has_post_thumbnail( $practitioner->ID ) ) : ?>
+						<?php
+						// Pre-cropped card photo (3:4, same chest-up framing for everyone):
+						// images/practitioners/{attachment id}.webp, built by
+						// tools/make-practitioner-crops.py. Falls back to the WordPress image.
+						$card_thumb = (int) get_post_thumbnail_id( $practitioner->ID );
+						$card_rel   = '/images/practitioners/' . $card_thumb . '.webp';
+						$card_path  = get_stylesheet_directory() . $card_rel;
+						?>
+						<?php if ( $card_thumb && file_exists( $card_path ) ) : ?>
+							<?php
+							$card_size = getimagesize( $card_path );
+							echo '<img src="' . esc_url( get_stylesheet_directory_uri() . $card_rel . '?ver=' . filemtime( $card_path ) ) . '"'
+								. ' alt="' . esc_attr( get_the_title( $practitioner ) ) . '"'
+								. ( $card_size ? ' width="' . (int) $card_size[0] . '" height="' . (int) $card_size[1] . '"' : '' )
+								. ' loading="lazy" decoding="async">';
+							?>
+						<?php elseif ( has_post_thumbnail( $practitioner->ID ) ) : ?>
 							<?php
 							// 'medium' (300px max) was being upscaled by CSS to fill tiles that
 							// render 300-370px+ wide on desktop — visibly softer than the source
