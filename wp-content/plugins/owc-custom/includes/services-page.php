@@ -244,3 +244,28 @@ function owc_services_page_shortcode() {
 	return ob_get_clean();
 }
 add_shortcode( 'owc_services_page', 'owc_services_page_shortcode' );
+
+/**
+ * Cosmetic (facial) Acupuncture: use the facial-acupuncture photo as that page's banner.
+ * The banner is Divi's dynamic "featured image" background; swapping it here keeps the
+ * shared featured image (also used by other acupuncture pages) and the database untouched.
+ */
+function owc_cosmetic_acupuncture_banner_url( $url, $post ) {
+	$post_id = $post ? get_post( $post )->ID : 0;
+	if ( 1673 === (int) $post_id && is_singular( 'page' ) ) {
+		return owc_child_versioned_image( 'service-cosmetic-acupuncture.webp' );
+	}
+	return $url;
+}
+add_filter( 'post_thumbnail_url', 'owc_cosmetic_acupuncture_banner_url', 10, 2 );
+
+// Frame the face in the wide banner (the default centre crop cuts through the eyes).
+add_action(
+	'wp_head',
+	function () {
+		if ( is_page( 1673 ) ) {
+			echo '<style>body.page-id-1673 .owc-service-hero.et_pb_section{background-position:center 28%!important}</style>' . "\n";
+		}
+	},
+	99
+);
