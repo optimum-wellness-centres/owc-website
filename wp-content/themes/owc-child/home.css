@@ -160,6 +160,28 @@
 	.owc-home-advantage-buttons {
 		flex-wrap: wrap;
 	}
+
+	/* The five checkpoints: a wrapping flex row centred each line on its own, so the two
+	   short items floated in from the edge while the long ones filled the width. On a phone
+	   they become one left-aligned column (ticks lined up, wrapped lines hanging under the
+	   text) and the column as a whole is centred. Divi also gives the <ul> its own padding,
+	   which pushed the whole list off-centre. */
+	.owc-home-advantage-list {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		justify-content: flex-start;
+		gap: 14px;
+		width: fit-content;
+		max-width: 100%;
+		margin: 0 auto !important;
+		padding: 0 !important;
+	}
+
+	.owc-home-advantage-list li {
+		padding-left: 28px;
+		line-height: 1.5;
+	}
 }
 
 /* --- FAQ accordion ------------------------------------------------------
@@ -265,6 +287,12 @@
 	.owc-home-reviews-cta-column {
 		justify-content: center;
 		margin-top: 20px;
+	}
+
+	/* The button used to sit flush against the review panel (Divi zeroes the column's own
+	   bottom margin), so the breathing room goes on the row that holds heading + button. */
+	.owc-home-reviews-section .owc-home-reviews-header-row.et_pb_row {
+		padding-bottom: 36px !important;
 	}
 }
 
