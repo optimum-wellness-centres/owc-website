@@ -259,12 +259,12 @@ function owc_cosmetic_acupuncture_banner_url( $url, $post ) {
 }
 add_filter( 'post_thumbnail_url', 'owc_cosmetic_acupuncture_banner_url', 10, 2 );
 
-// Frame the face in the wide banner (the default centre crop cuts through the eyes).
+// Frame the face in the wide banner (keep the eyes in the wide crop).
 add_action(
 	'wp_head',
 	function () {
 		if ( is_page( 1673 ) ) {
-			echo '<style>body.page-id-1673 .owc-service-hero.et_pb_section{background-position:center 28%!important}</style>' . "\n";
+			echo '<style>body.page-id-1673 .owc-service-hero.et_pb_section{background-position:center 50%!important}</style>' . "\n";
 		}
 	},
 	99
