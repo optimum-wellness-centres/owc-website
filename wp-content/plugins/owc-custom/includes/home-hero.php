@@ -16,9 +16,9 @@ defined( 'ABSPATH' ) || exit;
  *
  * Five slots (video / photo alternating), auto-advancing, each holding two media items (video or
  * photo) that alternate in place while that slot is showing:
- *   0. video — stitched "get back to the things you love" clip (6 clips, ~15.5s)
+ *   0. video + video — chiropractic adjustment / spine explanation
  *   1. photo — MVA / WCB
- *   2. video + video — chiropractic adjustment / spine explanation
+ *   2. video — stitched "get back to the things you love" clip (5 clips, ~13s)
  *   3. photo + photo — couples (placeholder stock, see below)
  *   4. video + video — shoulder mobilization / kinesio taping
  *
@@ -57,18 +57,21 @@ function owc_home_hero_shortcode() {
 
 	$slots = array(
 		array(
-			// "Get back to the things you love": ONE stitched clip (dogs / learning to ride a
-			// bike / basketball x2, crossfaded, ~15.5s loop) — replaces the old joggers/hockey
-			// photo pair. Built from three Adobe Stock clips; see tools/make-hero-getback.sh.
-			'media'   => array(
+			'media' => array(
 				array(
 					'type'   => 'video',
-					'src'    => $videos . 'hero-5-get-back.mp4',
-					'poster' => $videos . 'hero-5-get-back-poster.jpg',
-					'alt'    => 'Two women running with their dogs, a father helping his daughter ride a bike, and a game of basketball',
+					'src'    => $videos . 'hero-1-adjustment.mp4',
+					'poster' => $videos . 'hero-1-adjustment-poster.jpg',
+					'alt'    => 'Chiropractor performing a spinal adjustment',
+				),
+				array(
+					'type'   => 'video',
+					'src'    => $videos . 'hero-4-explain.mp4',
+					'poster' => $videos . 'hero-4-explain-poster.jpg',
+					'alt'    => 'Clinician explaining spine anatomy on a model',
 				),
 			),
-			'heading' => 'Get Back to the Things You Love',
+			'heading' => 'Chiropractors In Calgary Providing Unmatched Care',
 		),
 		array(
 			// MVA / WCB slide. Heading = the old slider's MVA slide, as plain text
@@ -89,21 +92,18 @@ function owc_home_hero_shortcode() {
 			'heading' => 'Calgary Motor Vehicle Accident & Workplace Injury Rehabilitation | Expert Care',
 		),
 		array(
-			'media' => array(
+			// "Get back to the things you love": ONE stitched clip (dogs / learning to ride a
+			// bike / basketball, crossfaded, ~13s loop) — replaces the old joggers/hockey
+			// photo pair. Built from three Adobe Stock clips; see tools/make-hero-getback.sh.
+			'media'   => array(
 				array(
 					'type'   => 'video',
-					'src'    => $videos . 'hero-1-adjustment.mp4',
-					'poster' => $videos . 'hero-1-adjustment-poster.jpg',
-					'alt'    => 'Chiropractor performing a spinal adjustment',
-				),
-				array(
-					'type'   => 'video',
-					'src'    => $videos . 'hero-4-explain.mp4',
-					'poster' => $videos . 'hero-4-explain-poster.jpg',
-					'alt'    => 'Clinician explaining spine anatomy on a model',
+					'src'    => $videos . 'hero-5-get-back.mp4',
+					'poster' => $videos . 'hero-5-get-back-poster.jpg',
+					'alt'    => 'Two women running with their dogs, a father helping his daughter ride a bike, and a game of basketball',
 				),
 			),
-			'heading' => 'Chiropractors In Calgary Providing Unmatched Care',
+			'heading' => 'Get Back to the Things You Love',
 		),
 		array(
 			'media' => array(
