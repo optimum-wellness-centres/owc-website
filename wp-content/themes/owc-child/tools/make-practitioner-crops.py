@@ -17,7 +17,9 @@ falls back to the WordPress "large" image (full-length shots show their hips).
 
 Per-photo tweaks live in practitioner-crop-tweaks.json: "tighten" (extra zoom, e.g.
 0.1 = head 10% larger in the frame, i.e. cropped in from the bottom), "match_group"
-(attachment IDs framed with the same head size as the "match_head_frac_of" person)
+(attachment IDs framed with the same head size as the "match_head_frac_of" person),
+"headroom" (override of the 10% space above the head, as a fraction of the frame; lower
+puts the head higher in the card)
 and "source" (use a different image file, path relative to the theme, for an attachment,
 e.g. a replacement photo that isn't in the media library). On plain backgrounds the canvas is extended upward
 with the background colour when a photo has no room for the headroom.
@@ -73,6 +75,7 @@ def head_top(im, x, w):
 
 tweaks = json.load(open(os.path.join(here, 'practitioner-crop-tweaks.json')))
 TIGHT, GROUP, SOURCE = tweaks.get('tighten', {}), set(tweaks.get('match_group', [])), tweaks.get('source', {})
+HEADROOM = tweaks.get('headroom', {})
 theme_dir = os.path.abspath(os.path.join(here, '..'))
 site_root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
 
@@ -82,6 +85,7 @@ def plain_bg(im):
     return (tuple(int(v) for v in np.median(corners, axis=0)) if corners.std(axis=0).max() < 12 else None)
 
 def frame(im, att, box, head_frac):
+    top_margin = HEADROOM.get(att, TOP_MARGIN)
     """Returns (cropped image, effective head fraction)."""
     W, H = im.size
     x, y, w, h = box
@@ -92,7 +96,7 @@ def frame(im, att, box, head_frac):
         head_h, top = 1.35 * h, y - 0.35 * h
     Hc = head_h / head_frac; Wc = Hc * 0.75; cx = x + w / 2
     if Hc > H or Wc > W:                      # tighter than the target: only trim space above the head
-        want = TOP_MARGIN * Hc                # ...or, if there's too little headroom, add some (plain backgrounds)
+        want = top_margin * Hc                # ...or, if there's too little headroom, add some (plain backgrounds)
         if top < 0.6 * want and plain_bg(im):
             t = top - want
             Hc = H - t; Wc = Hc * 0.75
@@ -103,7 +107,7 @@ def frame(im, att, box, head_frac):
             if Wc > W: Wc = W; Hc = Wc / 0.75
             t = min(t, H - Hc)
     else:
-        t = min(top - TOP_MARGIN * Hc, H - Hc)
+        t = min(top - top_margin * Hc, H - Hc)
     left = min(max(cx - Wc / 2, 0), W - Wc)
     bg = plain_bg(im) if t < 0 else None
     if t < 0 and bg:                          # no room above: extend the plain background upward
