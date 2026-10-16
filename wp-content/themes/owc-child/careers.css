@@ -101,11 +101,16 @@ a:hover > .owc-careers-arrow { transform: translateX(4px); }
 /* --- who we are ------------------------------------------------------- */
 
 .owc-careers-who { padding: 88px 0 56px; }
+/* A grid, not CSS multi-column: with `columns`, the browser pushed the middle paragraph
+   down by a line so the three columns started at different heights. Each paragraph is
+   now its own grid cell, all aligned to the top. */
 .owc-careers-cols {
-	columns: 3 260px;
-	column-gap: clamp(28px, 4vw, 56px);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	align-items: start;
+	gap: 0 clamp(28px, 4vw, 56px);
 }
-.owc-careers-cols p { margin: 0 0 1.1em; padding: 0; break-inside: avoid; }
+.owc-careers-cols p { margin: 0 0 1.1em; padding: 0; }
 
 /* --- event-photo slideshow ------------------------------------------- */
 

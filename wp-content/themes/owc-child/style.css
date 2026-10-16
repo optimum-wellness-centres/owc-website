@@ -563,56 +563,96 @@ Text Domain: owc-child
 	left: 0;
 	right: 0;
 	bottom: 0;
-	padding: 28px 44px 16px 16px;
+	padding: 72px 88px 20px 20px; /* clears the white "Bio" pill */
 	background: linear-gradient(
 		to top,
-		rgba(20, 8, 15, 0.82) 0%,
-		rgba(20, 8, 15, 0.62) 30%,
-		rgba(20, 8, 15, 0.38) 55%,
-		rgba(20, 8, 15, 0.16) 78%,
+		rgba(20, 8, 15, 0.78) 0%,
+		rgba(20, 8, 15, 0.56) 34%,
+		rgba(20, 8, 15, 0.26) 66%,
 		rgba(20, 8, 15, 0) 100%
 	);
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 3px;
 }
 
+/* Larger, lighter name with the role beneath it (the editorial look of the Myo cards)
+   instead of a small bold label; text-shadow keeps it legible on pale cut-out photos. */
 .owc-practitioner-name {
 	margin: 0;
-	font-size: 1.15em;
-	font-weight: 700;
-	line-height: 1.25;
+	font-size: 1.3rem;
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
 	color: #ffffff;
+	text-shadow: 0 1px 14px rgba(20, 8, 15, 0.35);
 }
 
 .owc-practitioner-title {
 	margin: 0;
-	font-size: 0.85em;
-	font-weight: 500;
+	font-size: 0.88rem;
+	font-weight: 400;
 	line-height: 1.3;
-	color: rgba(255, 255, 255, 0.85);
+	color: rgba(255, 255, 255, 0.88);
+	text-shadow: 0 1px 10px rgba(20, 8, 15, 0.35);
 }
 
 .owc-practitioner-expand {
 	position: absolute;
-	bottom: 12px;
-	right: 12px;
-	width: 26px;
-	height: 26px;
-	border-radius: 50%;
+	bottom: 20px;
+	right: 16px;
+	height: 28px;
+	padding: 0 11px 0 14px;
+	gap: 5px;
+	border-radius: 999px;
 	background: #ffffff;
 	color: #511439;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-size: 1.2em;
+	font-size: 0.8rem;
 	line-height: 1;
-	font-weight: 400;
+	font-weight: 600;
+	letter-spacing: 0.02em;
 	transition: background 0.2s ease;
 }
 
 .owc-practitioner-tile-trigger:hover .owc-practitioner-expand {
 	background: #ffffff;
+}
+
+/* A "Bio ⌄" pill (not a "+", which reads as add-to-cart / opens a new page) says the
+   card expands in place; the chevron flips to point up while its panel is open. */
+.owc-practitioner-expand svg {
+	display: block;
+	transition: transform 0.25s ease;
+}
+
+.owc-practitioner-tile-trigger[aria-expanded="true"] .owc-practitioner-expand svg {
+	transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-practitioner-expand svg { transition: none; }
+}
+
+/* Narrow two-column cards (~150px wide): the pill drops under the name and title,
+   bottom-left on the dark gradient, so the text keeps the full card width instead of
+   wrapping around it (a corner spot would sit white-on-white over light photos). */
+@media (max-width: 640px) {
+	.owc-practitioner-expand {
+		bottom: 12px;
+		left: 14px;
+		right: auto;
+	}
+
+	.owc-practitioner-overlay {
+		padding: 56px 14px 52px 14px;
+	}
+
+	.owc-practitioner-name {
+		font-size: 1.1rem;
+	}
 }
 
 /* ==========================================================================

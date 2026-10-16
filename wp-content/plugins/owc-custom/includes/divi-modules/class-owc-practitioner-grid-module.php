@@ -141,7 +141,7 @@ class OWC_Practitioner_Grid_Module extends ET_Builder_Module {
 							<span class="owc-practitioner-title"><?php echo esc_html( $title_text ); ?></span>
 						<?php endif; ?>
 					</span>
-					<span class="owc-practitioner-expand" aria-hidden="true">+</span>
+					<span class="owc-practitioner-expand" aria-hidden="true"><span class="owc-practitioner-expand-label">Bio</span><svg viewBox="0 0 16 16" width="14" height="14" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 				</button>
 
 				<div id="<?php echo esc_attr( $panel_id ); ?>" class="owc-practitioner-panel">
