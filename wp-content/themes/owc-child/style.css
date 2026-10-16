@@ -969,3 +969,74 @@ html:has(body.page-id-46) {
 	   viewport, so the page would still scroll sideways */
 	overflow-x: hidden;
 }
+
+/* ==========================================================================
+   Phone header (<= 767px): a sticky white bar with the logo (links home) on the left and
+   the hamburger on the right. Before: a thin dark bar with just a hamburger, scrolling away
+   with the page, and the logo hidden. The bar is the Max Mega Menu toggle bar; the logo is
+   inserted by owc-mobile-header.js; "Home" is the first menu item (owc-custom
+   mobile-header.php). The header wrapper (the bar plus a 1px spacer) is what sticks.
+   ========================================================================== */
+@media (max-width: 767px) {
+	.et-l--header {
+		position: sticky;
+		top: 0;
+		z-index: 99990;
+	}
+
+	#mega-menu-wrap-primary-menu .mega-menu-toggle {
+		display: flex !important;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 60px;
+		padding: 0 14px 0 16px;
+		background: #ffffff !important;
+		border-bottom: 1px solid #eadfe5;
+		box-shadow: 0 2px 12px rgba(40, 8, 27, 0.08);
+	}
+
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .owc-mobile-logo {
+		order: 1;
+		display: block;
+		line-height: 0;
+	}
+
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .owc-mobile-logo img {
+		display: block;
+		width: auto;
+		height: 38px;
+	}
+
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .mega-toggle-blocks-left {
+		order: 2;
+		flex: 1 1 auto !important;
+		justify-content: flex-end !important; /* hamburger to the far right of its slot */
+		margin-left: auto;
+	}
+
+	/* the plugin's empty centre / right slots (its own flex:1 rules win without !important) */
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .mega-toggle-blocks-center,
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .mega-toggle-blocks-right {
+		display: none !important;
+	}
+
+	/* the Divi row around the bar is inset 39px a side; the sticky bar runs edge to edge */
+	.et_pb_section_1_tb_header .et_pb_row {
+		width: 100% !important;
+		max-width: none !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	/* hamburger bars: pale grey on dark before, brand colour on white now */
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .mega-toggle-animated-inner,
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .mega-toggle-animated-inner::before,
+	#mega-menu-wrap-primary-menu .mega-menu-toggle .mega-toggle-animated-inner::after {
+		background-color: #511439 !important;
+	}
+
+	/* keep the open menu panel on top of page content, under the bar's own edge */
+	#mega-menu-wrap-primary-menu #mega-menu-primary-menu {
+		position: relative;
+	}
+}

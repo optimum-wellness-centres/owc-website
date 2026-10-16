@@ -152,6 +152,24 @@ function owc_child_enqueue_services_grid_styles() {
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_services_grid_styles' );
 
 /**
+ * Mobile header: inserts the logo (linking home) into the sticky Max Mega Menu bar.
+ * The script is tiny and a no-op above 767px (the bar is hidden there).
+ */
+function owc_child_enqueue_mobile_header() {
+	$path = get_stylesheet_directory() . '/owc-mobile-header.js';
+
+	wp_enqueue_script(
+		'owc-mobile-header',
+		get_stylesheet_directory_uri() . '/owc-mobile-header.js',
+		array(),
+		file_exists( $path ) ? filemtime( $path ) : wp_get_theme()->get( 'Version' ),
+		true
+	);
+	wp_localize_script( 'owc-mobile-header', 'owcMobileHeader', array( 'home' => home_url( '/' ) ) );
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_mobile_header' );
+
+/**
  * Page-specific CSS: only loads on the "Careers" page (ID 44). Rules are
  * scoped under .owc-careers-page in the stylesheet itself.
  */
