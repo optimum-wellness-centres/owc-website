@@ -20,6 +20,8 @@ Per-photo tweaks live in practitioner-crop-tweaks.json: "tighten" (extra zoom, e
 (attachment IDs framed with the same head size as the "match_head_frac_of" person),
 "headroom" (override of the 10% space above the head, as a fraction of the frame; lower
 puts the head higher in the card)
+"head_top" (pixel row of the crown when the photo cuts the head off at the top, so the
+tool knows the head is taller than what's visible; may be negative),
 and "fade_top" (fraction of the photo height at the top that is faded into the background:
 for a photo whose hair/head is cut off by the top edge, so the cut dissolves into the
 plain headroom instead of showing a hard edge)
@@ -80,6 +82,7 @@ tweaks = json.load(open(os.path.join(here, 'practitioner-crop-tweaks.json')))
 TIGHT, GROUP, SOURCE = tweaks.get('tighten', {}), set(tweaks.get('match_group', [])), tweaks.get('source', {})
 HEADROOM = tweaks.get('headroom', {})
 FADE_TOP = tweaks.get('fade_top', {})
+HEAD_TOP = tweaks.get('head_top', {})
 theme_dir = os.path.abspath(os.path.join(here, '..'))
 site_root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
 
@@ -107,6 +110,8 @@ def frame(im, att, box, head_frac):
         head_h, top = (y + h) - ht, ht
     else:
         head_h, top = 1.35 * h, y - 0.35 * h
+    if att in HEAD_TOP:                       # head cut off by the top edge: trust the stated crown row
+        top = HEAD_TOP[att]; head_h = (y + h) - top
     Hc = head_h / head_frac; Wc = Hc * 0.75; cx = x + w / 2
     if Hc > H or Wc > W:                      # tighter than the target: only trim space above the head
         want = top_margin * Hc                # ...or, if there's too little headroom, add some (plain backgrounds)
