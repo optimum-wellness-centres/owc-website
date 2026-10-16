@@ -15,6 +15,13 @@ to practitioner-face-boxes.json if it picks the wrong spot.
 The card shows the file as-is (3:4, object-fit: cover). Without a file the card
 falls back to the WordPress "large" image (full-length shots show their hips).
 
+Per-photo tweaks live in practitioner-crop-tweaks.json: "tighten" (extra zoom, e.g.
+0.1 = head 10% larger in the frame, i.e. cropped in from the bottom), "match_group"
+(attachment IDs framed with the same head size as the "match_head_frac_of" person)
+and "source" (use a different image file, path relative to the theme, for an attachment,
+e.g. a replacement photo that isn't in the media library). On plain backgrounds the canvas is extended upward
+with the background colour when a photo has no room for the headroom.
+
   python3 wp-content/themes/owc-child/tools/make-practitioner-crops.py MYSQL_BIN SOCKET [DBNAME]
 Needs Pillow, numpy, opencv-python.
 """
@@ -64,34 +71,86 @@ def head_top(im, x, w):
     r = np.where(frac > 0.06)[0]
     return (int(r[0]) if len(r) else None), d[:12].mean()
 
-made = skipped = 0
-for line in rows:
-    att, rel = line.split('\t', 1)
-    src = f'wp-content/uploads/{rel}'
-    if not os.path.exists(src) or 'male.jpg' in rel:     # default avatar: leave to the placeholder
-        continue
-    im = flat(src); W, H = im.size
-    box = boxes.get(att) or detect(im)
-    if not box:
-        print('no face found, skipped:', att, rel); skipped += 1; continue
+tweaks = json.load(open(os.path.join(here, 'practitioner-crop-tweaks.json')))
+TIGHT, GROUP, SOURCE = tweaks.get('tighten', {}), set(tweaks.get('match_group', [])), tweaks.get('source', {})
+theme_dir = os.path.abspath(os.path.join(here, '..'))
+site_root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
+
+def plain_bg(im):
+    a = np.asarray(im).astype(int)
+    corners = np.vstack([a[:8, :8].reshape(-1, 3), a[:8, -8:].reshape(-1, 3)])
+    return (tuple(int(v) for v in np.median(corners, axis=0)) if corners.std(axis=0).max() < 12 else None)
+
+def frame(im, att, box, head_frac):
+    """Returns (cropped image, effective head fraction)."""
+    W, H = im.size
     x, y, w, h = box
     ht, busy = head_top(im, x, w)
     if ht is not None and busy < 0.08 and 0.9 * (y - 0.35 * h) - 0.2 * h <= ht <= y and 1.05 <= ((y + h) - ht) / h <= 1.9:
         head_h, top = (y + h) - ht, ht
     else:
         head_h, top = 1.35 * h, y - 0.35 * h
-    Hc = head_h / HEAD_FRAC; Wc = Hc * 0.75; cx = x + w / 2
-    if Hc > H or Wc > W:
-        t = min(max(0, top - TOP_MARGIN * Hc), H * 0.5)
-        Hc = H - t; Wc = Hc * 0.75
-        if Wc > W: Wc = W; Hc = Wc / 0.75
-        t = min(t, H - Hc)
+    Hc = head_h / head_frac; Wc = Hc * 0.75; cx = x + w / 2
+    if Hc > H or Wc > W:                      # tighter than the target: only trim space above the head
+        want = TOP_MARGIN * Hc                # ...or, if there's too little headroom, add some (plain backgrounds)
+        if top < 0.6 * want and plain_bg(im):
+            t = top - want
+            Hc = H - t; Wc = Hc * 0.75
+            if Wc > W: Wc = W; Hc = Wc / 0.75
+        else:
+            t = min(max(0, top - want), H * 0.5)
+            Hc = H - t; Wc = Hc * 0.75
+            if Wc > W: Wc = W; Hc = Wc / 0.75
+            t = min(t, H - Hc)
     else:
-        t = min(max(top - TOP_MARGIN * Hc, 0), H - Hc)
+        t = min(top - TOP_MARGIN * Hc, H - Hc)
     left = min(max(cx - Wc / 2, 0), W - Wc)
+    bg = plain_bg(im) if t < 0 else None
+    if t < 0 and bg:                          # no room above: extend the plain background upward
+        pad = int(-t) + 1
+        canvas = Image.new('RGB', (W, H + pad), bg); canvas.paste(im, (0, pad))
+        im, t = canvas, t + pad
+    else:
+        t = max(t, 0)
     c = im.crop((round(left), round(t), round(left + Wc), round(t + Hc)))
+    return c, head_h / Hc
+
+def write(c, att):
     if c.height > 960:
         c = c.resize((720, 960), Image.LANCZOS)
     c.save(os.path.join(out, f'{att}.webp'), 'WEBP', quality=82)
-    made += 1
-print('crops written:', made, 'skipped:', skipped)
+
+def load_src(att, rel):
+    path = os.path.join(theme_dir, SOURCE[att]) if att in SOURCE else os.path.join(site_root, 'wp-content', 'uploads', rel)
+    return flat(path) if os.path.exists(path) else None
+
+jobs = {}
+for line in rows:
+    att, rel = line.split('\t', 1)
+    if 'male.jpg' in rel:                    # default avatar: leave to the placeholder
+        continue
+    jobs[att] = rel
+for att in SOURCE:                           # replacement photos for attachments listed above
+    jobs.setdefault(att, '')
+
+ref_frac = None
+ref_att = tweaks.get('match_head_frac_of_id')
+if ref_att and ref_att in jobs:
+    im = load_src(ref_att, jobs[ref_att])
+    if im is not None and boxes.get(ref_att):
+        ref_frac = frame(im, ref_att, boxes[ref_att], HEAD_FRAC)[1]
+
+made = skipped = 0
+for att, rel in jobs.items():
+    im = load_src(att, rel)
+    if im is None:
+        continue
+    box = detect(im) if att in SOURCE else (boxes.get(att) or detect(im))   # a replacement photo needs its own box
+    if not box:
+        print('no face found, skipped:', att, rel); skipped += 1; continue
+    frac = HEAD_FRAC * (1 + TIGHT.get(att, 0))
+    if att in GROUP and ref_frac:
+        frac = ref_frac
+    c, _ = frame(im, att, box, frac)
+    write(c, att); made += 1
+print('crops written:', made, 'skipped:', skipped, '| reference head fraction:', ref_frac)
