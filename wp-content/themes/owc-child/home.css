@@ -435,6 +435,14 @@
 	aspect-ratio: 1.55;
 }
 
+/* Square corners (Divi's image module rounds them) and no hover zoom — the featured
+   photos stay perfectly still. */
+.owc-home-services-modern .owc-service-featured .et_pb_image,
+.owc-home-services-modern .owc-service-featured .et_pb_image_wrap,
+.owc-home-services-modern .owc-service-featured .et_pb_image img {
+	border-radius: 0 !important;
+}
+
 .owc-home-services-modern .owc-service-featured .et_pb_image img {
 	display: block;
 	width: 100% !important;
@@ -442,12 +450,8 @@
 	height: 100% !important;
 	margin: 0 auto !important;
 	object-fit: cover;
-	transition: transform 650ms cubic-bezier(.2,.7,.2,1);
-}
-
-.owc-home-services-modern .owc-service-featured:hover .et_pb_image img,
-.owc-home-services-modern .owc-service-featured:focus-within .et_pb_image img {
-	transform: scale(1.045);
+	transition: none !important;
+	transform: none !important;
 }
 
 .owc-home-services-modern .owc-service-featured .et_pb_module:not(.et_pb_image) {
