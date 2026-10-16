@@ -161,6 +161,14 @@
 		flex-wrap: wrap;
 	}
 
+	/* Keep all three CTAs the same width when their columns stack. */
+	.owc-home-advantage-buttons .et_pb_button {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 280px;
+		text-align: center;
+	}
+
 	/* The five checkpoints: a wrapping flex row centred each line on its own, so the two
 	   short items floated in from the edge while the long ones filled the width. On a phone
 	   they become one left-aligned column (ticks lined up, wrapped lines hanging under the
@@ -282,6 +290,16 @@
 	.owc-home-reviews-section .owc-home-section h2,
 	.owc-home-reviews-section .owc-home-reviews-heading p {
 		text-align: center !important;
+	}
+
+	/* The description, Divi's column spacing and an extra margin stacked to a 74px gap above
+	   the 4.9 rating on phones; now one modest gap. */
+	.owc-home-reviews-section .owc-home-reviews-heading p {
+		margin-bottom: 0;
+	}
+
+	.owc-home-reviews-section .owc-home-reviews-header-row .et_pb_column:first-child {
+		margin-bottom: 0 !important;
 	}
 
 	.owc-home-reviews-cta-column {
@@ -1230,4 +1248,14 @@
 	.owc-home-conditions-modern .owc-condition-items a[href]::after {
 		transition: none;
 	}
+}
+
+/* The whole FAQ item is the tap target (see faq-accordion.js), so it should look tappable. */
+.et_pb_accordion .et_pb_toggle {
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.et_pb_accordion .et_pb_toggle_content a {
+	cursor: pointer;
 }

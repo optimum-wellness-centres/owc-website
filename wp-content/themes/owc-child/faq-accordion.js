@@ -1,49 +1,71 @@
 /**
- * FAQ accordion (homepage, [et_pb_accordion]) — lets the open item close.
+ * FAQ accordion (homepage, [et_pb_accordion]) — tap anywhere on an item to open or close it.
  *
- * Divi's own accordion click handler (js/custom.unified.js) deliberately
- * no-ops when you click an item that's already open:
- *   if ($module.hasClass('et_pb_toggle_open') || is_accordion_toggling) {
- *       return false;
- *   }
- * so with a plain accordion there's no native way to end up with every
- * item closed — one stays open permanently. This adds exactly the
- * missing case: closing the open item. Opening a closed item is left
- * entirely to Divi's own handler.
+ * Divi's own handler (js/custom.unified.js, bound on body) only reacts to the title row, and
+ * deliberately does nothing when you tap the item that is already open, so one item stays
+ * open for good. This replaces that behaviour for homepage accordions:
+ *   - tapping anywhere on a closed item (title, padding, anywhere) opens it, and closes
+ *     whichever item was open — still one at a time;
+ *   - tapping anywhere on the open item (title or its text) closes it, so all can be shut;
+ *   - links, buttons and form fields inside an answer keep working (no toggle), and selecting
+ *     text to copy it does not toggle either.
  *
- * Ordering this relies on: this listener is bound on .et_pb_accordion
- * itself, Divi's is bound on body. During the click's bubble phase the
- * accordion's listener runs first (closer ancestor), and — only for the
- * "already open" case — calls stopPropagation() so Divi's handler never
- * runs at all. For a closed item, this does nothing and the event
- * continues bubbling up to Divi's handler exactly as before.
+ * Ordering this relies on: the listener is bound on .et_pb_accordion itself, Divi's on body.
+ * The accordion's runs first (closer ancestor) and calls stopPropagation() for every click it
+ * handles, so Divi's handler never also fires and double-toggles. Uses Divi's own open/close
+ * classes so its styling (the + / - icon, the open border) keeps working.
  */
 (function () {
+	var SPEED = 350;
+
+	function setOpen(item, open) {
+		var content = item.querySelector(':scope > .et_pb_toggle_content');
+		if (!content) return;
+
+		var done = function () {
+			item.classList.toggle('et_pb_toggle_open', open);
+			item.classList.toggle('et_pb_toggle_close', !open);
+		};
+
+		if (window.jQuery) {
+			var $c = window.jQuery(content).stop(true, true);
+			if (open) {
+				done(); // switch the icon / border now, slide the text after
+				$c.slideDown(SPEED);
+			} else {
+				$c.slideUp(SPEED, done);
+			}
+		} else {
+			content.style.display = open ? 'block' : 'none';
+			done();
+		}
+	}
+
 	document.addEventListener('DOMContentLoaded', function () {
 		document.querySelectorAll('.et_pb_accordion').forEach(function (accordion) {
 			accordion.addEventListener('click', function (e) {
-				var title = e.target.closest('.et_pb_toggle_title');
-				if (!title) return;
+				var item = e.target.closest('.et_pb_toggle');
+				if (!item || !accordion.contains(item)) return;
 
-				var item = title.closest('.et_pb_toggle');
-				if (!item || !item.classList.contains('et_pb_toggle_open')) return;
+				// links, buttons, fields in an answer behave normally
+				if (e.target.closest('a, button, input, select, textarea, label')) return;
+
+				// selecting text to copy it is not a tap on the item
+				var sel = window.getSelection && window.getSelection();
+				if (sel && !sel.isCollapsed && item.contains(sel.anchorNode)) return;
 
 				e.preventDefault();
 				e.stopPropagation();
 
-				var content = item.querySelector(':scope > .et_pb_toggle_content');
-				if (!content) return;
-
-				if (window.jQuery) {
-					window.jQuery(content).stop(true, true).slideUp(700, function () {
-						item.classList.remove('et_pb_toggle_open');
-						item.classList.add('et_pb_toggle_close');
-					});
-				} else {
-					content.style.display = 'none';
-					item.classList.remove('et_pb_toggle_open');
-					item.classList.add('et_pb_toggle_close');
+				if (item.classList.contains('et_pb_toggle_open')) {
+					setOpen(item, false);
+					return;
 				}
+
+				accordion.querySelectorAll('.et_pb_toggle.et_pb_toggle_open').forEach(function (other) {
+					if (other !== item) setOpen(other, false);
+				});
+				setOpen(item, true);
 			});
 		});
 	});
