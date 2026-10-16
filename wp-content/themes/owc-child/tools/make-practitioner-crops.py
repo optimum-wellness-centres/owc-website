@@ -20,6 +20,9 @@ Per-photo tweaks live in practitioner-crop-tweaks.json: "tighten" (extra zoom, e
 (attachment IDs framed with the same head size as the "match_head_frac_of" person),
 "headroom" (override of the 10% space above the head, as a fraction of the frame; lower
 puts the head higher in the card)
+and "fade_top" (fraction of the photo height at the top that is faded into the background:
+for a photo whose hair/head is cut off by the top edge, so the cut dissolves into the
+plain headroom instead of showing a hard edge)
 and "source" (use a different image file, path relative to the theme, for an attachment,
 e.g. a replacement photo that isn't in the media library). On plain backgrounds the canvas is extended upward
 with the background colour when a photo has no room for the headroom.
@@ -76,6 +79,7 @@ def head_top(im, x, w):
 tweaks = json.load(open(os.path.join(here, 'practitioner-crop-tweaks.json')))
 TIGHT, GROUP, SOURCE = tweaks.get('tighten', {}), set(tweaks.get('match_group', [])), tweaks.get('source', {})
 HEADROOM = tweaks.get('headroom', {})
+FADE_TOP = tweaks.get('fade_top', {})
 theme_dir = os.path.abspath(os.path.join(here, '..'))
 site_root = os.path.abspath(os.path.join(here, '..', '..', '..', '..'))
 
@@ -84,8 +88,17 @@ def plain_bg(im):
     corners = np.vstack([a[:8, :8].reshape(-1, 3), a[:8, -8:].reshape(-1, 3)])
     return (tuple(int(v) for v in np.median(corners, axis=0)) if corners.std(axis=0).max() < 12 else None)
 
+def fade_top_edge(im, frac):
+    a = np.asarray(im).astype(float); n = max(2, int(im.height * frac))
+    bg = np.array(plain_bg(im) or (255, 255, 255), float)
+    w = np.linspace(0.0, 1.0, n)[:, None, None]
+    a[:n] = bg * (1 - w) + a[:n] * w
+    return Image.fromarray(a.astype('uint8'))
+
 def frame(im, att, box, head_frac):
     top_margin = HEADROOM.get(att, TOP_MARGIN)
+    if att in FADE_TOP:
+        im = fade_top_edge(im, FADE_TOP[att])
     """Returns (cropped image, effective head fraction)."""
     W, H = im.size
     x, y, w, h = box
