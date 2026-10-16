@@ -167,6 +167,39 @@ Text Domain: owc-child
 	transform: scaleX(1);
 }
 
+/* Divi writes its own inline rule for the header menu:
+   `.et-db #et-boc .et-l …_tb_header.et_pb_menu ul li:hover > a { color:#fff !important }`.
+   It contains an ID selector, so it outranks the plain-class override above and
+   a hovered top-level item (Services, About Us…) turned white on the white
+   header — the label vanished the moment the pointer touched it. Same selector
+   shape here, so the brand colour wins (measured: computed colour was white). */
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li:hover > a,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li:hover > a:hover {
+	color: #5e033e !important;
+}
+
+/* Top-level dropdowns (Services, About Us, Call Us) hang from the exact bottom
+   edge of the header instead of starting ~11px up inside it — Divi positions
+   them from the bottom of the menu item, but the header has padding below the
+   nav, so the panel's top edge floated inside the white header like a card laid
+   on top of it. Moved down by that padding, with an invisible bridge above the
+   panel so the pointer can cross the gap without closing the menu (the bridge is
+   part of the sub-menu, so :hover on the item stays true). The soft shadow
+   reads as a panel dropping from the header rather than a separate box. */
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav > ul > li > ul.sub-menu {
+	top: calc(100% + 10px) !important;
+	box-shadow: 0 22px 44px -18px rgba(25, 8, 18, 0.28);
+}
+
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav > ul > li > ul.sub-menu::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -14px;
+	height: 14px;
+}
+
 /* Current page *inside* a dropdown (e.g. "Psychological Support" in the
    Services list while you're on that page). Divi paints the active link with
    a solid purple block (the same Theme Builder "active link" colour the
