@@ -30,6 +30,20 @@
 		link.appendChild( img );
 
 		bar.insertBefore( link, bar.firstChild );
+
+		// When the menu opens, bring the bar to the top of the screen first. At the top of a
+		// page it sits below the promo banner, so the menu panel (which fills the screen
+		// under the bar and scrolls inside itself) would otherwise run off the bottom.
+		if ( 'MutationObserver' in window ) {
+			new MutationObserver( function () {
+				if ( bar.classList.contains( 'mega-menu-open' ) ) {
+					var top = bar.getBoundingClientRect().top;
+					if ( top > 1 ) {
+						window.scrollTo( 0, ( window.pageYOffset || 0 ) + top );
+					}
+				}
+			} ).observe( bar, { attributes: true, attributeFilter: [ 'class' ] } );
+		}
 	}
 
 	if ( 'loading' === document.readyState ) {

@@ -1040,8 +1040,17 @@ html:has(body.page-id-46) {
 		background-color: #511439 !important;
 	}
 
-	/* keep the open menu panel on top of page content, under the bar's own edge */
+	/* The open menu panel (with Services expanded it is ~1750px tall) used to run off the
+	   bottom of the screen and could not be scrolled, because it hangs from a sticky bar. It
+	   now fills the screen under the bar and scrolls inside itself. */
 	#mega-menu-wrap-primary-menu #mega-menu-primary-menu {
 		position: relative;
+		/* !important: the plugin writes an equal-strength inline rule (max-height: none,
+		   overflow: visible) after this stylesheet */
+		max-height: calc(100vh - 61px) !important;
+		max-height: calc(100dvh - 61px) !important;
+		overflow-y: auto !important;
+		-webkit-overflow-scrolling: touch;
+		overscroll-behavior: contain;
 	}
 }
