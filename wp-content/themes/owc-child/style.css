@@ -512,6 +512,7 @@ Text Domain: owc-child
 .owc-practitioner-tile-trigger {
 	display: block;
 	position: relative;
+	align-self: start; /* a tile is exactly its photo's height, never stretched to a taller neighbour */
 	width: 100%;
 	padding: 0;
 	border: 0;
@@ -533,13 +534,19 @@ Text Domain: owc-child
    framed, and it's what leaves room for the name/title overlay to sit on
    solid image rather than a cramped sliver at the bottom. */
 .owc-practitioner-photo {
+	position: relative;
 	display: block;
 	aspect-ratio: 3 / 4;
 	overflow: hidden;
 	background: #f2f0f1;
 }
 
+/* Absolutely positioned so the box height comes ONLY from its 3:4 ratio — never from the
+   photo's own dimensions (some browsers sized the box from the image's width/height
+   attributes, making cards in one column taller than their neighbours). */
 .owc-practitioner-photo img {
+	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -733,6 +740,39 @@ Text Domain: owc-child
 .owc-practitioner-panel-modalities {
 	margin-top: 14px;
 	max-width: 1200px;
+}
+
+/* Phone: the three facts were centred, wrapped and given a minimum width, so they stacked
+   (label above value, one fact per ~70px) and sat indented from the left margin. Now each
+   is one compact row, label on the left and value beside it, flush with the name. */
+@media (max-width: 640px) {
+	.owc-practitioner-panel-header {
+		display: block;
+	}
+
+	.owc-practitioner-panel-facts {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		justify-content: start;
+		align-items: baseline;
+		gap: 6px 18px;
+		margin-top: 14px;
+	}
+
+	.owc-practitioner-panel-fact {
+		display: contents;
+		min-width: 0;
+	}
+
+	.owc-practitioner-panel-fact .owc-practitioner-panel-label,
+	.owc-practitioner-panel-fact .owc-practitioner-panel-text {
+		margin: 0;
+		padding: 0 !important; /* Divi pads paragraphs by 1em, which spread these rows apart */
+	}
+
+	.owc-practitioner-panel-content {
+		padding: 16px 14px 20px 4px;
+	}
 }
 
 
