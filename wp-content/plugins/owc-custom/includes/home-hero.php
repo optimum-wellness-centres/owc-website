@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * photo) that alternate in place while that slot is showing:
  *   0. video + video — chiropractic adjustment / spine explanation
  *   1. photo — MVA / WCB
- *   2. video — stitched "get back to the things you love" clip (5 clips, ~13s)
+ *   2. video — stitched "get back to the things you love" clip (3 clips, ~11.6s)
  *   3. photo + photo — couples (placeholder stock, see below)
  *   4. video + video — shoulder mobilization / kinesio taping
  *
@@ -93,7 +93,7 @@ function owc_home_hero_shortcode() {
 		),
 		array(
 			// "Get back to the things you love": ONE stitched clip (dogs / learning to ride a
-			// bike / basketball, crossfaded, ~13s loop) — replaces the old joggers/hockey
+			// bike / basketball, crossfaded, ~11.6s loop) — replaces the old joggers/hockey
 			// photo pair. Built from three Adobe Stock clips; see tools/make-hero-getback.sh.
 			'media'   => array(
 				array(
