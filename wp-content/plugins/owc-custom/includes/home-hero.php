@@ -73,6 +73,24 @@ function owc_home_hero_shortcode() {
 			'heading' => 'Chiropractors In Calgary Providing Unmatched Care',
 		),
 		array(
+			// MVA / WCB slide. Heading = the old slider's MVA slide, as plain text
+			// (its two inline links to the MVA and WCB/WSIB service pages were
+			// dropped); standard Locations / Our Team buttons like every slide.
+			'media'   => array(
+				array(
+					'type' => 'photo',
+					'src'  => $photos . 'hero-photo-5-mva.webp',
+					'alt'  => 'Man sitting on the road holding his injured leg while a woman rests her head in her hand beside a stopped car',
+					// The hero is ~2.8:1 on desktop but the photo is 3:2, so only
+					// the middle ~54% of its height shows. His face is already cut
+					// by the top of the photo, so anchor mid-way: car + woman on
+					// the left, hands on his leg on the right, no half-face.
+					'pos'  => '70% 45%',
+				),
+			),
+			'heading' => 'Calgary Motor Vehicle Accident & Workplace Injury Rehabilitation | Expert Care',
+		),
+		array(
 			'media' => array(
 				array(
 					'type' => 'photo',
@@ -146,7 +164,7 @@ function owc_home_hero_shortcode() {
 					. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
 					. '</video>';
 			} else {
-				$media_html .= '<img class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" src="' . esc_url( $media['src'] ) . '" alt="' . esc_attr( $media['alt'] ) . '" loading="' . ( 0 === $index ? 'eager' : 'lazy' ) . '"' . ( 0 === $index ? ' fetchpriority="high"' : '' ) . '>';
+				$media_html .= '<img class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" src="' . esc_url( $media['src'] ) . '" alt="' . esc_attr( $media['alt'] ) . '" loading="' . ( 0 === $index ? 'eager' : 'lazy' ) . '"' . ( 0 === $index ? ' fetchpriority="high"' : '' ) . ( ! empty( $media['pos'] ) ? ' style="object-position:' . esc_attr( $media['pos'] ) . '"' : '' ) . '>';
 			}
 		}
 
@@ -155,9 +173,9 @@ function owc_home_hero_shortcode() {
 			. '<div class="owc-hero-overlay"></div>'
 			. '<div class="owc-hero-content">'
 			. $trust_row
-			. '<h2 class="owc-hero-heading">' . esc_html( $slot['heading'] ) . '</h2>'
+			. '<h2 class="owc-hero-heading">' . ( isset( $slot['heading_html'] ) ? $slot['heading_html'] : esc_html( $slot['heading'] ) ) . '</h2>'
 			. $phone_row
-			. $button_row
+			. ( isset( $slot['buttons'] ) ? $slot['buttons'] : $button_row )
 			. '</div>'
 			. '</div>';
 
