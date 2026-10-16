@@ -200,6 +200,44 @@ Text Domain: owc-child
 	height: 14px;
 }
 
+/* Call Us dropdown: "Patient Support" is the one non-clinic entry, so it becomes a
+   full-width brand-purple bar across the top of the panel (pulled out to the panel's
+   edges over its padding) and the 16 clinics below fill a clean 4 x 4 grid. Targets
+   "the first item of a dropdown made of tel: links" rather than a menu-item ID, so it
+   survives different IDs on production. Selector shape matches Divi's own inline rules
+   (they carry #et-boc, so a plain-class selector would lose). Clinic names are forced
+   to one case — "Corporate Office" was the only mixed-case label. */
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:first-child {
+	grid-column: 1 / -1;
+	margin: -24px -32px 14px;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:first-child > a {
+	display: flex !important;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 18px;
+	width: 100% !important;
+	max-width: none !important;
+	box-sizing: border-box;
+	white-space: nowrap;
+	padding: 18px 32px !important;
+	border-bottom: 0;
+	background: #511439 !important;
+	color: #fff !important;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:first-child > a:hover {
+	background: #3d0f2b !important;
+	color: #fff !important;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li > a {
+	text-transform: uppercase;
+}
+
 /* Current page *inside* a dropdown (e.g. "Psychological Support" in the
    Services list while you're on that page). Divi paints the active link with
    a solid purple block (the same Theme Builder "active link" colour the
