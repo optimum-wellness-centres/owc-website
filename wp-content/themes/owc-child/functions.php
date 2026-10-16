@@ -355,6 +355,15 @@ function owc_child_enqueue_locations_styles() {
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_locations_styles' );
 
 /**
+ * URL of a file in the child theme's images/ folder with ?ver={mtime}, so a replaced
+ * photo is a new URL for CDN/browser caches.
+ */
+function owc_child_versioned_image( $file ) {
+	$path = get_stylesheet_directory() . '/images/' . $file;
+	return get_stylesheet_directory_uri() . '/images/' . $file . ( file_exists( $path ) ? '?ver=' . filemtime( $path ) : '' );
+}
+
+/**
  * Front-page-only assets for the [owc_home_hero] carousel, so nothing
  * here can affect any other OWC page. Styles scoped under .owc-hero in
  * the stylesheet itself; the script only ever queries for that class.
@@ -407,8 +416,8 @@ function owc_child_enqueue_home_hero_assets() {
 		'owc-home-sections',
 		'owcHomeServiceImages',
 		array(
-			'tcm'  => get_stylesheet_directory_uri() . '/images/neuro-card-accupuncture.jpeg',
-			'more' => content_url( '/uploads/2025/01/services33.jpg' ),
+			'orthotics' => owc_child_versioned_image( 'home-service-orthotics.webp' ),
+			'more'      => owc_child_versioned_image( 'home-service-laser.webp' ),
 		)
 	);
 

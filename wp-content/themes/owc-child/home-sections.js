@@ -13,7 +13,7 @@
 		'ACUPUNCTURE',
 		'PSYCHOLOGICAL SUPPORT',
 		'NATUROPATHIC MEDICINE',
-		'TRADITIONAL CHINESE MEDICINE',
+		'CUSTOM ORTHOTICS',
 		'MORE SERVICES'
 	];
 
@@ -304,14 +304,14 @@
 			}
 			if ((index === 6 || index === 7) && typeof owcHomeServiceImages !== 'undefined') {
 				var image = tile.querySelector('.et_pb_image img');
-				var replacement = index === 6 ? owcHomeServiceImages.tcm : owcHomeServiceImages.more;
+				var replacement = index === 6 ? owcHomeServiceImages.orthotics : owcHomeServiceImages.more;
 				if (image && replacement) {
 					image.src = replacement;
 					image.removeAttribute('srcset');
 					image.removeAttribute('sizes');
 					image.removeAttribute('data-src');
 					image.removeAttribute('data-srcset');
-					image.alt = index === 6 ? 'Acupuncture treatment' : 'Hands-on treatment';
+					image.alt = index === 6 ? 'Placing a custom orthotic insole into a shoe' : 'Laser therapy applied to a knee';
 				}
 			}
 			tile.classList.add('owc-service-tile', 'owc-service-featured');
