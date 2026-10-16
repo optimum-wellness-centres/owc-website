@@ -971,8 +971,8 @@ html:has(body.page-id-46) {
 }
 
 /* ==========================================================================
-   Phone header (<= 767px): a sticky white bar with the logo (links home) on the left and
-   the hamburger on the right. Before: a thin dark bar with just a hamburger, scrolling away
+   Phone header (<= 767px): a sticky white bar with the hamburger on the left and the logo
+   (links home) centred. Before: a thin dark bar with just a hamburger, scrolling away
    with the page, and the logo hidden. The bar is the Max Mega Menu toggle bar; the logo is
    inserted by owc-mobile-header.js; "Home" is the first menu item (owc-custom
    mobile-header.php). The header wrapper (the bar plus a 1px spacer) is what sticks.
@@ -985,18 +985,23 @@ html:has(body.page-id-46) {
 	}
 
 	#mega-menu-wrap-primary-menu .mega-menu-toggle {
+		position: relative;
 		display: flex !important;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-start;
 		min-height: 60px;
-		padding: 0 14px 0 16px;
+		padding: 0 16px;
 		background: #ffffff !important;
 		border-bottom: 1px solid #eadfe5;
 		box-shadow: 0 2px 12px rgba(40, 8, 27, 0.08);
 	}
 
+	/* logo dead-centre in the bar (absolute, so the hamburger's width can't push it off-centre) */
 	#mega-menu-wrap-primary-menu .mega-menu-toggle .owc-mobile-logo {
-		order: 1;
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
 		display: block;
 		line-height: 0;
 	}
@@ -1008,10 +1013,10 @@ html:has(body.page-id-46) {
 	}
 
 	#mega-menu-wrap-primary-menu .mega-menu-toggle .mega-toggle-blocks-left {
-		order: 2;
-		flex: 1 1 auto !important;
-		justify-content: flex-end !important; /* hamburger to the far right of its slot */
-		margin-left: auto;
+		order: 1;
+		flex: 0 0 auto !important;
+		justify-content: flex-start !important; /* hamburger at the left edge */
+		margin: 0;
 	}
 
 	/* the plugin's empty centre / right slots (its own flex:1 rules win without !important) */
