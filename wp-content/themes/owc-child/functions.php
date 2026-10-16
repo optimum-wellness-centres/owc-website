@@ -7,7 +7,15 @@ if ( ! defined( 'OWC_MAPBOX_TOKEN' ) ) {
 
 function owc_child_enqueue_styles() {
 	wp_enqueue_style( 'divi-style', get_template_directory_uri() . '/style.css' );
-	wp_enqueue_style( 'owc-child-style', get_stylesheet_uri(), array( 'divi-style' ), wp_get_theme()->get( 'Version' ) );
+	// Versioned by file mtime (a fixed '1.0.0' made Cloudflare/browsers keep serving a stale
+	// style.css for hours after a change — staging showed the old header menu).
+	$style_path = get_stylesheet_directory() . '/style.css';
+	wp_enqueue_style(
+		'owc-child-style',
+		get_stylesheet_uri(),
+		array( 'divi-style' ),
+		file_exists( $style_path ) ? filemtime( $style_path ) : wp_get_theme()->get( 'Version' )
+	);
 }
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_styles' );
 
