@@ -132,6 +132,26 @@ function owc_child_enqueue_collage_hero_styles() {
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_collage_hero_styles' );
 
 /**
+ * Shared services photo grid on the service pages (see owc-custom services-grid.php):
+ * load its stylesheet only on pages that still carry the old tile block it replaces.
+ */
+function owc_child_enqueue_services_grid_styles() {
+	if ( ! is_singular( 'page' ) || false === strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), '<strong>AND MUCH MORE</strong>' ) ) {
+		return;
+	}
+
+	$path = get_stylesheet_directory() . '/services-grid.css';
+
+	wp_enqueue_style(
+		'owc-services-grid',
+		get_stylesheet_directory_uri() . '/services-grid.css',
+		array( 'owc-child-style' ),
+		file_exists( $path ) ? filemtime( $path ) : wp_get_theme()->get( 'Version' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_services_grid_styles' );
+
+/**
  * Page-specific CSS: only loads on the "Careers" page (ID 44). Rules are
  * scoped under .owc-careers-page in the stylesheet itself.
  */

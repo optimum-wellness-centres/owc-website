@@ -28,6 +28,7 @@ require_once __DIR__ . '/includes/about-page.php';
 require_once __DIR__ . '/includes/layout-fixes.php';
 require_once __DIR__ . '/includes/retired-redirects.php';
 require_once __DIR__ . '/includes/media-versioning.php';
+require_once __DIR__ . '/includes/services-grid.php';
 require_once __DIR__ . '/includes/faq-page.php';
 require_once __DIR__ . '/includes/careers-page.php';
 require_once __DIR__ . '/includes/contact-page.php';
