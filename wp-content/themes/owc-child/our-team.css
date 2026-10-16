@@ -48,8 +48,11 @@
 
 .owc-team-directory-grid {
 	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	column-gap: 40px;
+	/* minmax(0, 1fr), not 1fr: a plain 1fr can't shrink below its content's min-width, so a
+	   long address or a long word ("Corporate Office") widened one column and the photos in
+	   it came out wider and taller than their neighbours on phones. */
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 24px; /* phone: the 40px gap left the photos ~124px wide */
 	/* no row-gap: with subgrid tiles it also lands *between* each tile's own
 	   photo/name/address/phone tracks. The space between visual rows is each
 	   tile's margin-bottom instead (below). */
@@ -61,13 +64,14 @@
 
 @media (min-width: 640px) {
 	.owc-team-directory-grid {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 40px;
 	}
 }
 
 @media (min-width: 981px) {
 	.owc-team-directory-grid {
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		column-gap: 48px;
 	}
 }
@@ -103,13 +107,22 @@
    aspect-ratio rather than a fixed height so it scales with the column. */
 .owc-team-directory-photo {
 	grid-row: 1;
+	/* start, not the default stretch: the box is exactly 4:3 and never grown to match a
+	   taller neighbour or a photo's own dimensions (iPhone Safari sized the whole grid row
+	   from the tallest photo, so right-hand photos came out ~20% taller and the clinic name
+	   sat flush against them). */
+	align-self: start;
 	aspect-ratio: 4 / 3;
 	overflow: hidden;
 	background: #f2f0f1;
-	margin: 0 0 10px;
+	margin: 0 0 14px;
 }
 
+/* Absolutely positioned: the box height comes only from its 4:3 ratio, never from the
+   image's width/height attributes. */
 .owc-team-directory-photo-img {
+	position: absolute;
+	inset: 0;
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -269,3 +282,16 @@
 	box-sizing: border-box;
 }
 .owc-team-article .entry-content > .owc-team-directory-page { padding-top: 40px; }
+
+/* wpautop leaves an empty <p> before the banner (Divi pads paragraphs by 14px), which showed
+   as a white strip between the menu and the hero on phones. */
+.owc-team-article .entry-content > p:has(+ .owc-collage-hero) {
+	display: none;
+}
+
+/* Long clinic names ("Corporate Office") must wrap inside their column, not widen it. */
+.owc-team-directory-name,
+.owc-team-directory-address {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
