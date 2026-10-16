@@ -14,12 +14,13 @@ defined( 'ABSPATH' ) || exit;
  * home-hero.css (all scoped under .owc-hero, enqueued only on the front
  * page — see owc_child_enqueue_home_hero_assets() in functions.php).
  *
- * Four slots, auto-advancing, each holding two media items (video or
+ * Five slots (video / photo alternating), auto-advancing, each holding two media items (video or
  * photo) that alternate in place while that slot is showing:
- *   0. video + video — chiropractic adjustment / kinesio taping
- *   1. photo + photo — joggers / hockey (placeholder stock, see below)
- *   2. video + video — shoulder mobilization / spine explanation
- *   3. photo + photo — placeholder stock (placeholder, see below)
+ *   0. video + video — chiropractic adjustment / spine explanation
+ *   1. photo — MVA / WCB
+ *   2. video — stitched "get back to the things you love" clip
+ *   3. photo + photo — couples (placeholder stock, see below)
+ *   4. video + video — shoulder mobilization / kinesio taping
  *
  * The photo slots are the *existing* homepage stock photos (moved from
  * wp-content/uploads into owc-child/images/hero/ so they're version
@@ -91,19 +92,33 @@ function owc_home_hero_shortcode() {
 			'heading' => 'Calgary Motor Vehicle Accident & Workplace Injury Rehabilitation | Expert Care',
 		),
 		array(
+			// "Get back to the things you love": ONE stitched clip (dogs / learning to ride a
+			// bike / basketball, crossfaded, ~9.6s loop) — replaces the old joggers/hockey
+			// photo pair. Built from three Adobe Stock clips; see tools/make-hero-getback.sh.
+			'media'   => array(
+				array(
+					'type'   => 'video',
+					'src'    => $videos . 'hero-5-get-back.mp4',
+					'poster' => $videos . 'hero-5-get-back-poster.jpg',
+					'alt'    => 'Two women running with their dogs, a father helping his daughter ride a bike, and a game of basketball',
+				),
+			),
+			'heading' => 'Get Back to the Things You Love',
+		),
+		array(
 			'media' => array(
 				array(
 					'type' => 'photo',
-					'src'  => $photos . 'hero-photo-1-joggers.jpg',
-					'alt'  => 'Two people jogging outdoors',
+					'src'  => $photos . 'hero-photo-3-couple-beach.jpg',
+					'alt'  => 'Older couple walking together outdoors',
 				),
 				array(
 					'type' => 'photo',
-					'src'  => $photos . 'hero-photo-2-hockey.jpg',
-					'alt'  => 'Hockey players on the ice',
+					'src'  => $photos . 'hero-photo-4-couple-piggyback.jpg',
+					'alt'  => 'Couple laughing together outdoors',
 				),
 			),
-			'heading' => 'Get Back to the Activities You Love',
+			'heading' => 'Whole-Family Wellness Care, Close to Home',
 		),
 		array(
 			'media' => array(
@@ -121,21 +136,6 @@ function owc_home_hero_shortcode() {
 				),
 			),
 			'heading' => 'Hands-On Physiotherapy for Lasting Relief',
-		),
-		array(
-			'media' => array(
-				array(
-					'type' => 'photo',
-					'src'  => $photos . 'hero-photo-3-couple-beach.jpg',
-					'alt'  => 'Older couple walking together outdoors',
-				),
-				array(
-					'type' => 'photo',
-					'src'  => $photos . 'hero-photo-4-couple-piggyback.jpg',
-					'alt'  => 'Couple laughing together outdoors',
-				),
-			),
-			'heading' => 'Whole-Family Wellness Care, Close to Home',
 		),
 	);
 
