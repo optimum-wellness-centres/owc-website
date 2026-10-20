@@ -391,6 +391,86 @@ Text Domain: owc-child
 	}
 }
 
+/* About Us dropdown (three links): was a full-width 1200px panel with three links stranded
+   at the left. Now a compact panel hanging directly under "About Us" (the item becomes the
+   positioning parent; 10px below it, the same gap as the other dropdowns), with the same
+   language as Services / Call Us: plain rows, no underlines, thin burgundy bar on hover,
+   burgundy top rule. Matches any mega-menu item that is neither the Call Us phone list nor
+   the grouped Services list. */
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) {
+	position: relative;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu {
+	display: block !important;
+	left: -17px !important;
+	width: 280px !important;
+	padding: 14px 28px 16px !important;
+	border-top: 2px solid #511439;
+	border-radius: 0;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li {
+	float: none !important;
+	width: auto !important;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li > a {
+	position: relative;
+	display: block;
+	padding: 11px 0 !important;
+	border-bottom: 0 !important;
+	font-size: 16.5px;
+	font-weight: 500;
+	line-height: 1.35;
+	color: #2b1a25 !important;
+	text-decoration: none !important;
+	transition: color 0.15s ease, padding-left 0.15s ease;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li > a::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 2px;
+	height: 0;
+	background: #511439;
+	transform: translateY(-50%);
+	transition: height 0.15s ease;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li > a:hover,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li > a:focus-visible {
+	color: #511439 !important;
+	padding-left: 12px !important;
+	background: transparent !important;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li > a:hover::before,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li > a:focus-visible::before {
+	height: 60%;
+}
+
+/* the page you're on: burgundy text and the bar, instead of Divi's underline */
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li.current-menu-item > a,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li.current_page_item > a {
+	color: #511439 !important;
+	text-decoration: none !important;
+	padding-left: 12px !important;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li.current-menu-item > a::before,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li.current_page_item > a::before {
+	height: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu > li > a {
+		transition: none;
+	}
+}
+
 /* Current page *inside* a dropdown (e.g. "Psychological Support" in the
    Services list while you're on that page). Divi paints the active link with
    a solid purple block (the same Theme Builder "active link" colour the
