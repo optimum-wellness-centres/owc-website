@@ -391,21 +391,14 @@ Text Domain: owc-child
 	}
 }
 
-/* About Us dropdown (three links): was a full-width 1200px panel with three links stranded
-   at the left. Now a compact panel hanging directly under "About Us" (the item becomes the
-   positioning parent; 10px below it, the same gap as the other dropdowns), with the same
-   language as Services / Call Us: plain rows, no underlines, thin burgundy bar on hover,
-   burgundy top rule. Matches any mega-menu item that is neither the Call Us phone list nor
-   the grouped Services list. */
-.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) {
-	position: relative;
-}
-
+/* About Us dropdown (three links): keeps the full-width panel (links sit in the same four-column
+   grid as before) but with the same row language as Services / Call Us: plain rows, no
+   underlines, larger text, thin burgundy bar on hover, burgundy top rule. Matches any
+   mega-menu item that is neither the Call Us phone list nor the grouped Services list. */
 .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu:not(:has(> ul.sub-menu > li > a[href^="tel:"])):not(:has(> ul.sub-menu > li.owc-menu-heading)) > ul.sub-menu {
-	display: block !important;
-	left: -17px !important;
-	width: 280px !important;
-	padding: 14px 28px 16px !important;
+	column-gap: 48px;
+	row-gap: 0;
+	padding: 28px 40px 30px !important;
 	border-top: 2px solid #511439;
 	border-radius: 0;
 }
