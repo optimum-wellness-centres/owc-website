@@ -524,8 +524,13 @@
 .owc-home-services-modern .owc-service-featured h4 a::after,
 .owc-home-services-modern .owc-service-featured h5 a::after,
 .owc-home-services-modern .owc-service-featured h6 a::after {
-	content: '↗';
-	content: '↗' / '';
+	/* arrow drawn as a mask, not the U+2197 character: iOS/Android draw that glyph as a coloured emoji */
+	content: '';
+	width: 0.8em;
+	height: 0.8em;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
 	display: inline-block;
 	margin-left: 0.4em;
 	font-size: 0.85em;
@@ -693,8 +698,13 @@
 }
 
 .owc-home-conditions-modern .owc-condition-items a[href]::after {
-	content: '↗';
-	content: '↗' / '';
+	/* arrow drawn as a mask, not the U+2197 character: iOS/Android draw that glyph as a coloured emoji */
+	content: '';
+	width: 0.8em;
+	height: 0.8em;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
 	display: inline-block;
 	margin-left: 0.4em;
 	font-size: 0.75em;
@@ -861,8 +871,13 @@
 }
 
 .owc-directory-links a::after {
-	content: '↗';
-	content: '↗' / '';
+	/* arrow drawn as a mask, not the U+2197 character: iOS/Android draw that glyph as a coloured emoji */
+	content: '';
+	width: 0.8em;
+	height: 0.8em;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M8 6h10v10'/%3E%3C/svg%3E") center / contain no-repeat;
 	display: inline-block;
 	margin-left: 0.45em;
 	color: #d8aec8;
