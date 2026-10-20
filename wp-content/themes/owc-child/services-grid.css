@@ -123,3 +123,34 @@ html:has(.owc-svc-section) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
 	.owc-svc-arrow { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Intro row: the first row's photo is floated top-right inside one full-width column
+   (see owc-custom includes/service-intro-layout.php) so the copy wraps beside it and then
+   uses the full width, instead of staying in a narrow column beside an empty third.
+   -------------------------------------------------------------------------- */
+.owc-intro-row .et_pb_image.owc-intro-image {
+	float: right;
+	width: 34% !important;
+	max-width: 360px;
+	margin: 6px 0 28px 48px !important;
+	/* Divi modules are position:relative, which paints them above a float: lift the photo above the text module so it isn't covered. */
+	position: relative;
+	z-index: 3;
+}
+
+.owc-intro-row .et_pb_image.owc-intro-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* the clear: both on headings keeps a later full-width section from tucking beside the photo */
+@media (max-width: 767px) {
+	.owc-intro-row .et_pb_image.owc-intro-image {
+		float: none;
+		width: 100% !important;
+		max-width: none;
+		margin: 0 0 24px !important;
+	}
+}

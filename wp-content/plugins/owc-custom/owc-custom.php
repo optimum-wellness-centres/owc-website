@@ -31,6 +31,7 @@ require_once __DIR__ . '/includes/media-versioning.php';
 require_once __DIR__ . '/includes/services-grid.php';
 require_once __DIR__ . '/includes/mobile-header.php';
 require_once __DIR__ . '/includes/services-menu.php';
+require_once __DIR__ . '/includes/service-intro-layout.php';
 require_once __DIR__ . '/includes/faq-page.php';
 require_once __DIR__ . '/includes/careers-page.php';
 require_once __DIR__ . '/includes/contact-page.php';
