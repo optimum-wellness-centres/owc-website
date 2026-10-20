@@ -1260,114 +1260,95 @@
 	cursor: pointer;
 }
 
-/* --- FAQ accordion, modernised ------------------------------------------
-   Was Divi's default: grey boxed bars, a faint grey "+" in a circle, a 33px
-   gap between items. Now soft white cards (rounded, light shadow, 14px gap)
-   with a burgundy chevron chip that rotates and fills when the item opens.
-   The chevron is an inline SVG so it doesn't depend on Divi's icon font, and
-   it replaces the "+"/"-" glyph on .et_pb_toggle_title:before. Scoped to the
+/* --- FAQ accordion, refined ---------------------------------------------
+   Same structure as Divi's default (full-width bordered rows) but tidier:
+   hairline border, 4px corners, no shadow, smaller type, a thin burgundy
+   chevron instead of the grey "+" circle, and a 12px gap instead of 33px.
+   The chevron is an inline SVG so it doesn't depend on Divi's icon font; it
+   replaces the "+"/"-" glyph on .et_pb_toggle_title:before. Scoped to the
    homepage accordion (this stylesheet only loads there). */
 .et_pb_accordion .et_pb_toggle {
 	background: #fff;
-	border: 1px solid #ece4e9;
-	border-radius: 14px;
-	box-shadow: 0 1px 2px rgba(81, 20, 57, 0.04), 0 6px 18px rgba(81, 20, 57, 0.05);
-	margin-bottom: 14px;
+	border: 1px solid #e3dde1;
+	border-radius: 4px;
+	margin-bottom: 12px !important;
 	padding: 0;
-	overflow: hidden;
-	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .et_pb_accordion .et_pb_toggle:last-child {
-	margin-bottom: 0;
+	margin-bottom: 0 !important;
 }
 
 .et_pb_accordion .et_pb_toggle:hover {
-	border-color: #d9c3d0;
-	box-shadow: 0 2px 4px rgba(81, 20, 57, 0.05), 0 10px 26px rgba(81, 20, 57, 0.08);
+	border-color: #c9b9c3;
+	background: #fcfbfc;
 }
 
 .et_pb_accordion .et_pb_toggle.et_pb_toggle_open {
-	border-color: rgba(81, 20, 57, 0.35);
-	box-shadow: 0 2px 4px rgba(81, 20, 57, 0.05), 0 12px 30px rgba(81, 20, 57, 0.09);
+	border-color: #511439;
+	background: #fff;
 }
 
 .et_pb_accordion .et_pb_toggle_title {
 	position: relative;
 	margin: 0;
-	padding: 22px 76px 22px 28px !important;
-	font-size: 17px;
+	padding: 17px 56px 17px 22px !important;
+	font-size: 15px;
 	font-weight: 600;
-	line-height: 1.4;
+	line-height: 1.45;
 	color: #2b1a25 !important;
-	transition: color 0.2s ease;
 }
 
 .et_pb_accordion .et_pb_toggle_open .et_pb_toggle_title {
 	color: #511439 !important;
 }
 
-/* chevron chip */
+/* chevron */
 .et_pb_accordion .et_pb_toggle_title:before,
 .et_pb_accordion .et_pb_toggle_open .et_pb_toggle_title:before {
 	content: "" !important;
 	display: block !important;
 	position: absolute;
-	right: 24px;
+	right: 20px;
 	top: 50%;
-	width: 34px;
-	height: 34px;
-	margin: -17px 0 0;
-	border-radius: 50%;
-	background: #f6eef3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23511439' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+	width: 18px;
+	height: 18px;
+	margin: -9px 0 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23511439' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
 	font-size: 0;
 	color: transparent;
-	transition: transform 0.3s ease, background-color 0.2s ease;
-}
-
-.et_pb_accordion .et_pb_toggle:hover .et_pb_toggle_title:before {
-	background-color: #ecdce6;
+	transition: transform 0.25s ease;
 }
 
 .et_pb_accordion .et_pb_toggle_open .et_pb_toggle_title:before {
 	transform: rotate(180deg);
-	background: #511439 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
 }
 
 .et_pb_accordion .et_pb_toggle_content {
-	padding: 0 28px 26px !important;
-	font-size: 16px;
-	line-height: 1.75;
+	padding: 0 22px 20px !important;
+	font-size: 15px;
+	line-height: 1.7;
 	color: #50414b;
 }
 
 @media (max-width: 767px) {
-	.et_pb_accordion .et_pb_toggle {
-		border-radius: 12px;
-		margin-bottom: 12px;
-	}
-
 	.et_pb_accordion .et_pb_toggle_title {
-		padding: 18px 60px 18px 20px !important;
-		font-size: 16px;
+		padding: 15px 46px 15px 16px !important;
 	}
 
 	.et_pb_accordion .et_pb_toggle_title:before,
 	.et_pb_accordion .et_pb_toggle_open .et_pb_toggle_title:before {
-		right: 16px;
-		width: 30px;
-		height: 30px;
-		margin-top: -15px;
+		right: 14px;
 	}
 
 	.et_pb_accordion .et_pb_toggle_content {
-		padding: 0 20px 22px !important;
+		padding: 0 16px 18px !important;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.et_pb_accordion .et_pb_toggle,
-	.et_pb_accordion .et_pb_toggle_title,
 	.et_pb_accordion .et_pb_toggle_title:before {
 		transition: none;
 	}
