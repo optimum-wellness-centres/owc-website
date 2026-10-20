@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 function owc_services_menu_groups() {
 	return array(
 		'Core Care'              => array( 'chiropractic', 'physiotherapy', 'massage-therapy', 'kinesiology-calgary', 'psychological-support', 'naturopathic-medicine' ),
-		'Conditions & Programs'  => array( 'motor-vehicle-accident-whiplash-treatment', 'wcb-wsib', 'pelvic-floor-therapy', 'scoliosis-treatment', 'optimum-onsite', 'telehealth' ),
-		'Treatments'             => array( 'active-release-technique', 'stretch-therapy-calgary', 'graston-therapy', 'laser-therapy', 'shockwave-therapy', 'custom-orthotics' ),
+		'Conditions & Programs'  => array( 'motor-vehicle-accident-whiplash-treatment', 'wcb-wsib', 'custom-orthotics', 'scoliosis-treatment', 'optimum-onsite', 'telehealth' ),
+		'Treatments'             => array( 'active-release-technique', 'stretch-therapy-calgary', 'graston-therapy', 'laser-therapy', 'shockwave-therapy', 'pelvic-floor-therapy' ),
 		'Acupuncture & Holistic' => array( 'acupuncture', 'cosmetic-acupuncture', 'fertility-acupuncture', 'traditional-chinese-medicine', 'iv-therapy', 'medical-cannabis' ),
 	);
 }
