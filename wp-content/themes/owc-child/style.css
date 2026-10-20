@@ -317,6 +317,80 @@ Text Domain: owc-child
 	text-transform: uppercase;
 }
 
+/* Call Us dropdown, refreshed to match the grouped Services dropdown: clinic name as a small
+   tracked burgundy label (::first-line styles the name line above the <br>, no markup change),
+   the number underneath in plain dark text, no per-row underlines; hover turns the row
+   burgundy with a thin bar at the left. Clinics, order and numbers are unchanged; the Patient
+   Support bar above keeps its rules (this only touches the clinic cells). */
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) {
+	column-gap: 48px;
+	row-gap: 0;
+	padding: 28px 40px 30px !important;
+	border-radius: 0;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:first-child {
+	margin: -28px -40px 22px;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:first-child > a {
+	padding: 18px 40px !important;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a {
+	position: relative;
+	padding: 12px 0 12px 0 !important;
+	border-bottom: 0 !important;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.6;
+	color: #2b1a25 !important;
+	transition: color 0.15s ease, padding-left 0.15s ease;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a::first-line {
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	color: #511439;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a i {
+	margin-right: 6px;
+	font-size: 12px;
+	color: #511439;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 2px;
+	height: 0;
+	background: #511439;
+	transform: translateY(-50%);
+	transition: height 0.15s ease;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a:hover,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a:focus-visible {
+	color: #511439 !important;
+	padding-left: 12px !important;
+	background: transparent !important;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a:hover::before,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a:focus-visible::before {
+	height: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li > a {
+		transition: none;
+	}
+}
+
 /* Current page *inside* a dropdown (e.g. "Psychological Support" in the
    Services list while you're on that page). Divi paints the active link with
    a solid purple block (the same Theme Builder "active link" colour the
