@@ -3,7 +3,7 @@
  * instead of a Divi slider.
  *
  * Two cycles per .owc-hero:
- *  - slot rotation: which of the 4 .owc-hero-slot panels is visible
+ *  - slot rotation: which of the .owc-hero-slot panels is visible
  *    (data-slot-interval, ms)
  *  - media swap: within whichever slot is active, which of its two
  *    .owc-hero-media-item elements (video or photo) is showing
@@ -69,6 +69,7 @@
 		video.dataset.idlePreload = '1';
 
 		function start() {
+			hydratePoster(video);
 			video.preload = 'auto';
 			video.load();
 		}
@@ -80,7 +81,59 @@
 		}
 	}
 
+	// Videos other than the very first ship with their poster in data-poster and
+	// preload="none" (see home-hero.php), so hidden slides cost nothing on page load.
+	function hydratePoster(video) {
+		var poster = video.getAttribute('data-poster');
+		if (poster) {
+			video.setAttribute('poster', poster);
+			video.removeAttribute('data-poster');
+		}
+	}
+
+	// Load every video in a slot ahead of time (called for the slot that comes next).
+	function preloadSlotVideos(slot) {
+		Array.prototype.forEach.call(slot.querySelectorAll('video'), idlePreload);
+	}
+
+	// Phones: skip the slides flagged data-mobile="skip" (the three-clips-in-one video) and
+	// order the rest by data-mobile-order, so the hero is lighter and shorter there. Done in JS
+	// (not PHP) because the page HTML is cached and shared between desktop and phone visitors.
+	// Videos in removed slides were never downloaded (preload="none"), so nothing is wasted.
+	function applyMobileLayout(hero) {
+		if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) return;
+
+		var allSlots = Array.prototype.slice.call(hero.querySelectorAll('.owc-hero-slot'));
+		var dotsWrap = hero.querySelector('.owc-hero-dots');
+		var dots = Array.prototype.slice.call(hero.querySelectorAll('.owc-hero-dot'));
+
+		allSlots.forEach(function (slot, i) {
+			if ('skip' === slot.getAttribute('data-mobile')) {
+				slot.parentNode.removeChild(slot);
+				if (dots[i] && dots[i].parentNode) dots[i].parentNode.removeChild(dots[i]);
+			}
+		});
+
+		var kept = Array.prototype.slice.call(hero.querySelectorAll('.owc-hero-slot'));
+		kept
+			.slice()
+			.sort(function (a, b) {
+				return (parseInt(a.getAttribute('data-mobile-order'), 10) || 99) - (parseInt(b.getAttribute('data-mobile-order'), 10) || 99);
+			})
+			.forEach(function (slot) {
+				hero.insertBefore(slot, dotsWrap || null);
+			});
+
+		// The first slide must be the one marked active (and the one whose video loaded eagerly).
+		var ordered = Array.prototype.slice.call(hero.querySelectorAll('.owc-hero-slot'));
+		ordered.forEach(function (slot, i) {
+			slot.classList.toggle('is-active', 0 === i);
+		});
+	}
+
 	function initHero(hero) {
+		applyMobileLayout(hero);
+
 		var slots = Array.prototype.slice.call(hero.querySelectorAll('.owc-hero-slot'));
 		var dots = Array.prototype.slice.call(hero.querySelectorAll('.owc-hero-dot'));
 		if (!slots.length) return;
@@ -113,6 +166,13 @@
 		function startSlotMedia(index) {
 			var items = slotMediaItems[index];
 			if (!items.length) return;
+
+			// Lazy loading: this slot's videos load now (play() fetches the visible one anyway),
+			// and the next slot's videos are warmed up during idle time, a full slide ahead.
+			items.forEach(function (item) {
+				if (item.tagName === 'VIDEO') hydratePoster(item);
+			});
+			if (slots.length > 1) preloadSlotVideos(slots[(index + 1) % slots.length]);
 
 			slotMediaIndex[index] = 0;
 			items.forEach(function (item, i) {

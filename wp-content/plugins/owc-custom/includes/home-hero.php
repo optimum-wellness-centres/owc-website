@@ -72,6 +72,7 @@ function owc_home_hero_shortcode() {
 				),
 			),
 			'heading' => 'Chiropractors In Calgary Providing Unmatched Care',
+			'mobile_order' => 1,
 		),
 		array(
 			// MVA / WCB slide. Heading = the old slider's MVA slide, as plain text
@@ -90,6 +91,7 @@ function owc_home_hero_shortcode() {
 				),
 			),
 			'heading' => 'Calgary Motor Vehicle Accident & Workplace Injury Rehabilitation | Expert Care',
+			'mobile_order' => 2,
 		),
 		array(
 			// "Get back to the things you love": ONE stitched clip (dogs / learning to ride a
@@ -104,6 +106,7 @@ function owc_home_hero_shortcode() {
 				),
 			),
 			'heading' => 'Get Back to the Things You Love',
+			'mobile'  => 'skip', // phones: not shown (see home-hero.js) - three clips in one is a lot of data.
 		),
 		array(
 			'media' => array(
@@ -119,6 +122,7 @@ function owc_home_hero_shortcode() {
 				),
 			),
 			'heading' => 'Whole-Family Wellness Care, Close to Home',
+			'mobile_order' => 4,
 		),
 		array(
 			'media' => array(
@@ -136,6 +140,7 @@ function owc_home_hero_shortcode() {
 				),
 			),
 			'heading' => 'Hands-On Physiotherapy for Lasting Relief',
+			'mobile_order' => 3, // phones: before the couples photos.
 		),
 	);
 
@@ -160,15 +165,25 @@ function owc_home_hero_shortcode() {
 			// CSS/JS for bandwidth before either video was even visible.
 			// home-hero.js idle-preloads the inactive item once the page
 			// settles, well ahead of the 8s media swap.
-			$media_html .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_active ? 'auto' : 'none' ) . '" poster="' . esc_url( $media['poster'] ) . '"' . ( $is_active && 0 === $index ? ' fetchpriority="high"' : '' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
-					. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
-					. '</video>';
+			// Lazy by default: only the very first video (slot 0, item 0 - the LCP element) gets its
+			// poster and preload straight away. Every other video has preload="none" and its poster in
+			// data-poster; home-hero.js loads them shortly before they are needed, so a visitor doesn't
+			// download ~5MB of hidden videos while the first slide is still painting.
+			$is_first_video = ( 0 === $index && $is_active );
+			$media_html    .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_first_video ? 'auto' : 'none' ) . '" ' . ( $is_first_video ? 'poster="' . esc_url( $media['poster'] ) . '" fetchpriority="high"' : 'data-poster="' . esc_url( $media['poster'] ) . '"' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
+				. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
+				. '</video>';
 			} else {
 				$media_html .= '<img class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" src="' . esc_url( $media['src'] ) . '" alt="' . esc_attr( $media['alt'] ) . '" loading="' . ( 0 === $index ? 'eager' : 'lazy' ) . '"' . ( 0 === $index ? ' fetchpriority="high"' : '' ) . ( ! empty( $media['pos'] ) ? ' style="object-position:' . esc_attr( $media['pos'] ) . '"' : '' ) . '>';
 			}
 		}
 
-		$slots_html .= '<div class="owc-hero-slot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot="' . esc_attr( $index ) . '">'
+		$mobile_attr = ! empty( $slot['mobile'] ) ? ' data-mobile="' . esc_attr( $slot['mobile'] ) . '"' : '';
+		if ( ! empty( $slot['mobile_order'] ) ) {
+			$mobile_attr .= ' data-mobile-order="' . (int) $slot['mobile_order'] . '"';
+		}
+
+		$slots_html .= '<div class="owc-hero-slot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot="' . esc_attr( $index ) . '"' . $mobile_attr . '>'
 			. '<div class="owc-hero-media">' . $media_html . '</div>'
 			. '<div class="owc-hero-overlay"></div>'
 			. '<div class="owc-hero-content">'
