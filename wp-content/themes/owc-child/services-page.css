@@ -217,6 +217,12 @@
 	transition: transform 0.6s ease;
 }
 
+/* The neuropathy banner leaves space for text on the left; keep its subject
+   in view when that wide image is cropped into a service preview. */
+.owc-svc-tile a[href*="/neuropathy-treatment"] .owc-svc-photo img {
+	object-position: right center;
+}
+
 .owc-svc-tile a:hover .owc-svc-photo img,
 .owc-svc-tile a:focus-visible .owc-svc-photo img {
 	transform: scale(1.04);
