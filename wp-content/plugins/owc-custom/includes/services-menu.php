@@ -15,9 +15,9 @@ defined( 'ABSPATH' ) || exit;
 function owc_services_menu_groups() {
 	return array(
 		'Core Care'              => array( 'chiropractic', 'physiotherapy', 'massage-therapy', 'kinesiology-calgary', 'psychological-support', 'naturopathic-medicine' ),
-		'Conditions & Programs'  => array( 'motor-vehicle-accident-whiplash-treatment', 'wcb-wsib', 'custom-orthotics', 'optimum-onsite', 'telehealth', 'medical-cannabis' ),
+		'Conditions & Programs'  => array( 'motor-vehicle-accident-whiplash-treatment', 'wcb-wsib', 'custom-orthotics', 'optimum-onsite', 'telehealth', 'neuropathy-treatment' ),
 		'Treatments'             => array( 'active-release-technique', 'stretch-therapy-calgary', 'graston-therapy', 'laser-therapy', 'shockwave-therapy', 'pelvic-floor-therapy', 'scoliosis-treatment' ),
-		'Acupuncture & Holistic' => array( 'acupuncture', 'cosmetic-acupuncture', 'fertility-acupuncture', 'traditional-chinese-medicine', 'iv-therapy' ),
+		'Acupuncture & Holistic' => array( 'acupuncture', 'cosmetic-acupuncture', 'fertility-acupuncture', 'traditional-chinese-medicine', 'iv-therapy', 'medical-cannabis' ),
 	);
 }
 
@@ -46,6 +46,39 @@ function owc_services_menu_regroup( $items, $args ) {
 	}
 	if ( count( $children ) < 2 ) {
 		return $items;
+	}
+
+	// Neuropathy Treatment is a live service page that was never added to the header menu; add it
+	// here (in code, so the database menu stays untouched) if the page is published.
+	if ( ! isset( $children['neuropathy-treatment'] ) ) {
+		$neuro = get_page_by_path( 'services/neuropathy-treatment' );
+		if ( $neuro && 'publish' === $neuro->post_status ) {
+			$item                        = new stdClass();
+			$item->ID                    = -200;
+			$item->db_id                 = -200;
+			$item->menu_item_parent      = $parent_id;
+			$item->object_id             = $neuro->ID;
+			$item->object                = 'page';
+			$item->type                  = 'post_type';
+			$item->type_label            = 'Page';
+			$item->title                 = 'Neuropathy Treatment';
+			$item->url                   = get_permalink( $neuro );
+			$item->target                = '';
+			$item->attr_title            = '';
+			$item->description           = '';
+			$item->classes               = array( 'menu-item', 'menu-item-type-post_type', 'menu-item-object-page' );
+			$item->xfn                   = '';
+			$item->menu_order            = 0;
+			$item->post_type             = 'nav_menu_item';
+			$item->post_status           = 'publish';
+			$item->current               = is_page( $neuro->ID );
+			$item->current_item_ancestor = false;
+			$item->current_item_parent   = false;
+			if ( $item->current ) {
+				$item->classes[] = 'current-menu-item';
+			}
+			$children['neuropathy-treatment'] = $item;
+		}
 	}
 
 	$groups  = owc_services_menu_groups();
