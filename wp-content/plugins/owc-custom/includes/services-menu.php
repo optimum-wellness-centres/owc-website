@@ -5,7 +5,8 @@ defined( 'ABSPATH' ) || exit;
  * Services dropdown (Divi desktop header): the 24 flat, alphabetical links are regrouped
  * into four labelled columns. Done at render time from the existing menu, so the menu in
  * the database is untouched (nothing to replay on production) and only links that exist
- * today appear — no links are added or dropped. Anything not listed below (e.g. a service
+ * today appear (plus Neuropathy Treatment, a live page that was never in the menu); a link may be
+ * listed under two groups, in which case it is cloned. Anything not listed below (e.g. a service
  * page added to the menu later) is appended to the last column, so it can never vanish.
  *
  * Only Divi's own menu is touched (Max Mega Menu, used on phones, is identified by its
@@ -14,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function owc_services_menu_groups() {
 	return array(
-		'Core Care'              => array( 'chiropractic', 'physiotherapy', 'massage-therapy', 'kinesiology-calgary', 'psychological-support', 'naturopathic-medicine' ),
+		'Core Care'              => array( 'chiropractic', 'physiotherapy', 'massage-therapy', 'kinesiology-calgary', 'psychological-support', 'naturopathic-medicine', 'traditional-chinese-medicine' ),
 		'Conditions & Programs'  => array( 'motor-vehicle-accident-whiplash-treatment', 'wcb-wsib', 'custom-orthotics', 'optimum-onsite', 'telehealth', 'neuropathy-treatment' ),
 		'Treatments'             => array( 'active-release-technique', 'stretch-therapy-calgary', 'graston-therapy', 'laser-therapy', 'shockwave-therapy', 'pelvic-floor-therapy', 'scoliosis-treatment' ),
 		'Acupuncture & Holistic' => array( 'acupuncture', 'cosmetic-acupuncture', 'fertility-acupuncture', 'traditional-chinese-medicine', 'iv-therapy', 'medical-cannabis' ),
@@ -81,8 +82,9 @@ function owc_services_menu_regroup( $items, $args ) {
 		}
 	}
 
-	$groups  = owc_services_menu_groups();
-	$ordered = array();
+	$groups       = owc_services_menu_groups();
+	$ordered      = array();
+	$placed_items = array();
 	$col     = 0;
 	$last    = count( $groups );
 	foreach ( $groups as $label => $slugs ) {
@@ -111,11 +113,23 @@ function owc_services_menu_regroup( $items, $args ) {
 		$ordered[]                    = $heading;
 
 		foreach ( $slugs as $slug ) {
-			if ( isset( $children[ $slug ] ) ) {
-				$children[ $slug ]->classes[] = 'owc-col-' . $col;
-				$ordered[]                    = $children[ $slug ];
-				unset( $children[ $slug ] );
+			$source = isset( $children[ $slug ] ) ? $children[ $slug ] : ( isset( $placed_items[ $slug ] ) ? $placed_items[ $slug ] : null );
+			if ( ! $source ) {
+				continue;
 			}
+			// A link listed in more than one group (e.g. Traditional Chinese Medicine) is cloned.
+			$link             = isset( $placed_items[ $slug ] ) ? clone $source : $source;
+			if ( isset( $placed_items[ $slug ] ) ) {
+				$link->ID    = -300 - $col; // the walker keys on the item id, so a clone needs its own.
+				$link->db_id = $link->ID;
+			}
+			$link->classes    = array_values( array_filter( (array) $link->classes, function ( $c ) {
+				return 0 !== strpos( $c, 'owc-col-' );
+			} ) );
+			$link->classes[]  = 'owc-col-' . $col;
+			$ordered[]        = $link;
+			$placed_items[ $slug ] = $source;
+			unset( $children[ $slug ] );
 		}
 	}
 	// Anything left over goes at the end of the last column.
