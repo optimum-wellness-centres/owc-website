@@ -191,9 +191,9 @@ Text Domain: owc-child
 	padding: 0 0 12px !important;
 	margin-bottom: 6px;
 	border-bottom: 1px solid #e3dde1 !important;
-	font-size: 11.5px;
+	font-size: 13px;
 	font-weight: 700;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: #511439 !important;
 	pointer-events: none;
@@ -204,8 +204,8 @@ Text Domain: owc-child
 	position: relative;
 	padding: 9px 0 9px 0 !important;
 	border-bottom: 0 !important;
-	font-size: 15px;
-	font-weight: 400;
+	font-size: 16.5px;
+	font-weight: 500;
 	line-height: 1.35;
 	color: #2b1a25 !important;
 	transition: color 0.15s ease, padding-left 0.15s ease;
@@ -339,25 +339,25 @@ Text Domain: owc-child
 
 .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a {
 	position: relative;
-	padding: 12px 0 12px 0 !important;
+	padding: 13px 0 13px 0 !important;
 	border-bottom: 0 !important;
-	font-size: 15px;
-	font-weight: 400;
+	font-size: 17px;
+	font-weight: 600;
 	line-height: 1.6;
 	color: #2b1a25 !important;
 	transition: color 0.15s ease, padding-left 0.15s ease;
 }
 
 .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a::first-line {
-	font-size: 11.5px;
+	font-size: 13.5px;
 	font-weight: 700;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.08em;
 	color: #511439;
 }
 
 .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:not(:first-child) > a i {
-	margin-right: 6px;
-	font-size: 12px;
+	margin-right: 7px;
+	font-size: 14px;
 	color: #511439;
 }
 
