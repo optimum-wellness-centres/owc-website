@@ -89,7 +89,7 @@ function owc_services_descriptions() {
  * as the homepage services grid: page ID => either a file in uploads/2025/01/ ('upload:')
  * or one in the theme's images/ folder ('theme:'). Both are versioned by file mtime.
  * Chiropractic 485, Physiotherapy 595, Massage 560, Psychological Support 605,
- * Naturopathic Medicine 583, Custom Orthotics 529, Laser Therapy 556, Cosmetic (facial) Acupuncture 1673, Kinesiology 3191.
+ * Naturopathic Medicine 583, Custom Orthotics 529, Laser Therapy 556, Cosmetic (facial) Acupuncture 1673, Kinesiology 3191, Medical Cannabis 568.
  */
 function owc_services_tile_photo_overrides() {
 	return array(
@@ -101,6 +101,7 @@ function owc_services_tile_photo_overrides() {
 		529 => array( 'theme:home-service-orthotics.webp', 'Placing a custom orthotic insole into a shoe' ),
 		1673 => array( 'theme:service-cosmetic-acupuncture.webp', 'Facial acupuncture needle placed on the forehead' ),
 		3191 => array( 'theme:service-kinesiology.webp', 'Physiotherapist guiding a patient through a dumbbell exercise' ),
+		568 => array( 'theme:service-medical-cannabis.webp', 'Close-up of a cannabis plant\'s leaves' ),
 		556 => array( 'theme:home-service-laser.webp', 'Laser therapy applied to a knee' ),
 	);
 }
@@ -256,6 +257,7 @@ function owc_service_banner_photos() {
 	return array(
 		1673 => array( 'service-cosmetic-acupuncture.webp', 'center 50%' ), // Cosmetic (facial) Acupuncture.
 		3191 => array( 'service-kinesiology.webp', 'center 45%' ),         // Kinesiology.
+		568  => array( 'service-medical-cannabis.webp', 'center 58%' ),     // Medical Cannabis.
 	);
 }
 
