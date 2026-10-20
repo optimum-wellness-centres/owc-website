@@ -162,6 +162,85 @@ Text Domain: owc-child
 	border-bottom: 1px solid #eee2ea;
 }
 
+/* Services dropdown, grouped (see owc-custom/includes/services-menu.php): four labelled
+   columns instead of 24 alphabetical links. Items carry owc-col-N; each column's heading is
+   a non-link item. Keyed off :has(> li.owc-menu-heading) so About Us / Call Us (also
+   mega-menu) keep their own layout. Rows are plain text with no per-row underline; hover
+   turns the text burgundy, nudges it right and draws a thin burgundy bar at the left. */
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) {
+	/* CSS columns, not the grid above: each column keeps its own row heights, so a
+	   two-line title in one column doesn't stretch the same row in the others. */
+	display: block !important;
+	column-count: 4;
+	column-gap: 48px;
+	padding: 28px 40px 30px !important;
+	border-top: 2px solid #511439;
+	border-radius: 0;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li {
+	break-inside: avoid;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li.owc-menu-heading:not(.owc-col-1) {
+	break-before: column;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu > li.owc-menu-heading > a {
+	display: block;
+	padding: 0 0 12px !important;
+	margin-bottom: 6px;
+	border-bottom: 1px solid #e3dde1 !important;
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #511439 !important;
+	pointer-events: none;
+	cursor: default;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li:not(.owc-menu-heading) > a {
+	position: relative;
+	padding: 9px 0 9px 0 !important;
+	border-bottom: 0 !important;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.35;
+	color: #2b1a25 !important;
+	transition: color 0.15s ease, padding-left 0.15s ease;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li:not(.owc-menu-heading) > a::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	width: 2px;
+	height: 0;
+	background: #511439;
+	transform: translateY(-50%);
+	transition: height 0.15s ease;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li:not(.owc-menu-heading) > a:hover,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li:not(.owc-menu-heading) > a:focus-visible {
+	color: #511439 !important;
+	padding-left: 12px !important;
+	background: transparent !important;
+}
+
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li:not(.owc-menu-heading) > a:hover::before,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li:not(.owc-menu-heading) > a:focus-visible::before {
+	height: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li > a {
+		transition: none;
+	}
+}
+
 .et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li.current-menu-item > a::before,
 .et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li.current_page_item > a::before {
 	transform: scaleX(1);
