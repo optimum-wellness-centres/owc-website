@@ -24,6 +24,8 @@ class OWC_Divi_Convert_Command {
 		'services' => 12,
 		'blogs' => 40,
 		'education' => 47,
+		'team' => 37,
+		'locations' => 42,
 	);
 
 	/* ---------------- shortcode builders ---------------- */
@@ -38,7 +40,7 @@ class OWC_Divi_Convert_Command {
 
 	/** A full-width Divi section whose CSS class is the page wrapper class. */
 	public static function page_section( $class, $modules ) {
-		return '[et_pb_section fb_built="1" fullwidth="on" module_class="' . $class . '" _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"]'
+		return '[et_pb_section fb_built="1" fullwidth="on"' . ( $class ? ' module_class="' . $class . '"' : '' ) . ' _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"]'
 			. implode( '', $modules ) . '[/et_pb_section]';
 	}
 
@@ -242,6 +244,28 @@ class OWC_Divi_Convert_Command {
 
 	private function build_education() {
 		return self::page_section( 'owc-blogs-page owc-education-page', array( self::sc( 'owc_edu_list', owc_patient_education_page_defaults(), '' ) ) );
+	}
+
+
+	private function build_team() {
+		return self::page_section(
+			'',
+			array(
+				self::sc( 'owc_team_hero_mod', owc_team_hero_defaults(), '' ),
+				self::sc( 'owc_breadcrumb_mod', array(), '' ),
+				self::sc( 'owc_clinic_directory_mod', array(), '' ),
+			)
+		);
+	}
+
+	private function build_locations() {
+		return self::page_section(
+			'owc-locations-flow',
+			array(
+				self::sc( 'owc_breadcrumb_mod', array(), '' ),
+				self::sc( 'owc_locations_mod', owc_locations_directory_defaults(), '' ),
+			)
+		);
 	}
 
 	/* ---------------- commands ---------------- */

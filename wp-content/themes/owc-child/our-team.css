@@ -295,3 +295,21 @@
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
+
+/* Our Team as Divi content (Divi Builder modules since 2026-11-26). The three blocks now
+   sit inside Divi's wrappers instead of directly in .entry-content; these rules give them
+   the same layout as the rules above did. The 23.8px gaps around the breadcrumb reproduce the
+   two line breaks WordPress used to insert between the old shortcodes. */
+.owc-team-article .entry-content > .et-l {
+	max-width: none;
+	margin-inline: 0;
+	padding-inline: 0;
+}
+.owc-team-article .et_pb_section > :not(.owc-collage-hero) {
+	max-width: 1200px;
+	margin-inline: auto;
+	padding-inline: clamp(44px, 5vw, 64px);
+	box-sizing: border-box;
+}
+.owc-team-article .et_pb_section > .owc-breadcrumb { margin-top: 23.8px; }
+.owc-team-article .et_pb_section > .owc-team-directory-page { padding-top: 40px; margin-top: 23.8px; }

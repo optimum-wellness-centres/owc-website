@@ -234,15 +234,25 @@ add_shortcode( 'owc_clinic_directory', 'owc_clinic_directory_shortcode' );
  * intro on top. Replaces the old Theme Builder logo + grey "Our Team" band,
  * and the heading/intro that used to sit at the top of the directory grid.
  */
-function owc_team_hero_shortcode() {
+function owc_team_hero_defaults() {
+	return array(
+		'eyebrow'  => 'Optimum Wellness Centres',
+		'title'    => 'Our',
+		'title_em' => 'team.',
+		'lede'     => 'Chiropractic, physiotherapy, massage therapy and wellness care across the Calgary area. Choose a clinic to meet the team who&#8217;ll be looking after you.',
+	);
+}
+
+function owc_team_hero_shortcode( $atts = array() ) {
+	$t = shortcode_atts( owc_team_hero_defaults(), (array) $atts );
 	return owc_collage_hero_html(
 		array(
 			'photos' => owc_collage_practitioner_photos(),
 			'row'    => 120,
 			'class'  => 'owc-team-hero',
-			'inner'  => '<p class="owc-collage-eyebrow">Optimum Wellness Centres</p>'
-				. '<h1 class="owc-collage-title">Our <span>team.</span></h1>'
-				. '<p class="owc-collage-lede">Chiropractic, physiotherapy, massage therapy and wellness care across the Calgary area. Choose a clinic to meet the team who&#8217;ll be looking after you.</p>',
+			'inner'  => '<p class="owc-collage-eyebrow">' . wp_kses_post( $t['eyebrow'] ) . '</p>'
+				. '<h1 class="owc-collage-title">' . wp_kses_post( $t['title'] ) . ' <span>' . wp_kses_post( $t['title_em'] ) . '</span></h1>'
+				. '<p class="owc-collage-lede">' . wp_kses_post( $t['lede'] ) . '</p>',
 		)
 	);
 }

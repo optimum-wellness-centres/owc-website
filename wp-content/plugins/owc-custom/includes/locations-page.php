@@ -202,7 +202,21 @@ function owc_locations_page_static_map_url( $lat, $lng ) {
  * instead of undersized Google iframes). No clinic photos — not needed
  * for this layout.
  */
-function owc_locations_directory_shortcode() {
+function owc_locations_directory_defaults() {
+	return array(
+		'heading'       => 'Our Locations',
+		'intro'         => 'Chiropractic, physiotherapy, massage therapy and wellness care across the Calgary area &mdash; find the location most convenient for you.',
+		'contact_label' => 'Contact Details',
+		'hours_label'   => 'Hours',
+		'map_label'     => 'Map',
+		'services_label' => 'Services Offered',
+		'team_label'    => 'Our Team',
+		'book_label'    => 'Book Now',
+	);
+}
+
+function owc_locations_directory_shortcode( $atts = array() ) {
+	$t = shortcode_atts( owc_locations_directory_defaults(), (array) $atts );
 	$locations = get_posts(
 		array(
 			'post_type'      => 'page',
@@ -259,7 +273,7 @@ function owc_locations_directory_shortcode() {
 		$contact_card = '';
 		if ( $address || $phone || $fax || $email ) {
 			$contact_card = '<div class="owc-locations-card">'
-				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'phone' ) . '<h3 class="owc-locations-card-heading">Contact Details</h3></div>'
+				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'phone' ) . '<h3 class="owc-locations-card-heading">' . $t['contact_label'] . '</h3></div>'
 				. ( $phone ? '<p>' . owc_locations_page_line_icon( 'phone' ) . '<a href="' . esc_attr( 'tel:' . $tel ) . '">' . esc_html( $phone ) . '</a></p>' : '' )
 				. ( $fax ? '<p>' . owc_locations_page_line_icon( 'fax' ) . 'Fax: ' . esc_html( $fax ) . '</p>' : '' )
 				. ( $address ? '<p>' . owc_locations_page_line_icon( 'pin' ) . esc_html( $address ) . '</p>' : '' )
@@ -276,7 +290,7 @@ function owc_locations_directory_shortcode() {
 				$rows .= '<li><span>' . esc_html( $h['label'] ) . '</span><span>' . esc_html( $h['text'] ) . '</span></li>';
 			}
 			$hours_card = '<div class="owc-locations-card">'
-				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'calendar' ) . '<h3 class="owc-locations-card-heading">Hours</h3></div>'
+				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'calendar' ) . '<h3 class="owc-locations-card-heading">' . $t['hours_label'] . '</h3></div>'
 				. '<ul class="owc-locations-hours">' . $rows . '</ul>'
 				. '</div>';
 		}
@@ -294,7 +308,7 @@ function owc_locations_directory_shortcode() {
 			$maps_query = $address ? get_the_title( $page_id ) . ', ' . $address : $lat . ',' . $lng;
 			$maps_link  = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $maps_query );
 			$map_card  = '<div class="owc-locations-card owc-locations-card-map">'
-				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'pin' ) . '<h3 class="owc-locations-card-heading">Map</h3></div>'
+				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'pin' ) . '<h3 class="owc-locations-card-heading">' . $t['map_label'] . '</h3></div>'
 				. '<a class="owc-locations-map-thumb" href="' . esc_url( $maps_link ) . '" target="_blank" rel="noopener noreferrer" aria-label="Open ' . esc_attr( get_the_title( $page_id ) ) . ' in Google Maps">'
 				. '<img src="' . esc_url( $static_map ) . '" alt="Map showing ' . esc_attr( get_the_title( $page_id ) ) . ' clinic" loading="lazy" width="480" height="320">'
 				. '</a>'
@@ -311,7 +325,7 @@ function owc_locations_directory_shortcode() {
 				$rows .= '<li>' . ( $service['url'] ? '<a href="' . esc_url( $service['url'] ) . '">' . $label . '</a>' : '<span>' . $label . '</span>' ) . '</li>';
 			}
 			$services_card = '<div class="owc-locations-card">'
-				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'services' ) . '<h3 class="owc-locations-card-heading">Services Offered</h3></div>'
+				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'services' ) . '<h3 class="owc-locations-card-heading">' . $t['services_label'] . '</h3></div>'
 				. '<ul class="owc-locations-services-list">' . $rows . '</ul>'
 				. '</div>';
 		}
@@ -332,8 +346,8 @@ function owc_locations_directory_shortcode() {
 			. '<div class="owc-locations-section-actions">'
 			// Corporate Office (Head Office) has no clinical staff/team page
 			// worth linking to — same reasoning as omitting it on Our Team.
-			. ( 904 !== $page_id ? '<a class="owc-locations-action owc-locations-action-team" href="' . esc_url( $permalink ) . '">Our Team</a>' : '' )
-			. ( $booking_url ? '<a class="owc-locations-action owc-locations-action-book" href="' . esc_url( $booking_url ) . '" target="_blank" rel="noopener noreferrer">Book Now</a>' : '' )
+			. ( 904 !== $page_id ? '<a class="owc-locations-action owc-locations-action-team" href="' . esc_url( $permalink ) . '">' . $t['team_label'] . '</a>' : '' )
+			. ( $booking_url ? '<a class="owc-locations-action owc-locations-action-book" href="' . esc_url( $booking_url ) . '" target="_blank" rel="noopener noreferrer">' . $t['book_label'] . '</a>' : '' )
 			. '</div>'
 			. '</div>'
 			. '<div class="owc-locations-cards' . $cards_class . '">' . $contact_card . $hours_card . $map_card . $services_card . '</div>'
@@ -344,9 +358,9 @@ function owc_locations_directory_shortcode() {
 	$map_html   = $markers ? '<div id="owc-locations-map" class="owc-locations-map"></div>' : '';
 
 	return '<div class="owc-locations-page">'
-		. '<h1 class="owc-locations-heading">Our Locations</h1>'
+		. '<h1 class="owc-locations-heading">' . $t['heading'] . '</h1>'
 		. '<div class="owc-locations-intro">'
-		. '<p>Chiropractic, physiotherapy, massage therapy and wellness care across the Calgary area &mdash; find the location most convenient for you.</p>'
+		. '<p>' . $t['intro'] . '</p>'
 		. '</div>'
 		. $map_html
 		. $sections

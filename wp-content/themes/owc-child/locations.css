@@ -399,3 +399,10 @@
 .owc-locations-page .owc-breadcrumb-sep {
 	margin: 0 6px;
 }
+
+/* Locations as Divi content (since 2026-11-26): the breadcrumb + directory sit in a Divi
+   section (class owc-locations-flow). Reproduce the spacing the old shortcode content had
+   from WordPress's automatic paragraphs: a 14px empty paragraph above the breadcrumb and
+   a line break (23.8px) below it. */
+.owc-locations-flow > .owc-breadcrumb { margin-top: 14px; }
+.owc-locations-flow > .owc-locations-page { margin-top: 23.8px; }
