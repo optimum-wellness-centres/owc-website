@@ -46,3 +46,4 @@ require_once __DIR__ . '/includes/modality-sync/bootstrap.php';
 require_once __DIR__ . '/includes/patient-education-page.php';
 
 require_once __DIR__ . '/includes/service-hero-preview.php';
+
