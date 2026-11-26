@@ -21,6 +21,9 @@ class OWC_Divi_Convert_Command {
 		'about' => 38,
 		'contact' => 41,
 		'careers' => 44,
+		'services' => 12,
+		'blogs' => 40,
+		'education' => 47,
 	);
 
 	/* ---------------- shortcode builders ---------------- */
@@ -200,6 +203,45 @@ class OWC_Divi_Convert_Command {
 				self::sc( 'owc_cr_join', array( 'heading' => 'Apply today!', 'copy' => 'At Optimum Wellness Centres, our people are our greatest strength. We take pride in a diverse, caring team of health and wellness professionals who bring unique skills and compassion to everything they do. Our culture is shaped by those who join us, and in turn, reflects the values we stand for.' . "\n\n" . 'As a fast-growing, dynamic organization, we&#8217;re always looking for the right individuals to grow with us. If you&#8217;re passionate about helping others and want to be part of a supportive, purpose-driven team, we&#8217;d love to hear from you. Please send your resume, cover letter and any other relevant documents to:', 'email' => OWC_CAREERS_EMAIL, 'fax' => OWC_CAREERS_FAX, 'btn_label' => 'Search jobs', 'btn_url' => $jobs ), '' ),
 			)
 		);
+	}
+
+
+	private function build_services() {
+		$book = 'https://booking.example.org/';
+		$hero_links = self::sc( 'owc_sv_link', array( 'label' => 'Book online', 'url' => $book, 'new_tab' => 'on' ), '' )
+			. self::sc( 'owc_sv_link', array( 'label' => 'Find a clinic', 'url' => get_permalink( 42 ), 'new_tab' => 'off' ), '' );
+		$items = '';
+		foreach ( owc_services_descriptions() as $pid => $text ) {
+			$items .= self::sc( 'owc_sv_item', array( 'kind' => 'desc', 'page_id' => (string) $pid, 'label' => wp_specialchars_decode( get_the_title( $pid ) ), 'text' => $text ), '' );
+		}
+		$items .= self::sc( 'owc_sv_item', array( 'kind' => 'link', 'label' => 'Book online', 'url' => $book, 'new_tab' => 'on' ), '' )
+			. self::sc( 'owc_sv_item', array( 'kind' => 'link', 'label' => 'Find a clinic', 'url' => get_permalink( 42 ), 'new_tab' => 'off' ), '' )
+			. self::sc( 'owc_sv_item', array( 'kind' => 'link', 'label' => 'Meet the team', 'url' => get_permalink( 37 ), 'new_tab' => 'off' ), '' );
+		return self::page_section(
+			'owc-services-page',
+			array(
+				self::sc( 'owc_sv_hero', array( 'eyebrow' => 'Services', 'title' => 'Our Rehabilitation Services in the Calgary Area', 'sub' => 'Health and Wellness Services &mdash; Calgary, High River, Strathmore, Airdrie', 'copy' => 'Optimum Wellness Centres proudly offers wellness and rehabilitation services across the Calgary area to help you feel your best. We offer convenient locations, as well as evening and weekend appointments to ensure barrier free access to rehabilitation services. Whether you are looking to recover from injury, enhance your wellness, or require mental health support, we are here for you!' ), $hero_links ),
+				self::sc(
+					'owc_sv_main',
+					array(
+						'more_heading' => 'More services',
+						'cta_title'    => 'Choose Optimum Wellness Centres for an integrative approach to healthcare and rehabilitation!',
+						'featured'     => implode( ',', owc_services_featured_ids() ),
+						'hidden'       => implode( ',', owc_services_hidden_ids() ),
+					),
+					$items
+				),
+			)
+		);
+	}
+
+
+	private function build_blogs() {
+		return self::page_section( 'owc-blogs-page', array( self::sc( 'owc_blogs_list', owc_blogs_page_defaults(), '' ) ) );
+	}
+
+	private function build_education() {
+		return self::page_section( 'owc-blogs-page owc-education-page', array( self::sc( 'owc_edu_list', owc_patient_education_page_defaults(), '' ) ) );
 	}
 
 	/* ---------------- commands ---------------- */

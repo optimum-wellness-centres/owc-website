@@ -142,9 +142,9 @@ function owc_services_tile_image( $page_id ) {
 	return '';
 }
 
-function owc_services_tile_html( $page, $class = '' ) {
+function owc_services_tile_html( $page, $class = '', $descs = null ) {
 	$title = esc_html( wp_specialchars_decode( get_the_title( $page ) ) );
-	$descs = owc_services_descriptions();
+	$descs = null === $descs ? owc_services_descriptions() : $descs + owc_services_descriptions();
 	$description = $descs[ $page->ID ] ?? trim( $page->post_excerpt );
 	$desc = $description ? '<span class="owc-svc-desc">' . esc_html( $description ) . '</span>' : '';
 

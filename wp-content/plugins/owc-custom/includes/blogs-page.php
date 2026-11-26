@@ -45,7 +45,19 @@ function owc_blogs_url( $topic = '', $pg = 1 ) {
 	return add_query_arg( $args, get_permalink( 40 ) );
 }
 
-function owc_blogs_page_shortcode() {
+function owc_blogs_page_defaults() {
+	return array(
+		'eyebrow'   => 'Optimum Wellness Centres',
+		'title'     => 'Wellness',
+		'title_em'  => 'blogs.',
+		'all_label' => 'All',
+		'more'      => 'Read article',
+		'empty'     => 'No articles in this topic yet.',
+	);
+}
+
+function owc_blogs_page_shortcode( $atts = array() ) {
+	$t = shortcode_atts( owc_blogs_page_defaults(), (array) $atts );
 	$topic = isset( $_GET['topic'] ) ? sanitize_title( wp_unslash( $_GET['topic'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$pg    = isset( $_GET['pg'] ) ? max( 1, (int) $_GET['pg'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification
 
@@ -101,7 +113,7 @@ function owc_blogs_page_shortcode() {
 			. '<time datetime="' . esc_attr( get_the_date( 'c', $f ) ) . '">' . esc_html( get_the_date( 'M j, Y', $f ) ) . '</time></span>'
 			. '<span class="owc-blogs-feature-title">' . esc_html( wp_specialchars_decode( get_the_title( $f ) ) ) . '</span>'
 			. '<span class="owc-blogs-feature-excerpt">' . $excerpt . '</span>'
-			. '<span class="owc-blog-more">Read article <span aria-hidden="true">&rarr;</span></span>'
+			. '<span class="owc-blog-more">' . $t['more'] . ' <span aria-hidden="true">&rarr;</span></span>'
 			. '</span></a>';
 	}
 
@@ -111,7 +123,7 @@ function owc_blogs_page_shortcode() {
 	}
 
 	// Filter chips.
-	$chips = '<li><a href="' . esc_url( owc_blogs_url() ) . '"' . ( $topic ? '' : ' aria-current="page"' ) . '>All</a></li>';
+	$chips = '<li><a href="' . esc_url( owc_blogs_url() ) . '"' . ( $topic ? '' : ' aria-current="page"' ) . '>' . $t['all_label'] . '</a></li>';
 	foreach ( $terms as $term ) {
 		$chips .= '<li><a href="' . esc_url( owc_blogs_url( $term->slug ) ) . '"' . ( $topic === $term->slug ? ' aria-current="page"' : '' ) . '>'
 			. esc_html( $term->name ) . '</a></li>';
@@ -141,8 +153,8 @@ function owc_blogs_page_shortcode() {
 
 	<section class="owc-blogs-hero">
 		<div class="owc-blogs-container">
-			<p class="owc-blogs-eyebrow">Optimum Wellness Centres</p>
-			<h1 class="owc-blogs-title">Wellness <span>blogs.</span></h1>
+			<p class="owc-blogs-eyebrow"><?php echo wp_kses_post( $t['eyebrow'] ); ?></p>
+			<h1 class="owc-blogs-title"><?php echo wp_kses_post( $t['title'] ); ?> <span><?php echo wp_kses_post( $t['title_em'] ); ?></span></h1>
 			<ul class="owc-blogs-chips" aria-label="Filter by topic"><?php echo $chips; // phpcs:ignore WordPress.Security.EscapeOutput ?></ul>
 		</div>
 	</section>
@@ -153,7 +165,7 @@ function owc_blogs_page_shortcode() {
 			<?php if ( $cards ) : ?>
 				<ul class="owc-blogs-grid"><?php echo $cards; // phpcs:ignore WordPress.Security.EscapeOutput ?></ul>
 			<?php elseif ( ! $feature ) : ?>
-				<p class="owc-blogs-empty">No articles in this topic yet.</p>
+				<p class="owc-blogs-empty"><?php echo wp_kses_post( $t['empty'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( $pager ) : ?>
 				<nav class="owc-blogs-pager" aria-label="Pagination"><?php echo $pager; // phpcs:ignore WordPress.Security.EscapeOutput ?></nav>
