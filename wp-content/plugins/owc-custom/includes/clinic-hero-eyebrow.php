@@ -8,7 +8,8 @@ defined( 'ABSPATH' ) || exit;
  * the database stays one shared template. Colour: owc-child/modern.css.
  */
 function owc_clinic_hero_eyebrow_text( $output, $render_slug ) {
-	if ( 'et_pb_text' !== $render_slug || false === strpos( $output, 'owc-clinic-hero-eyebrow' ) ) {
+	// In the Visual Builder Divi passes builder data (an array), not HTML.
+	if ( ! is_string( $output ) || 'et_pb_text' !== $render_slug || false === strpos( $output, 'owc-clinic-hero-eyebrow' ) ) {
 		return $output;
 	}
 	$page_id = get_queried_object_id();
@@ -30,7 +31,7 @@ function owc_clinic_split_hero_enabled() {
  return in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'local.example.test', 'staging.example.test' ), true );
 }
 add_filter( 'et_module_shortcode_output', function( $output, $slug ) {
- if ( ! owc_clinic_split_hero_enabled() || 'et_pb_section' !== $slug || ! function_exists( 'owc_is_location_page' ) || ! owc_is_location_page( get_queried_object_id() ) ) { return $output; }
+ if ( ! is_string( $output ) || ! owc_clinic_split_hero_enabled() || 'et_pb_section' !== $slug || ! function_exists( 'owc_is_location_page' ) || ! owc_is_location_page( get_queried_object_id() ) ) { return $output; }
  return preg_replace( '/\bclass="([^"]*\bowc-clinic-hero\b[^"]*)"/', 'class="$1 owc-clinic-hero-split"', $output, 1 );
 }, 20, 2 );
 add_action( 'wp_enqueue_scripts', function() {
