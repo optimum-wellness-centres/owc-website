@@ -26,6 +26,7 @@ class OWC_Divi_Convert_Command {
 		'education' => 47,
 		'team' => 37,
 		'locations' => 42,
+		'home' => 9,
 	);
 
 	/* ---------------- shortcode builders ---------------- */
@@ -266,6 +267,183 @@ class OWC_Divi_Convert_Command {
 				self::sc( 'owc_locations_mod', owc_locations_directory_defaults(), '' ),
 			)
 		);
+	}
+
+
+	/** Inner HTML of a DOM node. */
+	private static function inner( $doc, $node ) {
+		$h = '';
+		foreach ( $node->childNodes as $c ) {
+			$h .= $doc->saveHTML( $c );
+		}
+		return trim( $h );
+	}
+
+	private function build_home() {
+		// Source of truth: the homepage exactly as visitors see it today (assembled by owc_homepage_refresh()).
+		$res = wp_remote_get( add_query_arg( 'owc_src', time(), home_url( '/' ) ), array( 'timeout' => 60, 'sslverify' => false ) );
+		$raw = wp_remote_retrieve_body( $res );
+		if ( false === strpos( $raw, '<div class="owc-homepage">' ) ) {
+			WP_CLI::error( 'Could not read the assembled homepage (already converted?).' );
+		}
+		$doc = new DOMDocument();
+		libxml_use_internal_errors( true );
+		$doc->loadHTML( '<?xml encoding="utf-8" ?>' . $raw, LIBXML_NONET );
+		libxml_clear_errors();
+		$x   = new DOMXPath( $doc );
+		$one = static function ( $q, $ctx = null ) use ( $x ) {
+			$n = $x->query( $q, $ctx )->item( 0 );
+			if ( ! $n ) {
+				WP_CLI::error( "Homepage element not found: $q" );
+			}
+			return $n;
+		};
+		$cls = static fn( $c ) => '[contains(concat(" ", normalize-space(@class), " "), " ' . $c . ' ")]';
+		$txt = static fn( $n ) => trim( preg_replace( '/\s+/u', ' ', $n->textContent ) );
+
+		// Hero: the code defaults (that is what renders today).
+		$slides = '';
+		$theme  = get_stylesheet_directory_uri() . '/';
+		foreach ( owc_home_hero_default_slots() as $slot ) {
+			foreach ( $slot['media'] as $i => $m ) {
+				foreach ( array( 'src', 'poster' ) as $k ) {
+					if ( ! empty( $m[ $k ] ) ) {
+						$slot['media'][ $i ][ $k ] = str_replace( $theme, '', $m[ $k ] );
+					}
+				}
+			}
+			$slides .= self::sc(
+				'owc_hp_slide',
+				array(
+					'heading'      => $slot['heading_html'] ?? $slot['heading'],
+					'description'  => $slot['description'],
+					'media'        => wp_json_encode( $slot['media'], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
+					'mobile'       => $slot['mobile'] ?? '',
+					'mobile_order' => isset( $slot['mobile_order'] ) ? (string) $slot['mobile_order'] : '',
+				),
+				''
+			);
+		}
+		$hero = self::sc( 'owc_hp_hero', array( 'eyebrow' => 'Optimum Wellness Centres', 'btn1_label' => 'Book an appointment', 'btn1_url' => 'https://booking.example.org/', 'btn2_label' => 'Find a clinic', 'btn2_url' => '/locations/' ), $slides );
+
+		// Intro: the code defaults.
+		$d     = owc_home_intro_defaults();
+		$items = '';
+		foreach ( $d['care'] as $c ) {
+			$items .= self::sc( 'owc_hp_item', array( 'kind' => 'care', 'url' => $c[0], 'title' => $c[1], 'text' => $c[2] ), '' );
+		}
+		foreach ( $d['highlights'] as $h ) {
+			$items .= self::sc( 'owc_hp_item', array( 'kind' => 'highlight', 'title' => $h ), '' );
+		}
+		foreach ( $d['stats'] as $st ) {
+			$items .= self::sc( 'owc_hp_item', array( 'kind' => 'stat', 'title' => $st[0], 'text' => $st[1] ), '' );
+		}
+		foreach ( $d['fv_steps'] as $st ) {
+			$items .= self::sc( 'owc_hp_item', array( 'kind' => 'step', 'title' => $st[0], 'text' => $st[1] ), '' );
+		}
+		$intro_attrs = array();
+		foreach ( array( 'heading', 'explore_label', 'welcome', 'browse_label', 'trust_title', 'fv_eyebrow', 'fv_title', 'fv_lede', 'fv_prepare', 'follow_text', 'follow_link' ) as $k ) {
+			$intro_attrs[ $k ] = $d[ $k ];
+		}
+		$intro = self::sc( 'owc_hp_intro', $intro_attrs, $items );
+
+		// Reviews.
+		$rv      = $one( '//section' . $cls( 'owc-hp-reviews' ) );
+		$widget  = preg_match( '/\[trustindex[^\]]*\]/', get_post_field( 'post_content', 9 ), $wm ) ? $wm[0] : '';
+		$rv_link = $one( './/a' . $cls( 'owc-hp-link' ), $rv );
+		$reviews = self::sc(
+			'owc_hp_reviews',
+			array(
+				'title'      => $txt( $one( './/h2', $rv ) ),
+				'subtitle'   => $txt( $one( './/div' . $cls( 'owc-hp-review-title' ) . '/p', $rv ) ),
+				'link_label' => trim( str_replace( '→', '', $txt( $rv_link ) ) ),
+				'link_url'   => $rv_link->getAttribute( 'href' ),
+				'widget'     => $widget,
+			),
+			''
+		);
+
+		// Services directory.
+		$dir   = $one( '//section' . $cls( 'owc-home-directory-modern' ) );
+		$links = '';
+		foreach ( $x->query( './/section' . $cls( 'owc-directory-group' ), $dir ) as $g ) {
+			$label = $txt( $one( './/h3', $g ) );
+			foreach ( $x->query( './/li/a', $g ) as $a ) {
+				$links .= self::sc( 'owc_hp_item', array( 'kind' => 'dirlink', 'group' => $label, 'title' => $txt( $a ), 'url' => $a->getAttribute( 'href' ) ), '' );
+			}
+		}
+		$photo_id = preg_match( '/wp-image-(\d+)/', $doc->saveHTML( $dir ), $pm ) ? $pm[1] : '';
+		$directory = self::sc( 'owc_hp_directory', array( 'title' => self::inner( $doc, $one( './/h2', $dir ) ), 'photo_id' => $photo_id ), $links );
+
+		// Injuries.
+		$inj  = $one( '//section' . $cls( 'owc-hp-injuries' ) );
+		$btn  = $one( './/a' . $cls( 'owc-btn' ), $inj );
+		$opts = '';
+		foreach ( $x->query( './/div' . $cls( 'owc-hp-injury-options' ) . '/a', $inj ) as $a ) {
+			$opts .= self::sc( 'owc_hp_item', array( 'kind' => 'option', 'title' => $txt( $one( './strong', $a ) ), 'text' => $txt( $one( './span[1]', $a ) ), 'url' => $a->getAttribute( 'href' ) ), '' );
+		}
+		$injuries = self::sc(
+			'owc_hp_injuries',
+			array(
+				'heading'   => self::inner( $doc, $one( './/h2', $inj ) ),
+				'text'      => $txt( $one( './/div[1]/p', $inj ) ),
+				'btn_label' => $txt( $btn ),
+				'btn_url'   => $btn->getAttribute( 'href' ),
+			),
+			$opts
+		);
+
+		$journal = self::sc( 'owc_hp_journal', array( 'heading' => 'From the journal', 'all_label' => 'All articles' ), '' );
+
+		// FAQ.
+		$faq   = $one( '//section' . $cls( 'owc-hp-faq' ) );
+		$fi    = $one( './/div' . $cls( 'owc-hp-faq-intro' ), $faq );
+		$fl    = $x->query( './a' . $cls( 'owc-hp-link' ), $fi )->item( 0 );
+		$ml    = $one( './/div' . $cls( 'owc-hp-map-panel' ) . '/a', $fi );
+		$qs    = '';
+		foreach ( $x->query( './/div' . $cls( 'owc-hp-questions' ) . '/details', $faq ) as $det ) {
+			$sum = $one( './summary', $det );
+			$q   = '';
+			foreach ( $sum->childNodes as $c ) {
+				if ( XML_TEXT_NODE === $c->nodeType ) {
+					$q .= $c->nodeValue;
+				}
+			}
+			$qs .= self::sc( 'owc_hp_item', array( 'kind' => 'question', 'title' => trim( $q ) ), self::inner( $doc, $one( './/div' . $cls( 'owc-hp-answer' ), $det ) ) );
+		}
+		$faq_mod = self::sc(
+			'owc_hp_faq',
+			array(
+				'heading'        => self::inner( $doc, $one( './/h2', $fi ) ),
+				'text'           => $txt( $one( './p', $fi ) ),
+				'link_label'     => trim( str_replace( '→', '', $txt( $fl ) ) ),
+				'link_url'       => $fl->getAttribute( 'href' ),
+				'map_link_label' => trim( str_replace( '→', '', $txt( $ml ) ) ),
+				'map_link_url'   => $ml->getAttribute( 'href' ),
+			),
+			$qs
+		);
+
+		// Booking + form.
+		$ct   = $one( '//section' . $cls( 'owc-hp-contact' ) );
+		$rows = '';
+		foreach ( $x->query( './/ul' . $cls( 'owc-hp-booking-options' ) . '/li/a', $ct ) as $a ) {
+			$rows .= self::sc( 'owc_cf_row', array( 'kind' => 'booking', 'icon' => $txt( $one( './span[1]', $a ) ), 'label' => $txt( $one( './span[2]', $a ) ), 'url' => $a->getAttribute( 'href' ) ), '' );
+		}
+		$rows   .= self::cform_rows();
+		$contact = self::sc(
+			'owc_hp_contact',
+			array_merge(
+				array(
+					'heading' => self::inner( $doc, $one( './/h2', $ct ) ),
+					'text'    => $txt( $one( './/div' . $cls( 'owc-hp-section-head' ) . '/div/p', $ct ) ),
+				),
+				self::cform_attrs()
+			),
+			$rows
+		);
+
+		return self::page_section( 'owc-homepage', array( $hero, $intro, $reviews, $directory, $injuries, $journal, $faq_mod, $contact ) );
 	}
 
 	/* ---------------- commands ---------------- */

@@ -28,17 +28,105 @@ defined( 'ABSPATH' ) || exit;
  * all the site's stock photography is due for a real replacement pass,
  * just not in the same breath as the video work.
  */
-function owc_home_hero_shortcode() {
+function owc_home_hero_shortcode( $o = array() ) {
+	return owc_home_hero_html( $o );
+}
+
+/** Hero data: defaults below; the Divi module passes edited values in $o. */
+function owc_home_hero_html( $o = array() ) {
 	$videos = get_stylesheet_directory_uri() . '/videos/';
 	$photos = get_stylesheet_directory_uri() . '/images/hero/';
 
+	$o = array_merge(
+		array(
+			'eyebrow'    => 'Optimum Wellness Centres',
+			'btn1_label' => 'Book an appointment',
+			'btn1_url'   => 'https://booking.example.org/',
+			'btn2_label' => 'Find a clinic',
+			'btn2_url'   => '/locations/',
+		),
+		array_filter( (array) $o, static fn( $x ) => '' !== $x && array() !== $x )
+	);
 	$button_row = '<div class="owc-hero-buttons">'
-		. '<a href="https://booking.example.org/" class="owc-hero-button owc-hero-button--primary" data-owc-book-open aria-haspopup="dialog">Book an appointment</a>'
-		. '<a href="/locations/" class="owc-hero-button owc-hero-button--secondary">Find a clinic<svg class="owc-hero-link-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+		. '<a href="' . esc_url( $o['btn1_url'] ) . '" class="owc-hero-button owc-hero-button--primary" data-owc-book-open aria-haspopup="dialog">' . wp_kses_post( $o['btn1_label'] ) . '</a>'
+		. '<a href="' . esc_url( $o['btn2_url'] ) . '" class="owc-hero-button owc-hero-button--secondary">' . wp_kses_post( $o['btn2_label'] ) . '<svg class="owc-hero-link-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
 		. '</div>';
 
 
-	$slots = array(
+	$slots = owc_home_hero_default_slots( $videos, $photos );
+	if ( ! empty( $o['slots'] ) ) {
+		$slots = $o['slots'];
+	}
+
+	$slots_html = '';
+	$dots_html  = '';
+
+	foreach ( $slots as $index => $slot ) {
+		$media_html = '';
+
+		foreach ( $slot['media'] as $media_index => $media ) {
+			$is_active = 0 === $media_index;
+
+			if ( 'video' === $media['type'] ) {
+				// No `autoplay` — home-hero.js explicitly plays/pauses/resets
+			// each video on swap so a hidden one never keeps advancing in
+			// the background (see that file's header comment for the two
+			// bugs that caused).
+			// preload only the item actually on screen — both items in a video
+			// slot used to carry preload="auto", so slot 0 (the first thing
+			// visible on the homepage) fired off two video downloads on page
+			// load (700KB-1.2MB apiece), fighting the LCP poster and critical
+			// CSS/JS for bandwidth before either video was even visible.
+			// home-hero.js idle-preloads the inactive item once the page
+			// settles, well ahead of the 8s media swap.
+			// Lazy by default: only the very first video (slot 0, item 0 - the LCP element) gets its
+			// poster and preload straight away. Every other video has preload="none" and its poster in
+			// data-poster; home-hero.js loads them shortly before they are needed, so a visitor doesn't
+			// download ~5MB of hidden videos while the first slide is still painting.
+			$is_first_video = ( 0 === $index && $is_active );
+			$media_html    .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_first_video ? 'auto' : 'none' ) . '" ' . ( $is_first_video ? 'poster="' . esc_url( $media['poster'] ) . '" fetchpriority="high"' : 'data-poster="' . esc_url( $media['poster'] ) . '"' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
+				. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
+				. '</video>';
+			} else {
+				$media_html .= '<img class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" src="' . esc_url( $media['src'] ) . '" alt="' . esc_attr( $media['alt'] ) . '" loading="' . ( 0 === $index ? 'eager' : 'lazy' ) . '"' . ( 0 === $index ? ' fetchpriority="high"' : '' ) . ( ! empty( $media['pos'] ) ? ' style="object-position:' . esc_attr( $media['pos'] ) . '"' : '' ) . '>';
+			}
+		}
+
+		$mobile_attr = ! empty( $slot['mobile'] ) ? ' data-mobile="' . esc_attr( $slot['mobile'] ) . '"' : '';
+		if ( ! empty( $slot['mobile_order'] ) ) {
+			$mobile_attr .= ' data-mobile-order="' . (int) $slot['mobile_order'] . '"';
+		}
+
+		$slots_html .= '<div class="owc-hero-slot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot="' . esc_attr( $index ) . '"' . $mobile_attr . '>'
+			. '<div class="owc-hero-media">' . $media_html . '</div>'
+			. '<div class="owc-hero-overlay"></div>'
+			. '<div class="owc-hero-content"><div class="owc-hero-inner">'
+			. '<' . ( 0 === $index ? 'h1' : 'h2' ) . ' class="owc-hero-heading">' . ( isset( $slot['heading_html'] ) ? wp_kses_post( $slot['heading_html'] ) : esc_html( $slot['heading'] ) ) . '</' . ( 0 === $index ? 'h1' : 'h2' ) . '>'
+			. '<p class="owc-hero-description">' . nl2br( esc_html( $slot['description'] ) ) . '</p>'
+			. ( isset( $slot['buttons'] ) ? $slot['buttons'] : $button_row )
+			. '</div></div>'
+			. '</div>';
+
+		$dots_html .= '<button type="button" class="owc-hero-dot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot-target="' . esc_attr( $index ) . '" aria-label="Show slide ' . esc_attr( $index + 1 ) . '"></button>';
+	}
+
+	return '<div class="owc-hero" data-slot-interval="16000" data-media-interval="8000">'
+		// Homepage brand label.
+		. '<p class="owc-hero-location"><strong class="owc-hero-eyebrow">' . wp_kses_post( $o['eyebrow'] ) . '</strong></p>'
+		. $slots_html
+		. '<div class="owc-hero-dots">' . $dots_html . '</div>'
+		// Prev/next arrows (inline SVG chevrons - a text arrow can render as an emoji on phones).
+		. '<button type="button" class="owc-hero-arrow owc-hero-arrow--prev" data-hero-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+		. '<button type="button" class="owc-hero-arrow owc-hero-arrow--next" data-hero-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+		. '</div>';
+}
+add_shortcode( 'owc_home_hero', 'owc_home_hero_shortcode' );
+
+/** The default hero slides (media, heading, description, phone order). */
+function owc_home_hero_default_slots( $videos = null, $photos = null ) {
+	$videos = $videos ? $videos : get_stylesheet_directory_uri() . '/videos/';
+	$photos = $photos ? $photos : get_stylesheet_directory_uri() . '/images/hero/';
+	return array(
 		array(
 			'media' => array(
 				array(
@@ -132,67 +220,4 @@ function owc_home_hero_shortcode() {
 			'mobile_order' => 3, // phones: before the couples photos.
 		),
 	);
-
-	$slots_html = '';
-	$dots_html  = '';
-
-	foreach ( $slots as $index => $slot ) {
-		$media_html = '';
-
-		foreach ( $slot['media'] as $media_index => $media ) {
-			$is_active = 0 === $media_index;
-
-			if ( 'video' === $media['type'] ) {
-				// No `autoplay` — home-hero.js explicitly plays/pauses/resets
-			// each video on swap so a hidden one never keeps advancing in
-			// the background (see that file's header comment for the two
-			// bugs that caused).
-			// preload only the item actually on screen — both items in a video
-			// slot used to carry preload="auto", so slot 0 (the first thing
-			// visible on the homepage) fired off two video downloads on page
-			// load (700KB-1.2MB apiece), fighting the LCP poster and critical
-			// CSS/JS for bandwidth before either video was even visible.
-			// home-hero.js idle-preloads the inactive item once the page
-			// settles, well ahead of the 8s media swap.
-			// Lazy by default: only the very first video (slot 0, item 0 - the LCP element) gets its
-			// poster and preload straight away. Every other video has preload="none" and its poster in
-			// data-poster; home-hero.js loads them shortly before they are needed, so a visitor doesn't
-			// download ~5MB of hidden videos while the first slide is still painting.
-			$is_first_video = ( 0 === $index && $is_active );
-			$media_html    .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_first_video ? 'auto' : 'none' ) . '" ' . ( $is_first_video ? 'poster="' . esc_url( $media['poster'] ) . '" fetchpriority="high"' : 'data-poster="' . esc_url( $media['poster'] ) . '"' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
-				. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
-				. '</video>';
-			} else {
-				$media_html .= '<img class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" src="' . esc_url( $media['src'] ) . '" alt="' . esc_attr( $media['alt'] ) . '" loading="' . ( 0 === $index ? 'eager' : 'lazy' ) . '"' . ( 0 === $index ? ' fetchpriority="high"' : '' ) . ( ! empty( $media['pos'] ) ? ' style="object-position:' . esc_attr( $media['pos'] ) . '"' : '' ) . '>';
-			}
-		}
-
-		$mobile_attr = ! empty( $slot['mobile'] ) ? ' data-mobile="' . esc_attr( $slot['mobile'] ) . '"' : '';
-		if ( ! empty( $slot['mobile_order'] ) ) {
-			$mobile_attr .= ' data-mobile-order="' . (int) $slot['mobile_order'] . '"';
-		}
-
-		$slots_html .= '<div class="owc-hero-slot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot="' . esc_attr( $index ) . '"' . $mobile_attr . '>'
-			. '<div class="owc-hero-media">' . $media_html . '</div>'
-			. '<div class="owc-hero-overlay"></div>'
-			. '<div class="owc-hero-content"><div class="owc-hero-inner">'
-			. '<' . ( 0 === $index ? 'h1' : 'h2' ) . ' class="owc-hero-heading">' . ( isset( $slot['heading_html'] ) ? $slot['heading_html'] : esc_html( $slot['heading'] ) ) . '</' . ( 0 === $index ? 'h1' : 'h2' ) . '>'
-			. '<p class="owc-hero-description">' . nl2br( esc_html( $slot['description'] ) ) . '</p>'
-			. ( isset( $slot['buttons'] ) ? $slot['buttons'] : $button_row )
-			. '</div></div>'
-			. '</div>';
-
-		$dots_html .= '<button type="button" class="owc-hero-dot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot-target="' . esc_attr( $index ) . '" aria-label="Show slide ' . esc_attr( $index + 1 ) . '"></button>';
-	}
-
-	return '<div class="owc-hero" data-slot-interval="16000" data-media-interval="8000">'
-		// Homepage brand label.
-		. '<p class="owc-hero-location"><strong class="owc-hero-eyebrow">Optimum Wellness Centres</strong></p>'
-		. $slots_html
-		. '<div class="owc-hero-dots">' . $dots_html . '</div>'
-		// Prev/next arrows (inline SVG chevrons - a text arrow can render as an emoji on phones).
-		. '<button type="button" class="owc-hero-arrow owc-hero-arrow--prev" data-hero-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-		. '<button type="button" class="owc-hero-arrow owc-hero-arrow--next" data-hero-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
-		. '</div>';
 }
-add_shortcode( 'owc_home_hero', 'owc_home_hero_shortcode' );

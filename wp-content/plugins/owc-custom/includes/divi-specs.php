@@ -70,7 +70,9 @@ class OWC_Spec_Values {
 
 	/** Field raw (for URLs, ids, switches). */
 	public function raw( $k, $default = '' ) {
-		return isset( $this->v[ $k ] ) && '' !== $this->v[ $k ] ? (string) $this->v[ $k ] : (string) $default;
+		$x = isset( $this->v[ $k ] ) && '' !== $this->v[ $k ] ? (string) $this->v[ $k ] : (string) $default;
+		// Divi stores [ and ] inside settings as &#91; / &#93;.
+		return str_replace( array( '&#91;', '&#93;' ), array( '[', ']' ), $x );
 	}
 
 	public function on( $k, $default = 'on' ) {
