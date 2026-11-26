@@ -15,9 +15,11 @@ function owc_register_divi_modules() {
 	// Modules that replaced the code-rendered pages (all words editable in Divi).
 	require_once __DIR__ . '/divi-modules/class-owc-raw-module.php';
 	require_once __DIR__ . '/divi-modules/editorial-modules.php';
+	require_once __DIR__ . '/divi-modules/class-owc-spec-module.php';
 	foreach ( owc_divi_module_classes() as $class ) {
 		owc_divi_module_instances( new $class() );
 	}
+	owc_register_spec_modules();
 }
 
 /** Every OWC page-module class, parents and children. Extended as pages are converted. */
@@ -51,18 +53,10 @@ add_filter(
 	}
 );
 
-/** Slugs of all OWC page modules (read from the classes). */
+/** Slugs of all OWC page modules (explicit classes + spec definitions). */
 function owc_divi_module_slugs() {
-	$slugs = array();
-	foreach ( owc_divi_module_classes() as $class ) {
-		if ( class_exists( $class ) ) {
-			$vars = get_class_vars( $class );
-			if ( ! empty( $vars['slug'] ) ) {
-				$slugs[] = $vars['slug'];
-			}
-		}
-	}
-	return $slugs;
+	$slugs = array( 'owc_ed_hero', 'owc_ed_hero_item', 'owc_ed_faq', 'owc_ed_faq_item', 'owc_ed_cta', 'owc_ed_link' );
+	return array_merge( $slugs, array_keys( owc_divi_specs() ) );
 }
 
 /* ------------------------------------------------------------------ */

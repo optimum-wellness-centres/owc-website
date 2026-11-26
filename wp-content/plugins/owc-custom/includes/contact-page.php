@@ -23,14 +23,18 @@ const OWC_CONTACT_FORM_ID = 2;
 /**
  * Social links (icons) shared by the Contact page and the homepage section.
  */
-function owc_contact_social_html() {
-	// name => [ url, Font Awesome brand icon (FA 6 is already loaded site-wide) ]
-	$social = array(
+/** Default social links: name => [ url, Font Awesome brand icon (FA 6 is loaded site-wide) ]. */
+function owc_contact_default_social() {
+	return array(
 		'Facebook' => array( 'https://www.facebook.com/optimumwellnessofficial/', 'fa-facebook-f' ),
 		'X'        => array( 'https://twitter.com/OptWell2day', 'fa-x-twitter' ),
 		'LinkedIn' => array( 'https://www.linkedin.com/company/optimum-wellness-centres-official/', 'fa-linkedin-in' ),
 		'YouTube'  => array( 'https://www.youtube.com/channel/UCj4KcpEZ2cS6Tf-wdxKDZ5Q', 'fa-youtube' ),
 	);
+}
+
+function owc_contact_social_html( $social = null ) {
+	$social = null === $social ? owc_contact_default_social() : $social;
 
 	$html = '';
 	foreach ( $social as $name => $s ) {
@@ -41,25 +45,40 @@ function owc_contact_social_html() {
 	return $html;
 }
 
+/** Default text/values of the form + details block (overridable from the Divi module). */
+function owc_contact_form_defaults() {
+	return array(
+		'form_heading'    => 'Request an Appointment',
+		'form_id'         => OWC_CONTACT_FORM_ID,
+		'details_heading' => 'Contact Details',
+		'details_intro'   => 'If you have any questions please use the following contact details.',
+		'items'           => array(
+			array( 'fa-location-dot', 'Address', '#171, 4999-43 Street SE,<br>Calgary, AB A1A 1A1' ),
+			array( 'fa-envelope', 'Email', '<a href="mailto:support@example.org">support@example.org</a>' ),
+			array( 'fa-phone-flip', 'Phone', '<a href="tel:4035550100">403-555-0100</a>' ),
+		),
+		'social'          => owc_contact_default_social(),
+		'award_src'       => content_url( '/uploads/2026/02/Winner-2026-480x482.png' ),
+		'award_alt'       => 'Canadian Choice Winner - For Health &amp; Wellness Services Calgary - Chiropractic, Physiotherapy, Massage - Optimum Wellness Centres',
+		'clinic_text'     => 'Looking for a specific clinic? Find a clinic &rarr;',
+	);
+}
+
 /**
  * Form + details block: "Request an Appointment" (Gravity Form ID 2) on the
  * left, "Contact Details" (icon rows, social, award badge) on the right.
  * Shared by the Contact page and the homepage section; styles in
  * owc-child/contact-form.css. $full adds the Privacy/Terms line and the
- * "Find a clinic" link (Contact page only).
+ * "Find a clinic" link (Contact page only). $o overrides any default above.
  */
-function owc_contact_form_details_html( $full = false ) {
-	$badge = '<img class="owc-cform-award" src="' . esc_url( content_url( '/uploads/2026/02/Winner-2026-480x482.png' ) ) . '" '
-		. 'alt="Canadian Choice Winner - For Health &amp; Wellness Services Calgary - Chiropractic, Physiotherapy, Massage - Optimum Wellness Centres" loading="lazy">';
+function owc_contact_form_details_html( $full = false, $o = array() ) {
+	$o = array_merge( owc_contact_form_defaults(), array_filter( (array) $o, static fn( $x ) => '' !== $x && array() !== $x ) );
 
-	$items = array(
-		array( 'fa-location-dot', 'Address', '#171, 4999-43 Street SE,<br>Calgary, AB A1A 1A1' ),
-		array( 'fa-envelope', 'Email', '<a href="mailto:support@example.org">support@example.org</a>' ),
-		array( 'fa-phone-flip', 'Phone', '<a href="tel:4035550100">403-555-0100</a>' ),
-	);
+	$badge = '<img class="owc-cform-award" src="' . esc_url( $o['award_src'] ) . '" '
+		. 'alt="' . $o['award_alt'] . '" loading="lazy">';
 
 	$details = '';
-	foreach ( $items as $i ) {
+	foreach ( $o['items'] as $i ) {
 		$details .= '<li><span class="owc-cform-icon"><i class="fa-solid ' . esc_attr( $i[0] ) . '" aria-hidden="true"></i></span>'
 			. '<span><strong>' . esc_html( $i[1] ) . '</strong>' . $i[2] . '</span></li>';
 	}
@@ -68,17 +87,17 @@ function owc_contact_form_details_html( $full = false ) {
 	$clinic = '';
 	if ( $full ) {
 		$legal  = '<p class="owc-cform-legal"><a href="' . esc_url( home_url( '/privacy-policy' ) ) . '">Privacy Policy</a> / <a href="' . esc_url( home_url( '/terms-conditions' ) ) . '">Terms of Service</a></p>';
-		$clinic = '<p class="owc-cform-clinic"><a href="' . esc_url( get_permalink( 42 ) ) . '">Looking for a specific clinic? Find a clinic &rarr;</a></p>';
+		$clinic = '<p class="owc-cform-clinic"><a href="' . esc_url( get_permalink( 42 ) ) . '">' . $o['clinic_text'] . '</a></p>';
 	}
 
 	return '<div class="owc-cform"><div class="owc-cform-grid">'
-		. '<div class="owc-cform-form"><h3>Request an Appointment</h3>'
-		. do_shortcode( '[gravityform id="' . OWC_CONTACT_FORM_ID . '" title="false"]' ) . $legal . '</div>'
-		. '<div class="owc-cform-details"><h3>Contact Details</h3>'
-		. '<p>If you have any questions please use the following contact details.</p>'
+		. '<div class="owc-cform-form"><h3>' . $o['form_heading'] . '</h3>'
+		. do_shortcode( '[gravityform id="' . (int) $o['form_id'] . '" title="false"]' ) . $legal . '</div>'
+		. '<div class="owc-cform-details"><h3>' . $o['details_heading'] . '</h3>'
+		. '<p>' . $o['details_intro'] . '</p>'
 		. '<ul class="owc-cform-list">' . $details . '</ul>'
 		. $clinic
-		. '<ul class="owc-cform-social">' . owc_contact_social_html() . '</ul>'
+		. '<ul class="owc-cform-social">' . owc_contact_social_html( $o['social'] ) . '</ul>'
 		. $badge
 		. '</div></div></div>';
 }
