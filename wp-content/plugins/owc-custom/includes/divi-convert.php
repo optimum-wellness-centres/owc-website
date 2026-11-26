@@ -20,6 +20,7 @@ class OWC_Divi_Convert_Command {
 		'faq'   => 39,
 		'about' => 38,
 		'contact' => 41,
+		'careers' => 44,
 	);
 
 	/* ---------------- shortcode builders ---------------- */
@@ -152,6 +153,51 @@ class OWC_Divi_Convert_Command {
 			array(
 				self::sc( 'owc_ct_hero', array( 'eyebrow' => 'Get in touch', 'title' => 'Contact', 'title_em' => 'us.', 'lede' => 'To book an appointment at any of our locations, please use one of the following options.' ), $actions ),
 				self::sc( 'owc_ct_body', array_merge( self::cform_attrs(), array( 'clinic_text' => $d['clinic_text'] ) ), self::cform_rows() ),
+			)
+		);
+	}
+
+
+	private function build_careers() {
+		$why    = array(
+		array( 'Mission', 2303, 'Be part of a company that puts people first: patients, communities, and team members alike. At Optimum, our mission drives everything we do, from delivering compassionate care to giving back through local initiatives. Join us in making a meaningful difference every day.' ),
+		array( 'Benefits', 2312, 'Enjoy the benefits offered at Optimum which support your well-being and financial security, acknowledging the hard work and dedication you bring to our team. We believe that when our team feels valued and cared for, they can do their best work and enjoy a more fulfilling career.' ),
+		array( 'Growth', 2319, 'Benefit from the continuous learning and growth opportunities offered by Optimum. We give you the tools, training, and guidance you need to keep moving forward. With opportunities for continuing education, career advancement, and skill-building, we create an environment where your growth is always a priority.' ),
+		array( 'Teams', 2325, 'Be part of a welcoming family culture where you&#8217;re more than just a team member. We emphasize teamwork, embrace innovation, and value each person&#8217;s contribution. Optimum celebrates our people and creates a nurturing environment where everyone can flourish.' ),
+	);
+		$people = array(
+		array( 'person-2.webp', '', '', '' ),
+		array( 'person-3.webp', '', '', '' ),
+		array( 'person-4.webp', '', '', '' ),
+		array( 'person-5.webp', '', '', '' ),
+	);
+		$who = '';
+		foreach ( array( 'At Optimum Wellness Centres, we&#8217;re proud to be Alberta&#8217;s trusted &ldquo;One-Stop-Shop&rdquo; for health and wellness services, with 12+ locations and growing. We&#8217;re an equal opportunity employer that values diversity, inclusivity, and work-life balance. We believe in leveraging our collective expertise and resources to support your career ambitions while helping you maintain a healthy and rewarding lifestyle.', 'We are passionate about delivering exceptional patient care rooted in our shared mission: advancing health and wellness. Our team is made up of talented, motivated individuals who thrive in a collaborative, energetic, and creative environment. We foster a culture of openness, support, and continuous learning.', 'Joining Optimum Wellness Centres means more than just having a job; it means being part of a purpose-driven organization that makes a real difference. We help individuals, families, and communities lead healthier lives through innovative and integrated healthcare services.' ) as $para ) {
+			$who .= self::sc( 'owc_cr_para', array(), '<p>' . $para . '</p>' );
+		}
+		$reasons = '';
+		foreach ( $why as $w ) {
+			$reasons .= self::sc( 'owc_cr_reason', array( 'heading' => $w[0], 'text' => $w[2], 'link_label' => 'Learn more', 'url' => get_permalink( $w[1] ) ), '' );
+		}
+		$ppl = '';
+		foreach ( $people as $pp ) {
+			$ppl .= self::sc( 'owc_cr_person', array( 'photo' => $pp[0], 'name' => $pp[1], 'role' => $pp[2], 'quote' => $pp[3] ), '' );
+		}
+		$stats = self::sc( 'owc_cr_stat', array( 'label' => 'practitioners', 'auto' => 'on' ), '' )
+			. self::sc( 'owc_cr_stat', array( 'value' => '12+', 'label' => 'clinic locations' ), '' )
+			. self::sc( 'owc_cr_stat', array( 'value' => '25+ years', 'label' => 'caring for Albertans' ), '' );
+		$jobs = home_url( '/indeed/' );
+		return self::page_section(
+			'owc-careers-page',
+			array(
+				self::sc( 'owc_cr_hero', array( 'eyebrow' => 'Careers', 'title' => 'Work where wellness', 'title_em' => 'begins.', 'lede' => 'At Optimum Wellness Centres, every role plays a part in helping others thrive. We support your growth while you support the health of your community.', 'btn1_label' => 'Search jobs', 'btn1_url' => $jobs, 'btn2_label' => 'Apply today', 'btn2_url' => '#apply', 'gallery_ids' => implode( ',', OWC_CAREERS_GALLERY_IDS ) ), '' ),
+				self::sc( 'owc_cr_stats', array(), $stats ),
+				self::sc( 'owc_cr_who', array( 'eyebrow' => 'Who we are' ), $who ),
+				self::sc( 'owc_cr_gallery', array( 'gallery_ids' => implode( ',', OWC_CAREERS_GALLERY_IDS ) ), '' ),
+				self::sc( 'owc_cr_why', array( 'eyebrow' => 'Why join us?' ), $reasons ),
+				self::sc( 'owc_cr_grow', array( 'eyebrow' => 'Students &amp; new grads', 'heading' => 'Now hiring chiropractic students and offering preceptorship placements!', 'copy' => 'We are proud to support the next generation of chiropractors. We offer preceptorship placements and hiring opportunities for chiropractic students and recent graduates from both Canadian and U.S. programs. Whether you&#8217;re completing your clinical requirements or launching your career, you&#8217;ll gain hands-on experience in a collaborative, patient-focused environment. Join a team committed to mentorship, continuous learning, and helping you build a strong foundation for long-term success.', 'photo' => 'preceptor.webp', 'photo_alt' => 'Chiropractic graduates tossing their caps', 'card_heading' => 'Get in touch' ), '' ),
+				self::sc( 'owc_cr_people', array( 'eyebrow' => 'Our people' ), $ppl ),
+				self::sc( 'owc_cr_join', array( 'heading' => 'Apply today!', 'copy' => 'At Optimum Wellness Centres, our people are our greatest strength. We take pride in a diverse, caring team of health and wellness professionals who bring unique skills and compassion to everything they do. Our culture is shaped by those who join us, and in turn, reflects the values we stand for.' . "\n\n" . 'As a fast-growing, dynamic organization, we&#8217;re always looking for the right individuals to grow with us. If you&#8217;re passionate about helping others and want to be part of a supportive, purpose-driven team, we&#8217;d love to hear from you. Please send your resume, cover letter and any other relevant documents to:', 'email' => OWC_CAREERS_EMAIL, 'fax' => OWC_CAREERS_FAX, 'btn_label' => 'Search jobs', 'btn_url' => $jobs ), '' ),
 			)
 		);
 	}
