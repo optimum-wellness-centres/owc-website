@@ -522,6 +522,40 @@ class OWC_Divi_Convert_Command {
 		WP_CLI::success( "Page $id ($key) reverted." );
 	}
 
+
+	/**
+	 * Create (or refresh) the Divi Library item holding the shared service-page wording.
+	 *
+	 * [--force]
+	 * : Overwrite an existing item with the code defaults.
+	 */
+	public function service_sections( $args, $assoc ) {
+		$existing = get_page_by_path( 'owc-service-page-sections', OBJECT, 'et_pb_layout' );
+		if ( $existing && ! isset( $assoc['force'] ) ) {
+			WP_CLI::error( "Library item exists (ID {$existing->ID}). Use --force to reset it to the defaults." );
+		}
+		$content = '[et_pb_section fb_built="1" fullwidth="on" _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"]'
+			. self::sc( 'owc_svc_settings', owc_svc_text_defaults(), '' ) . '[/et_pb_section]';
+		$data = array(
+			'post_type'    => 'et_pb_layout',
+			'post_status'  => 'publish',
+			'post_title'   => 'Service pages: shared sections',
+			'post_name'    => 'owc-service-page-sections',
+			'post_content' => $content,
+		);
+		if ( $existing ) {
+			$data['ID'] = $existing->ID;
+		}
+		$id = wp_slash( $data ) ? wp_insert_post( wp_slash( $data ), true ) : 0;
+		if ( is_wp_error( $id ) || ! $id ) {
+			WP_CLI::error( 'Could not save the library item.' );
+		}
+		wp_set_object_terms( $id, 'layout', 'layout_type' );
+		update_post_meta( $id, '_et_pb_use_builder', 'on' );
+		update_post_meta( $id, '_et_pb_built_for_post_type', 'page' );
+		WP_CLI::success( "Library item {$id}: Divi > Divi Library > \"Service pages: shared sections\"." );
+	}
+
 	private function clear_divi_cache( $id ) {
 		if ( class_exists( 'ET_Core_PageResource' ) ) {
 			ET_Core_PageResource::remove_static_resources( $id, 'all' );

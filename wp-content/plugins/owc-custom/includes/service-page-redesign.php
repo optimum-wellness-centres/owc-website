@@ -190,11 +190,68 @@ function owc_svc_icon( $name ) {
 	return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $p[ $name ] ?? '' ) . '</svg>';
 }
 
+/** Default wording of the shared service-page sections. */
+function owc_svc_text_defaults() {
+	return array(
+		'book_title'    => 'Ready to book?',
+		'book_text'     => 'Choose your clinic to see today\'s hours and book online.',
+		'book_btn'      => 'Book a visit',
+		'help_title'    => 'Need Help Choosing the Right Service?',
+		'help_text'     => 'A no-obligation conversation with one of our friendly support team members will help you determine the right service, before you book an appointment.',
+		'help_btn1'     => 'Book Appointment',
+		'help_btn2'     => 'Our Team',
+		'gift_title'    => 'Buy A Gift Card Today!',
+		'gift_text'     => 'Refer your friend or family to begin their Wellness Journey!',
+		'gift_btn1'     => 'Call to buy',
+		'gift_btn2'     => 'Email us',
+		'next_title'    => 'Find what you need next',
+		'card1_title'   => 'Find a clinic near you',
+		'card1_text'    => 'Every location on one map, with hours and directions.',
+		'card1_link'    => 'View the map',
+		'card2_title'   => 'Explore all services',
+		'card2_text'    => 'Chiropractic, physiotherapy, massage therapy and more.',
+		'card2_link'    => 'See all services',
+		'card3_title'   => 'Read our health blog',
+		'card3_prefix'  => 'Latest: ',
+		'card3_text'    => 'Articles on recovery, treatment and staying well.',
+		'card3_link'    => 'Read the blog',
+		'card4_title'   => 'Contact us',
+		'card4_text'    => 'Questions about care, coverage or booking? Get in touch.',
+		'card4_link'    => 'Get in touch',
+		'nav_label'     => 'On this page',
+		'nav_help'      => 'Need help choosing?',
+	);
+}
+
+/**
+ * Wording for the shared sections: defaults above, overridden by the Divi Library
+ * item "Service pages: shared sections" (an [owc_svc_settings] module), so it is
+ * edited once in Divi for all service pages.
+ */
+function owc_svc_t( $key ) {
+	if ( isset( $GLOBALS['owc_svc_preview'][ $key ] ) && '' !== $GLOBALS['owc_svc_preview'][ $key ] ) {
+		return $GLOBALS['owc_svc_preview'][ $key ]; // Divi builder preview of unsaved edits.
+	}
+	static $t = null;
+	if ( null === $t ) {
+		$t      = owc_svc_text_defaults();
+		$layout = get_page_by_path( 'owc-service-page-sections', OBJECT, 'et_pb_layout' );
+		if ( $layout && 'publish' === $layout->post_status && preg_match( '/\[owc_svc_settings\b([^\]]*)\]/', $layout->post_content, $m ) ) {
+			foreach ( (array) shortcode_parse_atts( $m[1] ) as $k => $v ) {
+				if ( isset( $t[ $k ] ) && is_string( $v ) && '' !== $v ) {
+					$t[ $k ] = str_replace( array( '%22', '%91', '%93', '&#91;', '&#93;' ), array( '"', '[', ']', '[', ']' ), $v );
+				}
+			}
+		}
+	}
+	return $t[ $key ] ?? '';
+}
+
 function owc_svc_html_booking_bar() {
 	return '<aside class="owc-svc-bookbar" aria-label="Book an appointment"><div class="owc-svc-wrap owc-svc-bookbar__inner">'
-		. '<div><h2 class="owc-svc-bookbar__title">Ready to book?</h2><p class="owc-svc-bookbar__text">Choose your clinic to see today\'s hours and book online.</p></div>'
+		. '<div><h2 class="owc-svc-bookbar__title">' . esc_html( owc_svc_t( 'book_title' ) ) . '</h2><p class="owc-svc-bookbar__text">' . esc_html( owc_svc_t( 'book_text' ) ) . '</p></div>'
 		. '<div class="owc-svc-bookbar__actions">'
-		. '<a class="owc-btn" href="' . esc_url( OWC_SVC_BOOKING_URL ) . '" data-owc-book-open>Book a visit</a>'
+		. '<a class="owc-btn" href="' . esc_url( OWC_SVC_BOOKING_URL ) . '" data-owc-book-open>' . esc_html( owc_svc_t( 'book_btn' ) ) . '</a>'
 		. '<a class="owc-btn owc-btn--ghost" href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', OWC_SVC_PHONE ) ) . '">' . owc_svc_icon( 'phone' ) . esc_html( OWC_SVC_PHONE ) . '</a>'
 		. '</div></div></aside>';
 }
@@ -214,20 +271,20 @@ function owc_svc_html_band() {
 	return '<section class="owc-svc-help" id="svc-help"><div class="owc-svc-wrap">'
 		. '<div class="owc-svc-band">'
 		. '<div class="owc-svc-band__card owc-dark">'
-		. '<h2 class="owc-svc-band__title">Need Help Choosing the Right Service?</h2>'
-		. '<p>A no-obligation conversation with one of our friendly support team members will help you determine the right service, before you book an appointment.</p>'
+		. '<h2 class="owc-svc-band__title">' . esc_html( owc_svc_t( 'help_title' ) ) . '</h2>'
+		. '<p>' . esc_html( owc_svc_t( 'help_text' ) ) . '</p>'
 		. '<ul class="owc-svc-band__contact" role="list">'
 		. '<li>' . owc_svc_icon( 'phone' ) . '<a href="' . esc_attr( $tel ) . '">' . esc_html( OWC_SVC_PHONE ) . '</a></li>'
 		. '<li>' . owc_svc_icon( 'mail' ) . '<a href="mailto:' . esc_attr( OWC_SVC_EMAIL ) . '">' . esc_html( OWC_SVC_EMAIL ) . '</a></li>'
 		. '</ul>'
-		. '<div class="owc-svc-band__actions"><a class="owc-btn owc-btn--light" href="' . esc_url( OWC_SVC_BOOKING_URL ) . '" data-owc-book-open>Book Appointment</a><a class="owc-btn owc-btn--outline-light" href="' . esc_url( home_url( '/our-team/' ) ) . '">Our Team</a></div>'
+		. '<div class="owc-svc-band__actions"><a class="owc-btn owc-btn--light" href="' . esc_url( OWC_SVC_BOOKING_URL ) . '" data-owc-book-open>' . esc_html( owc_svc_t( 'help_btn1' ) ) . '</a><a class="owc-btn owc-btn--outline-light" href="' . esc_url( home_url( '/our-team/' ) ) . '">' . esc_html( owc_svc_t( 'help_btn2' ) ) . '</a></div>'
 		. '</div>'
 		. '<div class="owc-svc-band__photo">' . $img . '</div>'
 		. '</div>'
 		. '<div class="owc-svc-gift">'
 		. '<div class="owc-svc-gift__media">' . $gift . '</div>'
-		. '<div class="owc-svc-gift__body"><h3 class="owc-svc-gift__title">Buy A Gift Card Today!</h3><p>Refer your friend or family to begin their Wellness Journey!</p></div>'
-		. '<div class="owc-svc-gift__actions"><a class="owc-btn owc-btn--sm" href="' . esc_attr( $tel ) . '">' . owc_svc_icon( 'phone' ) . 'Call to buy</a><a class="owc-btn owc-btn--ghost owc-btn--sm" href="mailto:' . esc_attr( OWC_SVC_EMAIL ) . '?subject=' . rawurlencode( 'Gift card' ) . '">Email us</a></div>'
+		. '<div class="owc-svc-gift__body"><h3 class="owc-svc-gift__title">' . esc_html( owc_svc_t( 'gift_title' ) ) . '</h3><p>' . esc_html( owc_svc_t( 'gift_text' ) ) . '</p></div>'
+		. '<div class="owc-svc-gift__actions"><a class="owc-btn owc-btn--sm" href="' . esc_attr( $tel ) . '">' . owc_svc_icon( 'phone' ) . esc_html( owc_svc_t( 'gift_btn1' ) ) . '</a><a class="owc-btn owc-btn--ghost owc-btn--sm" href="mailto:' . esc_attr( OWC_SVC_EMAIL ) . '?subject=' . rawurlencode( 'Gift card' ) . '">' . esc_html( owc_svc_t( 'gift_btn2' ) ) . '</a></div>'
 		. '</div>'
 		. '</div></section>';
 }
@@ -236,14 +293,14 @@ function owc_svc_html_cards() {
 	$theme  = get_stylesheet_directory_uri() . '/images/';
 	$latest = get_posts( array( 'numberposts' => 1, 'post_status' => 'publish', 'post_type' => 'post' ) );
 	$blog_img  = $latest ? get_the_post_thumbnail_url( $latest[0], 'medium_large' ) : '';
-	$blog_text = $latest ? 'Latest: ' . wp_strip_all_tags( get_the_title( $latest[0] ) ) : 'Articles on recovery, treatment and staying well.';
+	$blog_text = $latest ? owc_svc_t( 'card3_prefix' ) . wp_strip_all_tags( get_the_title( $latest[0] ) ) : owc_svc_t( 'card3_text' );
 	$cards = array(
-		array( 'Find a clinic near you', 'Every location on one map, with hours and directions.', home_url( '/locations/' ), 'View the map', $theme . 'service-cards/map-preview.webp', 'Map of Optimum Wellness Centres clinics around Calgary', '50% 45%' ),
-		array( 'Explore all services', 'Chiropractic, physiotherapy, massage therapy and more.', home_url( '/services/' ), 'See all services', wp_get_upload_dir()['baseurl'] . '/2025/01/services25.jpg', 'Chiropractic adjustment on a treatment table', '50% 50%' ), // same photo as the Chiropractic card on /services
-		array( 'Read our health blog', $blog_text, home_url( '/blogs/' ), 'Read the blog', $blog_img, 'Latest article from the Optimum Wellness Centres blog', '50% 50%' ),
-		array( 'Contact us', 'Questions about care, coverage or booking? Get in touch.', home_url( '/contact-us/' ), 'Get in touch', $theme . 'service-cards/contact.webp', 'Patient calling Optimum Wellness Centres', '55% 30%' ),
+		array( owc_svc_t( 'card1_title' ), owc_svc_t( 'card1_text' ), home_url( '/locations/' ), owc_svc_t( 'card1_link' ), $theme . 'service-cards/map-preview.webp', 'Map of Optimum Wellness Centres clinics around Calgary', '50% 45%' ),
+		array( owc_svc_t( 'card2_title' ), owc_svc_t( 'card2_text' ), home_url( '/services/' ), owc_svc_t( 'card2_link' ), wp_get_upload_dir()['baseurl'] . '/2025/01/services25.jpg', 'Chiropractic adjustment on a treatment table', '50% 50%' ), // same photo as the Chiropractic card on /services
+		array( owc_svc_t( 'card3_title' ), $blog_text, home_url( '/blogs/' ), owc_svc_t( 'card3_link' ), $blog_img, 'Latest article from the Optimum Wellness Centres blog', '50% 50%' ),
+		array( owc_svc_t( 'card4_title' ), owc_svc_t( 'card4_text' ), home_url( '/contact-us/' ), owc_svc_t( 'card4_link' ), $theme . 'service-cards/contact.webp', 'Patient calling Optimum Wellness Centres', '55% 30%' ),
 	);
-	$out = '<section class="owc-svc-next"><div class="owc-svc-wrap"><h2 class="owc-svc-next__title">Find what you need next</h2><div class="owc-svc-next__grid">';
+	$out = '<section class="owc-svc-next"><div class="owc-svc-wrap"><h2 class="owc-svc-next__title">' . esc_html( owc_svc_t( 'next_title' ) ) . '</h2><div class="owc-svc-next__grid">';
 	foreach ( $cards as $c ) {
 		$media = $c[4]
 			? '<img src="' . esc_url( $c[4] ) . '" alt="' . esc_attr( $c[5] ) . '" loading="lazy" decoding="async" style="object-position:' . esc_attr( $c[6] ) . '">'
@@ -260,7 +317,7 @@ function owc_svc_html_cards() {
 }
 
 function owc_svc_html_nav( $items ) {
-	$out = '<nav class="owc-svc-nav" aria-label="On this page"><div class="owc-svc-wrap owc-svc-nav__inner"><span class="owc-svc-nav__label">On this page</span><ol class="owc-svc-nav__list" role="list">';
+	$out = '<nav class="owc-svc-nav" aria-label="On this page"><div class="owc-svc-wrap owc-svc-nav__inner"><span class="owc-svc-nav__label">' . esc_html( owc_svc_t( 'nav_label' ) ) . '</span><ol class="owc-svc-nav__list" role="list">';
 	foreach ( $items as $id => $label ) {
 		$out .= '<li><a href="#' . esc_attr( $id ) . '">' . esc_html( $label ) . '</a></li>';
 	}
@@ -436,7 +493,7 @@ function owc_svc_redesign( $content ) {
 	foreach ( $replace as $off => $r ) {
 		$content = substr_replace( $content, $r[1], $off, $r[0] );
 	}
-	$nav['svc-help'] = 'Need help choosing?';
+	$nav['svc-help'] = owc_svc_t( 'nav_help' );
 	if ( ! $band ) {
 		$content .= owc_svc_part( owc_svc_html_band() ); // every service page gets the band
 	}
