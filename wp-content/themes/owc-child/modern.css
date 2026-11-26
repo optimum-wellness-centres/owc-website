@@ -1,0 +1,1193 @@
+/* ==========================================================================
+   OWC modern design layer
+   Loads last on every page (see owc_child_enqueue_modern() in functions.php).
+   1. Tokens            5. Floating book button, mobile bar, booking sheet
+   2. Base type         6. Old plugins: promo bar, popup, side tab, socials
+   3. Header + nav      7. Old Divi content: sections, text, service pages
+   4. Buttons, chips    8. Footer          9. Motion
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+	--owc-ink: #1d1319;
+	--owc-ink-2: #4b4047;
+	--owc-muted: #7c7177;
+	--owc-paper: #fafafa;
+	--owc-surface: #ffffff;
+	--owc-surface-2: #f0edf5;
+	--owc-line: #e3dfe7;
+	--owc-brand: #511439;
+	--owc-brand-deep: #3a0d28;
+	--owc-brand-tint: #f0e9f3;
+	--owc-night: #1a0c15;
+	--owc-night-2: #2a1020;
+	--owc-sand: #e7c9a7;
+	--owc-ok: #1f8a5b;
+
+	--owc-font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+	--owc-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+	--owc-r-sm: 4px;
+	--owc-r: 8px;
+	--owc-r-lg: 12px;
+	--owc-shadow-1: 0 1px 3px rgba(29, 19, 25, .035);
+	--owc-shadow-2: 0 2px 6px rgba(29, 19, 25, .06), 0 18px 48px -12px rgba(29, 19, 25, .22);
+	--owc-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* 2. Base type -------------------------------------------------------------- */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+	background: var(--owc-paper) !important;
+	color: var(--owc-ink-2);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	font-feature-settings: "cv11", "ss01";
+}
+#page-container, #et-main-area, #main-content, .et_pb_section:not([class*="_tb_"]):not(.et_pb_with_background) {
+	background-color: transparent;
+}
+
+/* Swap Open Sans for Inter everywhere text lives; icon fonts are left alone. */
+body,
+body :is(p, li, a, span, div, td, th, label, input, select, textarea, button, blockquote, figcaption, strong, em, small, dt, dd, nav):not(:is(h1, h2, h3, h4, .owc-display) *):not([class*="icon"]):not([class*="fa-"]):not(.fa):not(.fas):not(.fab):not(.et-pb-icon):not(.dashicons):not([class*="mega-indicator"]):not(.mobile_menu_bar) {
+	font-family: var(--owc-font-body) !important;
+}
+
+/* Shared heading typography; component sizes remain page-specific. */
+body :is(h1, h2, h3, h4):not([class*="icon"]),
+body :is(h1, h2, h3, h4) :is(strong, b, span, a, em),
+.owc-display {
+	font-family: var(--owc-font-display) !important;
+	font-optical-sizing: auto;
+	font-variation-settings: "SOFT" 50, "WONK" 0;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+body :is(h1, h2):not([class*="icon"]) { font-weight: 500 !important; }
+body h3:not([class*="icon"]) { font-weight: 560 !important; }
+body :is(h5, h6) {
+	font-family: var(--owc-font-body) !important;
+	letter-spacing: -0.005em;
+}
+/* Headings in ordinary light content get the new ink; anything on imagery or
+   a dark band keeps (or gets) white. */
+#main-content .et_pb_text_inner :is(h1, h2, h3):not(.owc-dark *):not(.et_pb_bg_layout_dark *):not([class*="hero"] *) { color: var(--owc-ink); }
+.et_pb_bg_layout_dark :is(h1, h2, h3, h4),
+.owc-dark :is(h1, h2, h3, h4) { color: #fff !important; }
+
+p { text-wrap: pretty; }
+
+a { text-underline-offset: .18em; text-decoration-thickness: 1px; transition: color .2s var(--owc-ease), opacity .2s; }
+
+::selection { background: var(--owc-brand); color: #fff; }
+
+:focus-visible {
+	outline: 2px solid var(--owc-brand) !important;
+	outline-offset: 3px !important;
+	border-radius: 6px;
+}
+
+.owc-eyebrow {
+	font: 600 12px/1.2 var(--owc-font-body) !important;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--owc-brand);
+	margin: 0 0 8px;
+	padding: 0;
+}
+
+/* 3. Header + nav ------------------------------------------------------------ */
+.et-l--header .et_pb_section.et_pb_section_0_tb_header,
+.et-l--header .et_pb_sticky_module {
+	background: rgba(251, 248, 246, .78) !important;
+	-webkit-backdrop-filter: saturate(1.6) blur(18px);
+	backdrop-filter: saturate(1.6) blur(18px);
+	border-bottom: 1px solid rgba(29, 19, 25, .06);
+	box-shadow: none !important;
+	transition: box-shadow .3s var(--owc-ease), background-color .3s;
+}
+body.owc-scrolled .et-l--header .et_pb_sticky_module {
+	background: rgba(251, 248, 246, .9) !important;
+	box-shadow: 0 10px 30px -18px rgba(29, 19, 25, .35) !important;
+}
+.et-l--header .et_pb_section_0_tb_header { padding-top: 6px !important; padding-bottom: 6px !important; }
+.et-l--header .et_pb_menu_0_tb_header,
+.et-l--header .et_pb_row_0_tb_header { background: transparent !important; }
+.et-l--header .et_pb_menu__logo img { max-height: 54px; width: auto; }
+
+@media (min-width: 981px) {
+	.et-l--header .et-menu > li { padding-left: 4px !important; padding-right: 4px !important; }
+	.et-l--header .et-menu > li > a {
+		font: 500 15px/1 var(--owc-font-body) !important;
+		color: var(--owc-ink) !important;
+		padding: 12px 12px !important;
+		border-radius: var(--owc-r-sm);
+		position: relative;
+		transition: background-color .2s var(--owc-ease), color .2s;
+	}
+	.et-l--header .et-menu > li > a:hover,
+	.et-l--header .et-menu > li.current-menu-item > a,
+	.et-l--header .et-menu > li.current-menu-ancestor > a {
+		background: rgba(81, 20, 57, .07);
+		color: var(--owc-brand) !important;
+		opacity: 1 !important;
+	}
+	/* The last item ("Book Online") becomes the primary pill. */
+	.et-l--header .et-menu > li:last-child > a {
+		background: var(--owc-brand);
+		color: #fff !important;
+		padding: 13px 20px !important;
+		margin-left: 6px;
+		box-shadow: 0 6px 18px -8px rgba(81, 20, 57, .7);
+	}
+	.et-l--header .et-menu > li:last-child > a:hover {
+		background: var(--owc-brand-deep);
+		color: #fff !important;
+		transform: translateY(-1px);
+	}
+	/* Dropdowns: floating cards. */
+	.et-l--header .et-menu li ul.sub-menu {
+		border: 1px solid var(--owc-line) !important;
+		border-top: 1px solid var(--owc-line) !important;
+		border-radius: var(--owc-r) !important;
+		box-shadow: var(--owc-shadow-2) !important;
+		background: rgba(255, 255, 255, .97) !important;
+		padding: 10px !important;
+	}
+	.et-l--header .et-menu li ul.sub-menu li a {
+		border-radius: var(--owc-r-sm);
+		font-size: 14.5px !important;
+		color: var(--owc-ink-2) !important;
+		transition: background-color .15s, color .15s;
+	}
+	.et-l--header .et-menu li ul.sub-menu li a:hover {
+		background: var(--owc-surface-2) !important;
+		color: var(--owc-brand) !important;
+		opacity: 1 !important;
+	}
+}
+
+/* 4. Buttons + chips --------------------------------------------------------- */
+.owc-btn,
+body .et_pb_button,
+body a.et_pb_button,
+body .et_pb_promo_button,
+.et_pb_text_inner button,
+.gform_wrapper input[type="submit"],
+.gform_wrapper .gform_button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	font: 600 15px/1 var(--owc-font-body) !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	color: #fff !important;
+	background: var(--owc-brand) !important;
+	border: 1px solid var(--owc-brand) !important;
+	border-radius: var(--owc-r-sm) !important;
+	padding: 15px 26px !important;
+	text-decoration: none !important;
+	box-shadow: 0 8px 22px -12px rgba(81, 20, 57, .8);
+	transition: transform .2s var(--owc-ease), background-color .2s, box-shadow .2s, color .2s;
+	cursor: pointer;
+}
+body .et_pb_button:hover,
+.owc-btn:hover,
+.et_pb_text_inner button:hover,
+.gform_wrapper .gform_button:hover {
+	background: var(--owc-brand-deep) !important;
+	border-color: var(--owc-brand-deep) !important;
+	transform: translateY(-1px);
+	box-shadow: 0 14px 28px -14px rgba(81, 20, 57, .9);
+	padding: 15px 26px !important;
+}
+body .et_pb_button::after, body .et_pb_button::before { display: none !important; }
+.et_pb_text_inner button a { color: inherit !important; text-decoration: none !important; }
+
+.owc-btn--ghost {
+	background: transparent !important;
+	color: var(--owc-ink) !important;
+	border-color: var(--owc-line) !important;
+	box-shadow: none;
+}
+.owc-btn--ghost:hover { background: var(--owc-surface-2) !important; color: var(--owc-brand) !important; border-color: var(--owc-line) !important; }
+.owc-btn--sm { padding: 10px 16px !important; font-size: 14px !important; }
+.owc-btn--sm:hover { padding: 10px 16px !important; }
+
+/* 5. Floating book button, mobile bar, booking sheet --------------------------- */
+.owc-book-fab {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 9990;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 15px 22px 15px 18px;
+	border: 0;
+	border-radius: var(--owc-r-sm);
+	background: var(--owc-night);
+	color: #fff;
+	font: 600 15px/1 var(--owc-font-body);
+	letter-spacing: .005em;
+	cursor: pointer;
+	box-shadow: 0 18px 40px -14px rgba(26, 12, 21, .65), inset 0 0 0 1px rgba(255, 255, 255, .08);
+	transform: translateY(0);
+	transition: transform .25s var(--owc-ease), box-shadow .25s, opacity .3s, background-color .2s;
+}
+.owc-book-fab:hover { transform: translateY(-2px); background: var(--owc-brand); }
+.owc-book-fab__dot {
+	width: 8px; height: 8px; border-radius: 50%;
+	background: #4ade80;
+	box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+	animation: owc-pulse 2.4s infinite;
+}
+body.owc-at-top .owc-book-fab { opacity: 0; pointer-events: none; transform: translateY(12px); }
+@keyframes owc-pulse {
+	0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); }
+	70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.owc-mobile-bar { display: none; }
+@media (max-width: 767px) {
+	.owc-book-fab { display: none; }
+	.owc-mobile-bar {
+		position: fixed;
+		left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+		z-index: 9990;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 8px;
+		padding: 8px;
+		border-radius: var(--owc-r-sm);
+		background: rgba(26, 12, 21, .92);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+		box-shadow: 0 16px 40px -12px rgba(26, 12, 21, .55);
+		transition: transform .3s var(--owc-ease);
+	}
+	body.owc-scroll-down .owc-mobile-bar { transform: translateY(140%); }
+	.owc-mobile-bar a, .owc-mobile-bar button {
+		display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+		height: 48px; padding: 0 20px;
+		border-radius: var(--owc-r-sm); border: 0;
+		font: 600 15px/1 var(--owc-font-body);
+		text-decoration: none;
+	}
+	.owc-mobile-bar svg { width: 18px; height: 18px; }
+	.owc-mobile-bar__call { color: #fff; background: rgba(255, 255, 255, .1); }
+	.owc-mobile-bar__book { color: var(--owc-night); background: #fff; }
+	body { padding-bottom: 84px; }
+}
+
+.owc-book-sheet {
+	width: min(620px, calc(100vw - 24px));
+	max-height: min(88vh, 860px);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	border-radius: var(--owc-r-lg);
+	background: var(--owc-surface);
+	color: var(--owc-ink-2);
+	box-shadow: 0 40px 120px -20px rgba(26, 12, 21, .55);
+	overflow: hidden;
+}
+.owc-book-sheet[open] { animation: owc-sheet-in .38s var(--owc-ease); }
+.owc-book-sheet::backdrop {
+	background: rgba(26, 12, 21, .45);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	animation: owc-fade .3s ease;
+}
+@keyframes owc-sheet-in { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes owc-fade { from { opacity: 0; } to { opacity: 1; } }
+.owc-book-sheet__panel { display: flex; flex-direction: column; max-height: inherit; }
+.owc-book-sheet__head { display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 28px 8px; }
+.owc-book-sheet__title { font-size: 32px !important; line-height: 1.05 !important; margin: 0 !important; padding: 0 !important; }
+.owc-book-sheet__close {
+	width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--owc-line);
+	background: #fff; color: var(--owc-ink); display: grid; place-items: center; cursor: pointer;
+	transition: background-color .2s, transform .2s;
+}
+.owc-book-sheet__close:hover { background: var(--owc-surface-2); transform: rotate(90deg); }
+.owc-book-sheet__close svg { width: 18px; height: 18px; }
+.owc-book-sheet__search {
+	margin: 14px 28px 8px; display: flex; align-items: center; gap: 10px;
+	padding: 0 16px; height: 48px; border-radius: var(--owc-r-sm); background: var(--owc-surface-2);
+	color: var(--owc-muted);
+}
+.owc-book-sheet__search svg { width: 18px; height: 18px; flex: none; }
+.owc-book-sheet__search input {
+	flex: 1; border: 0 !important; background: transparent !important; outline: none;
+	font-size: 16px !important; color: var(--owc-ink) !important; padding: 0 !important; box-shadow: none !important;
+}
+.owc-book-sheet__list { list-style: none !important; margin: 8px 0 0 !important; padding: 0 16px 8px !important; overflow-y: auto; overscroll-behavior: contain; }
+.owc-book-clinic {
+	display: flex; align-items: center; justify-content: space-between; gap: 16px;
+	padding: 14px 12px !important; border-radius: var(--owc-r);
+	transition: background-color .15s;
+}
+.owc-book-clinic::before { display: none !important; }
+.owc-book-clinic + .owc-book-clinic { border-top: 1px solid var(--owc-line); }
+.owc-book-clinic:hover { background: var(--owc-paper); }
+.owc-book-clinic[hidden] { display: none; }
+.owc-book-clinic__name { font: 600 17px/1.2 var(--owc-font-body) !important; color: var(--owc-ink) !important; text-decoration: none !important; }
+.owc-book-clinic__name:hover { color: var(--owc-brand) !important; }
+.owc-book-clinic__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin: 5px 0 0 !important; padding: 0 !important; font-size: 13.5px; color: var(--owc-muted); }
+.owc-book-clinic__actions { display: flex; gap: 8px; flex: none; }
+.owc-open-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--owc-muted); }
+.owc-open-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #c9c0c4; }
+.owc-open-badge.is-open { color: var(--owc-ok); }
+.owc-open-badge.is-open::before { background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+.owc-book-sheet__foot { margin: 0 !important; padding: 16px 28px 24px !important; font-size: 14px; color: var(--owc-muted); border-top: 1px solid var(--owc-line); }
+.owc-book-sheet__foot a { color: var(--owc-brand); font-weight: 600; }
+@media (max-width: 767px) {
+	.owc-book-sheet { width: 100vw; max-width: 100vw; max-height: 92vh; margin: auto 0 0; border-radius: 12px 12px 0 0; }
+	.owc-book-sheet[open] { animation: owc-sheet-up .4s var(--owc-ease); }
+	.owc-book-sheet__head { padding: 22px 20px 4px; }
+	.owc-book-sheet__search { margin: 12px 20px 6px; }
+	.owc-book-sheet__list { padding: 0 8px 8px !important; }
+	.owc-book-clinic { flex-direction: column; align-items: stretch; gap: 10px; }
+	.owc-book-clinic__actions .owc-btn { flex: 1; }
+}
+@keyframes owc-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+html.owc-sheet-open { overflow: hidden; }
+
+/* 6. Old plugins ---------------------------------------------------------------- */
+/* Promo bar (Simple Banner): one slim line; JS reflows its stacked lines. */
+#simple-banner.simple-banner {
+	background: linear-gradient(90deg, var(--owc-night), var(--owc-night-2) 50%, var(--owc-night)) !important;
+	padding: 0 !important;
+}
+#simple-banner .simple-banner-text {
+	padding: 10px 48px !important;
+	font: 500 13px/1.5 var(--owc-font-body) !important;
+	color: rgba(255, 255, 255, .86) !important;
+	letter-spacing: .01em;
+}
+#simple-banner .simple-banner-text p { margin: 0 !important; padding: 0 !important; }
+#simple-banner .simple-banner-text strong { font-weight: 500 !important; }
+#simple-banner .simple-banner-text a {
+	color: var(--owc-sand) !important;
+	font-weight: 600 !important;
+	text-decoration: underline;
+	text-decoration-color: rgba(231, 201, 167, .4);
+}
+#simple-banner .simple-banner-text a:hover { text-decoration-color: currentColor; }
+#simple-banner .owc-banner-sep { opacity: .4; margin: 0 .6em; }
+#simple-banner .owc-banner-tag {
+	display: inline-block; margin-right: .7em; padding: 3px 8px; border-radius: var(--owc-r-sm);
+	background: rgba(231, 201, 167, .16); color: var(--owc-sand);
+	font: 700 10.5px/1.2 var(--owc-font-body); letter-spacing: .12em; text-transform: uppercase; vertical-align: 1px;
+}
+
+/* Popup Maker promo: a modern floating card. */
+.pum-theme-729 .pum-container,
+.pum-container.theme-729 {
+	border: 0 !important;
+	border-radius: var(--owc-r) !important;
+	box-shadow: 0 30px 80px -20px rgba(26, 12, 21, .45), 0 0 0 1px rgba(29, 19, 25, .05) !important;
+	background: var(--owc-surface) !important;
+	padding: 28px !important;
+	overflow: hidden;
+}
+.pum-theme-729 .pum-title { font-family: var(--owc-font-display) !important; font-weight: 500 !important; color: var(--owc-ink) !important; letter-spacing: -.015em; font-size: 28px !important; line-height: 1.1 !important; }
+.pum-theme-729 .pum-content { color: var(--owc-ink-2) !important; }
+.pum-theme-729 .pum-content a, .pum-theme-729 .pum-content .et_pb_button {
+	display: inline-flex; margin-top: 6px; padding: 12px 18px !important; border-radius: var(--owc-r-sm) !important;
+	background: var(--owc-brand) !important; color: #fff !important; text-decoration: none !important; font-weight: 600 !important; box-shadow: none !important; border: 0 !important;
+}
+.pum-theme-729 .pum-close {
+	background: var(--owc-surface-2) !important; color: var(--owc-ink) !important;
+	border: 0 !important; border-radius: 50% !important; box-shadow: none !important;
+	width: 34px !important; height: 34px !important; line-height: 34px !important; top: 14px !important; right: 14px !important;
+	font-size: 18px !important;
+}
+
+/* Vertical "Book Appointment" side tab + floating social column: replaced by the
+   floating book button; socials stay in the footer. */
+.icon-bar-tcul,
+.et-l--header .et_pb_social_media_follow { display: none !important; }
+
+/* 7. Old Divi content -------------------------------------------------------- */
+/* Maroon slabs become deep "night" bands with a soft brand glow (modern.js tags them). */
+.owc-dark {
+	background-color: var(--owc-night) !important;
+	background-image:
+		radial-gradient(60% 80% at 85% 0%, rgba(122, 32, 86, .55), transparent 60%),
+		radial-gradient(50% 70% at 0% 100%, rgba(81, 20, 57, .5), transparent 65%) !important;
+	color: rgba(255, 255, 255, .78);
+}
+.owc-dark :is(p, li, span, td) { color: rgba(255, 255, 255, .78); }
+.owc-dark a:not(.et_pb_button):not(.owc-btn) { color: #fff; }
+.owc-dark .et_pb_button, .owc-dark .et_pb_text_inner button {
+	background: #fff !important; color: var(--owc-night) !important; border-color: #fff !important;
+}
+.owc-dark .et_pb_button:hover { background: var(--owc-sand) !important; border-color: var(--owc-sand) !important; color: var(--owc-night) !important; }
+
+/* Long-form Divi text (service pages, policies, older posts). */
+#main-content .et_pb_text_inner :is(p, li) {
+	font-size: 17px;
+	line-height: 1.7;
+}
+#main-content .et_pb_text_inner :is(p, li):not(.owc-dark *) { color: var(--owc-ink-2); }
+#main-content .et_pb_text_inner h2 { font-size: clamp(28px, 2.6vw, 40px) !important; line-height: 1.12 !important; margin-bottom: .45em; }
+#main-content .et_pb_text_inner h3 { font-size: clamp(21px, 1.8vw, 26px) !important; line-height: 1.2 !important; margin: 1.2em 0 .4em; }
+#main-content .et_pb_text_inner a:not(.et_pb_button):not(.owc-chip__link):not(.owc-chip__map) {
+	color: var(--owc-brand);
+	text-decoration: underline;
+	text-decoration-color: rgba(81, 20, 57, .3);
+}
+#main-content .et_pb_text_inner a:not(.et_pb_button):not(.owc-chip__link):not(.owc-chip__map):hover { text-decoration-color: currentColor; }
+#main-content .et_pb_image .et_pb_image_wrap img { border-radius: var(--owc-r); }
+/* Old pasted "dash" divider images under headings. */
+#main-content img[src*="dash.png"] { display: none !important; }
+
+/* Service pages: "Calgary Locations Offering …" section. */
+.et_pb_section:has(.tcul-treatmemnt) { padding: 80px 0 !important; }
+.tcul-treatmemnt .text-white { color: #fff !important; }
+.tcul-treatmemnt h2 { font-size: clamp(30px, 3vw, 44px) !important; margin-bottom: 26px !important; }
+.owc-chips {
+	list-style: none !important; margin: 0 auto !important; padding: 0 !important;
+	display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 980px;
+}
+.owc-chip {
+	display: inline-flex; align-items: stretch; padding: 0 !important;
+	background: var(--owc-surface); border: 1px solid var(--owc-line); border-radius: var(--owc-r-sm);
+	box-shadow: var(--owc-shadow-1);
+	transition: transform .2s var(--owc-ease), box-shadow .2s, border-color .2s;
+}
+.owc-chip::before { display: none !important; }
+.owc-chip:hover { transform: translateY(-2px); box-shadow: var(--owc-shadow-2); border-color: rgba(81, 20, 57, .25); }
+.owc-chip__link {
+	display: inline-flex; align-items: center; gap: 8px;
+	padding: 12px 18px 12px 20px; font: 600 15px/1 var(--owc-font-body) !important;
+	color: var(--owc-ink) !important; text-decoration: none !important;
+}
+.owc-chip__arrow { width: 7px; height: 7px; border-top: 1.7px solid currentColor; border-right: 1.7px solid currentColor; transform: rotate(45deg); opacity: .45; transition: transform .2s, opacity .2s; }
+.owc-chip:hover .owc-chip__arrow { opacity: 1; transform: translateX(2px) rotate(45deg); }
+.owc-chip:hover .owc-chip__link { color: var(--owc-brand) !important; }
+.owc-chip__map {
+	display: grid; place-items: center; width: 42px;
+	border-left: 1px solid var(--owc-line); color: var(--owc-muted) !important; border-radius: 0 var(--owc-r-sm) var(--owc-r-sm) 0;
+	transition: color .2s, background-color .2s;
+}
+.owc-chip__map svg { width: 17px; height: 17px; }
+.owc-chip__map:hover { color: var(--owc-brand) !important; background: var(--owc-brand-tint); }
+
+/* Slide Anything / Owl testimonial carousels: soft cards. */
+.sa_owl_theme .owl-item > div,
+.owl-carousel .owl-item .sa_hover_container {
+	border-radius: var(--owc-r) !important;
+}
+.sa_owl_theme .owl-dots .owl-dot span { background: rgba(29, 19, 25, .2) !important; width: 8px !important; height: 8px !important; transition: width .25s, background-color .25s; }
+.sa_owl_theme .owl-dots .owl-dot.active span { background: var(--owc-brand) !important; width: 22px !important; border-radius: var(--owc-r-sm) !important; }
+
+/* Gravity Forms: modern fields. */
+.gform_wrapper :is(input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea) {
+	border: 1px solid var(--owc-line) !important;
+	border-radius: var(--owc-r-sm) !important;
+	background: #fff !important;
+	padding: 14px 16px !important;
+	font-size: 16px !important;
+	color: var(--owc-ink) !important;
+	box-shadow: none !important;
+	transition: border-color .2s, box-shadow .2s;
+}
+.gform_wrapper :is(input, select, textarea):focus {
+	border-color: var(--owc-brand) !important;
+	box-shadow: 0 0 0 4px rgba(81, 20, 57, .1) !important;
+	outline: none !important;
+}
+
+/* 8. Footer -------------------------------------------------------------------- */
+.et-l--footer .et_pb_section {
+	background-color: var(--owc-night) !important;
+	background-image: radial-gradient(70% 120% at 100% 0%, rgba(122, 32, 86, .35), transparent 60%) !important;
+}
+.et-l--footer .et_pb_section + .et_pb_section { background-image: none !important; border-top: 1px solid rgba(255, 255, 255, .08); }
+.et-l--footer :is(p, li, span, a, div) { color: rgba(255, 255, 255, .7); }
+.et-l--footer a { text-decoration: none !important; transition: color .2s; }
+.et-l--footer a:hover { color: #fff !important; }
+.et-l--footer .et-menu a, .et-l--footer .et_pb_menu a { font-size: 13px !important; letter-spacing: .06em; }
+.et-l--footer .et_pb_social_media_follow li a.icon {
+	background: rgba(255, 255, 255, .08) !important; border-radius: 50% !important;
+	transition: background-color .2s, transform .2s;
+}
+.et-l--footer .et_pb_social_media_follow li a.icon:hover { background: var(--owc-brand) !important; transform: translateY(-2px); }
+.et-l--footer input[type="email"], .et-l--footer input[type="text"] {
+	background: rgba(255, 255, 255, .08) !important; border: 1px solid rgba(255, 255, 255, .14) !important;
+	border-radius: var(--owc-r-sm) !important; color: #fff !important; padding: 12px 18px !important;
+}
+.et-l--footer input::placeholder { color: rgba(255, 255, 255, .5) !important; }
+.et-l--footer :is(button, input[type="submit"], .et_pb_newsletter_button) {
+	border-radius: var(--owc-r-sm) !important; background: #fff !important; color: var(--owc-night) !important; border: 0 !important; font-weight: 600 !important;
+}
+
+/* 9. Motion --------------------------------------------------------------------- */
+.owc-reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--owc-ease), transform .8s var(--owc-ease); will-change: opacity, transform; }
+.owc-reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+	.owc-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+	.owc-book-fab__dot { animation: none; }
+}
+
+/* 10. Component pass: homepage + shared modules ------------------------------ */
+/* Dark bands must beat page CSS like `.et_pb_section_4.et_pb_section { background: … !important }`. */
+body .et_pb_section.owc-dark.owc-dark,
+body .et_pb_row.owc-dark.owc-dark,
+body .et_pb_column.owc-dark.owc-dark {
+	background-color: var(--owc-night) !important;
+	background-image:
+		radial-gradient(60% 80% at 85% 0%, rgba(122, 32, 86, .55), transparent 60%),
+		radial-gradient(50% 70% at 0% 100%, rgba(81, 20, 57, .5), transparent 65%) !important;
+}
+.owc-dark .owc-home-reviews-heading p { color: rgba(255, 255, 255, .7) !important; }
+
+/* Intro buttons: pills, sentence case. */
+.owc-intro-btn {
+	border-radius: var(--owc-r-sm) !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font: 600 15px/1 var(--owc-font-body) !important;
+	padding: 16px 26px !important;
+	transition: transform .2s var(--owc-ease), background-color .2s, box-shadow .2s, color .2s, border-color .2s !important;
+}
+.owc-intro-btn--solid { box-shadow: 0 10px 24px -12px rgba(81, 20, 57, .8); }
+.owc-intro-btn:hover { transform: translateY(-1px); }
+.owc-intro-btn--line { border-color: var(--owc-line) !important; background: #fff !important; color: var(--owc-ink) !important; }
+.owc-intro-btn--line:hover { border-color: var(--owc-brand) !important; color: var(--owc-brand) !important; }
+
+/* Service tiles: rounded photos, slow zoom, sentence-case labels. */
+.owc-svc-tile { border-bottom: 0 !important; text-decoration: none !important; }
+.owc-svc-photo { border-radius: var(--owc-r) !important; overflow: hidden !important; box-shadow: var(--owc-shadow-1); isolation: isolate; }
+.owc-svc-photo img { transition: transform .9s var(--owc-ease) !important; }
+.owc-svc-tile:hover .owc-svc-photo img { transform: scale(1.05); }
+.owc-svc-title {
+	text-transform: none !important;
+	letter-spacing: -.005em !important;
+	font: 600 17px/1.25 var(--owc-font-body) !important;
+	color: var(--owc-ink) !important;
+	justify-content: flex-start !important;
+	text-align: left !important;
+	padding-top: 14px !important;
+}
+.owc-svc-tile:hover .owc-svc-title { color: var(--owc-brand) !important; }
+
+/* Accordions (FAQ): soft cards, no maroon frame. */
+.et_pb_accordion .et_pb_toggle,
+.et_pb_toggle {
+	border: 1px solid var(--owc-line) !important;
+	border-radius: var(--owc-r) !important;
+	background: var(--owc-surface) !important;
+	padding: 20px 24px !important;
+	margin-bottom: 10px !important;
+	transition: box-shadow .25s var(--owc-ease), border-color .25s;
+}
+.et_pb_toggle:hover { border-color: rgba(81, 20, 57, .2) !important; }
+.et_pb_toggle.et_pb_toggle_open { box-shadow: var(--owc-shadow-2) !important; border-color: transparent !important; }
+.et_pb_toggle .et_pb_toggle_title {
+	font: 600 17px/1.35 var(--owc-font-body) !important;
+	color: var(--owc-ink) !important;
+}
+.et_pb_toggle_open .et_pb_toggle_title { color: var(--owc-brand) !important; }
+.et_pb_toggle .et_pb_toggle_title:before { color: var(--owc-brand) !important; }
+
+/* Reviews panel (Trustindex) as one rounded card. */
+.owc-home-reviews-panel, .owc-home-reviews-section .ti-widget-container { border-radius: var(--owc-r) !important; overflow: hidden; }
+
+/* Small label-style headings stay in the sans. */
+body .owc-home-conditions-modern .owc-condition-header h3.owc-x,
+body .owc-home-conditions-modern .owc-condition-header h3,
+body .owc-home-conditions-modern .owc-condition-header h3 * {
+	font-family: var(--owc-font-body) !important;
+	font-variation-settings: normal;
+	letter-spacing: .12em !important;
+}
+
+/* Homepage service tiles: rounded photos with slow zoom, sentence-case sans labels. */
+.owc-home-services-modern .owc-service-featured .et_pb_image_wrap,
+.owc-home-services-modern .owc-service-featured .et_pb_image {
+	border-radius: var(--owc-r) !important;
+	overflow: hidden !important;
+	isolation: isolate;
+}
+.owc-home-services-modern .owc-service-featured .et_pb_image img { transition: transform .9s var(--owc-ease) !important; }
+.owc-home-services-modern .owc-service-tile:hover .owc-service-featured .et_pb_image img { transform: scale(1.05) !important; }
+.owc-home-services-modern .owc-service-featured :is(h3, h4, h5, h6) {
+	font-family: var(--owc-font-body) !important;
+	font-variation-settings: normal;
+	text-align: left !important;
+	text-transform: none !important;
+	letter-spacing: -.005em !important;
+	border-bottom: 0 !important;
+	padding: 16px 2px 0 !important;
+	font-size: 17px !important;
+}
+.owc-home-services-modern .owc-service-featured :is(h3, h4, h5, h6) * { font-family: var(--owc-font-body) !important; }
+.owc-home-services-modern .owc-service-tile:hover :is(h3, h4, h5, h6) a { color: var(--owc-brand) !important; }
+
+/* Footer bands: beat Divi's per-section `background-color … !important`. */
+body .et-l--footer .et_pb_section.et_pb_section {
+	background-color: var(--owc-night) !important;
+	background-image: radial-gradient(70% 120% at 100% 0%, rgba(122, 32, 86, .35), transparent 60%) !important;
+}
+body .et-l--footer .et_pb_section.et_pb_section + .et_pb_section { background-image: none !important; }
+.owc-book-fab { box-shadow: 0 18px 40px -14px rgba(26, 12, 21, .65), inset 0 0 0 1px rgba(255, 255, 255, .16); }
+
+/* Booking sheet polish: one focus ring on the search pill, straight dividers. */
+.owc-book-sheet__search input:focus,
+.owc-book-sheet__search input:focus-visible { outline: none !important; box-shadow: none !important; }
+.owc-book-sheet__search:focus-within { box-shadow: 0 0 0 2px var(--owc-brand); background: #fff; }
+.owc-book-clinic { position: relative; }
+.owc-book-clinic + .owc-book-clinic { border-top: 0 !important; }
+.owc-book-clinic + .owc-book-clinic::after {
+	content: ""; position: absolute; top: 0; left: 12px; right: 12px; height: 1px; background: var(--owc-line);
+}
+.owc-book-clinic:hover::after, .owc-book-clinic:hover + .owc-book-clinic::after { opacity: 0; }
+
+/* Clinic chips on dark bands: glass pills. */
+.owc-dark .owc-chip { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .14); box-shadow: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.owc-dark .owc-chip:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .6); }
+.owc-dark .owc-chip__link, .owc-dark .owc-chip:hover .owc-chip__link { color: #fff !important; }
+.owc-dark .owc-chip__map { border-left-color: rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .6) !important; }
+.owc-dark .owc-chip__map:hover { background: rgba(255, 255, 255, .1); color: #fff !important; }
+
+.owc-chips-wrap { margin-bottom: 64px !important; }
+#main-content .et_pb_section { transition: background-color .5s var(--owc-ease); }
+
+.owc-split-fix { background-image: none !important; }
+/* A dark column inside a light section reads as a floating card. */
+body .et_pb_column.owc-dark.owc-dark { border-radius: var(--owc-r-lg); padding: 48px !important; }
+
+/* Shared service tiles (services grid): sentence-case sans labels. */
+body .owc-svc-grid .owc-svc-tile .owc-svc-title {
+	text-transform: none !important;
+	letter-spacing: -.005em !important;
+	font: 600 17px/1.25 var(--owc-font-body) !important;
+	justify-content: flex-start !important;
+	text-align: left !important;
+}
+body .owc-svc-grid .owc-svc-tile { border-bottom: 0 !important; }
+
+body .et_pb_section.owc-split-fix.owc-split-fix { background-image: none !important; background-color: transparent !important; }
+
+/* Testimonial carousels (Slide Anything): editorial quote cards. */
+.sa_owl_theme .owl-item .sa_hover_container {
+	position: relative;
+	background: var(--owc-surface) !important;
+	border: 1px solid var(--owc-line) !important;
+	border-radius: var(--owc-r) !important;
+	padding: 56px 30px 28px !important;
+	box-shadow: var(--owc-shadow-1);
+	text-align: left !important;
+	transition: box-shadow .3s var(--owc-ease), transform .3s var(--owc-ease);
+}
+.sa_owl_theme .owl-item .sa_hover_container:hover { box-shadow: var(--owc-shadow-2); transform: translateY(-3px); }
+.sa_owl_theme .owl-item .sa_hover_container::before {
+	content: "\201C";
+	position: absolute; top: 14px; left: 26px;
+	font: 400 64px/1 var(--owc-font-display);
+	color: var(--owc-brand); opacity: .9;
+}
+.sa_owl_theme .owl-item .sa_hover_container p {
+	text-align: left !important;
+	font-size: 16px !important;
+	line-height: 1.65 !important;
+	color: var(--owc-ink-2) !important;
+}
+.sa_owl_theme .owl-item .sa_hover_container p:last-child > strong:only-child {
+	display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+	color: var(--owc-ink) !important; font-weight: 600 !important;
+}
+.sa_owl_theme .owl-item .sa_hover_container p:last-child > strong:only-child::before {
+	content: "★★★★★"; letter-spacing: 1px; color: #e3a33b; font-size: 13px;
+}
+
+/* Clinic page: "Services we offer" as chips (same language as service pages). */
+.owc-location-services-list { display: flex !important; flex-wrap: wrap; gap: 8px !important; padding: 0 !important; margin: 0 !important; list-style: none !important; }
+.owc-location-services-list li { padding: 0 !important; margin: 0 !important; }
+.owc-location-services-list li::before { display: none !important; }
+.owc-location-services-list a {
+	display: inline-flex !important; align-items: center; padding: 10px 16px !important;
+	border: 1px solid var(--owc-line); border-radius: var(--owc-r-sm); background: var(--owc-surface);
+	font: 500 14.5px/1 var(--owc-font-body) !important; color: var(--owc-ink) !important;
+	text-decoration: none !important; box-shadow: var(--owc-shadow-1);
+	transition: transform .2s var(--owc-ease), border-color .2s, color .2s, box-shadow .2s;
+}
+.owc-location-services-list a::before { display: none !important; }
+.owc-location-services-list a:hover { transform: translateY(-2px); border-color: rgba(81, 20, 57, .3); color: var(--owc-brand) !important; box-shadow: var(--owc-shadow-2); }
+
+/* Blog cards: rounded media, lift on hover. */
+.owc-blog-card { border-radius: var(--owc-r) !important; overflow: hidden; border: 1px solid var(--owc-line) !important; background: var(--owc-surface) !important; box-shadow: var(--owc-shadow-1) !important; transition: transform .3s var(--owc-ease), box-shadow .3s; }
+.owc-blog-card:hover { transform: translateY(-4px); box-shadow: var(--owc-shadow-2) !important; }
+.owc-blog-photo { overflow: hidden; }
+.owc-blog-photo img { transition: transform .9s var(--owc-ease) !important; }
+.owc-blog-card:hover .owc-blog-photo img { transform: scale(1.05); }
+.owc-blog-title, .owc-blog-title a { font-family: var(--owc-font-display) !important; font-weight: 500 !important; color: var(--owc-ink) !important; letter-spacing: -.01em; }
+.owc-blogs-feature-photo { border-radius: var(--owc-r) !important; overflow: hidden; }
+
+/* Old animated underline under top-level nav links: the pill hover replaces it
+   (with the new padding it ran through the middle of the text). */
+.et_pb_menu_0_tb_header.et_pb_menu .et_pb_menu__menu > nav > ul > li > a::before { display: none !important; }
+
+/* Locations page: clinic names as big serif titles; small card labels in the sans. */
+.owc-locations-name {
+	font-family: var(--owc-font-display) !important;
+	font-weight: 500 !important;
+	text-transform: none !important;
+	letter-spacing: -.015em !important;
+	font-size: clamp(28px, 2.6vw, 38px) !important;
+}
+body h3.owc-locations-card-heading.owc-locations-card-heading,
+body h3.owc-locations-card-heading * {
+	font-family: var(--owc-font-body) !important;
+	font-variation-settings: normal;
+	font-weight: 600 !important;
+	letter-spacing: .12em !important;
+	font-size: 11.5px !important;
+}
+.owc-locations-card { border-radius: var(--owc-r) !important; border-color: var(--owc-line) !important; background: var(--owc-surface) !important; overflow: hidden; }
+.owc-locations-action { text-transform: none !important; letter-spacing: 0 !important; font-weight: 600 !important; }
+
+/* Our Team directory: clinic names as serif titles. */
+body h3.owc-team-directory-name.owc-team-directory-name,
+body h3.owc-team-directory-name a {
+	text-transform: none !important;
+	letter-spacing: -.01em !important;
+	font-family: var(--owc-font-display) !important;
+	font-weight: 500 !important;
+	font-size: 22px !important;
+}
+.owc-team-directory-item img { border-radius: var(--owc-r); transition: transform .8s var(--owc-ease); }
+.owc-team-directory-item:hover img { transform: scale(1.03); }
+
+/* Contact page icon tiles + social squares: rounded. */
+.owc-contact-icon, [class*="owc-contact"] [class*="icon"] { border-radius: var(--owc-r-sm) !important; }
+.et_pb_social_media_follow li a.icon { border-radius: var(--owc-r-sm) !important; }
+
+/* Careers + blogs: same button and title language as everywhere else. */
+.owc-careers-btn {
+	border-radius: var(--owc-r-sm) !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font-weight: 600 !important;
+	transition: transform .2s var(--owc-ease), background-color .2s, color .2s, border-color .2s !important;
+}
+.owc-careers-btn:hover { transform: translateY(-1px); }
+.owc-careers-gallery-btn { border-radius: 50% !important; }
+body .owc-blogs-feature-title, body .owc-blogs-feature-title a {
+	font-family: var(--owc-font-display) !important;
+	font-weight: 500 !important;
+	letter-spacing: -.015em !important;
+}
+.owc-blogs-chips a, .owc-blogs-chips button, .owc-blogs-chips li > * {
+	border-radius: var(--owc-r-sm) !important;
+	padding-left: 16px !important; padding-right: 16px !important;
+	transition: background-color .2s, color .2s, border-color .2s;
+}
+
+@media (max-width: 767px) {
+	#simple-banner .simple-banner-text { padding: 8px 16px !important; font-size: 12px !important; line-height: 1.45 !important; }
+	#simple-banner .owc-banner-tag { display: none; }
+}
+
+/* Popup Maker: drop the old inner frame, keep the title clear of the close button. */
+.pum-theme-729 .pum-content *:not(a):not(.et_pb_button) { border: 0 !important; box-shadow: none !important; }
+.pum-theme-729 .pum-title { padding-right: 40px !important; }
+
+/* Single blog posts: no generic "Blog Details" stock banner; an editorial reading column. */
+.single-post .et-l--body .et_pb_section_1_tb_body { padding-top: 56px !important; }
+.single-post .et_pb_post_content { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
+.single-post .et_pb_post_content :is(p, li) {
+	font-size: 18px !important;
+	line-height: 1.75 !important;
+	color: var(--owc-ink-2) !important;
+}
+.single-post .et_pb_post_content h2 { font-size: clamp(28px, 2.6vw, 38px) !important; line-height: 1.15 !important; margin: 1.6em 0 .5em !important; color: var(--owc-ink); }
+.single-post .et_pb_post_content h3 { font-size: clamp(22px, 2vw, 28px) !important; line-height: 1.2 !important; margin: 1.4em 0 .4em !important; color: var(--owc-ink); }
+.single-post .et_pb_post_content img { border-radius: var(--owc-r); }
+.single-post .et-l--body :is(h1, .et_pb_post_title h1, .entry-title) {
+	font-size: clamp(36px, 4.4vw, 60px) !important;
+	line-height: 1.05 !important;
+	letter-spacing: -.02em !important;
+	max-width: 18ch;
+}
+.single-post .et-l--body .et_pb_image .et_pb_image_wrap,
+.single-post .et-l--body .et_pb_featured_image img { border-radius: var(--owc-r); overflow: hidden; }
+
+#popmake-3403 .pum-content, #popmake-737 .pum-content,
+#popmake-3403 .pum-content *:not(a), #popmake-737 .pum-content *:not(a) { border: 0 !important; background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; }
+#pum_popup_title_3403, #pum_popup_title_737 {
+	font-family: var(--owc-font-display) !important; font-weight: 500 !important;
+	background: transparent !important; color: var(--owc-ink) !important; padding-left: 0 !important;
+	letter-spacing: -.015em; font-size: 28px !important; line-height: 1.1 !important;
+}
+
+/* 11. Local refinement: predictable spacing and restrained surfaces. */
+@media (min-width: 981px) {
+	/* Divi absolutely positions the chevron; reserve space independently of text. */
+	.et-l--header .et-menu > li.menu-item-has-children > a {
+		padding-right: 32px !important;
+	}
+	.et-l--header .et-menu > li.menu-item-has-children > a::after {
+		right: 10px !important;
+		top: 50% !important;
+		transform: translateY(-50%);
+		line-height: 1;
+	}
+}
+/* Keep the nine-item desktop navigation comfortable on smaller laptops. */
+@media (min-width: 981px) and (max-width: 1280px) {
+	.et-l--header .et_pb_row_0_tb_header { width: 96% !important; }
+	.et-l--header .et_pb_menu__logo img { max-width: 150px; height: auto; }
+	.et-l--header .et-menu > li { padding-inline: 1px !important; }
+	.et-l--header .et-menu > li > a { font-size: 13px !important; padding-inline: 8px !important; }
+	.et-l--header .et-menu > li:last-child > a { padding-inline: 12px !important; margin-left: 2px; }
+}
+
+/* The image stays edge-to-edge; every text block shares the same inset.
+   These are spans inside one card link, not a separate content wrapper. */
+li.owc-blog-card { padding: 0 !important; min-width: 0; }
+.owc-blog-card > a { padding-bottom: 24px; }
+.owc-blog-card .owc-blog-photo { margin-bottom: 24px; }
+.owc-blog-card :is(.owc-blog-meta, .owc-blog-title, .owc-blog-excerpt, .owc-blog-more) {
+	margin-left: 24px;
+	margin-right: 24px;
+}
+.owc-blog-card .owc-blog-meta { font-size: 11px; letter-spacing: .055em; line-height: 1.6; }
+.owc-blog-card .owc-blog-title {
+	font-family: var(--owc-font-body) !important;
+	font-size: clamp(19px, 1.6vw, 24px);
+	font-weight: 600 !important;
+	line-height: 1.35;
+	text-wrap: pretty;
+}
+.owc-blog-card .owc-blog-excerpt { font-size: 15px; line-height: 1.65; margin-bottom: 24px; }
+.owc-blog-card .owc-blog-more { font-size: 14px; line-height: 1.5; }
+.owc-blog-card:hover { transform: none; box-shadow: var(--owc-shadow-1) !important; border-color: #cdbdc5 !important; }
+
+/* Still images and quiet surfaces let the content carry the design. */
+.owc-blog-card:hover .owc-blog-photo img,
+.owc-blog-card a:hover .owc-blog-photo img,
+.owc-svc-tile:hover .owc-svc-photo img,
+.owc-team-directory-item:hover img,
+.owc-home-services-modern .owc-service-tile:hover .owc-service-featured .et_pb_image img { transform: none !important; }
+.owc-chip:hover, .owc-location-services-list a:hover,
+.sa_owl_theme .owl-item .sa_hover_container:hover { transform: none; box-shadow: var(--owc-shadow-1); }
+.owc-book-fab__dot { animation: none; box-shadow: none; }
+/* Content stays visible without waiting for scroll observers. */
+.owc-reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
+
+/* Avoid cramped headings, narrow search inputs and overflowing clinic actions. */
+.et_pb_toggle .et_pb_toggle_title { padding-right: 32px !important; }
+.owc-book-sheet__head { gap: 16px; }
+.owc-book-sheet__close { flex-shrink: 0; }
+.owc-book-sheet__search input { min-width: 0; width: 100%; }
+.owc-book-sheet__list { min-height: 0; }
+.owc-book-clinic__info { min-width: 0; }
+.owc-book-clinic__name, .owc-book-clinic__addr { overflow-wrap: anywhere; }
+.owc-book-sheet__empty { padding: 20px 28px; margin: 0; color: var(--owc-ink-2); }
+.owc-book-sheet__empty[hidden] { display: none; }
+.owc-book-clinic[hidden] { display: none !important; }
+body .owc-svc-grid .owc-svc-tile .owc-svc-title { text-transform: none !important; }
+@media (max-width: 767px) {
+	body .et_pb_column.owc-dark.owc-dark { padding: 28px 20px !important; }
+	.owc-blog-card > a { padding-bottom: 20px; }
+	.owc-blog-card :is(.owc-blog-meta, .owc-blog-title, .owc-blog-excerpt, .owc-blog-more) { margin-inline: 20px; }
+	.owc-mobile-bar { border-radius: var(--owc-r); }
+	.owc-book-sheet { max-height: 92dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+	body *, body *::before, body *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Keep links readable in dark service/location bands despite the base link rule. */
+body #main-content .owc-dark .et_pb_text_inner a:not(.et_pb_button):not(.owc-chip__link):not(.owc-chip__map) {
+	color: #fff;
+	text-decoration-color: rgba(255, 255, 255, .5);
+}
+
+/* 12. Contemporary direction: graphic type, cool surfaces, clear hierarchy.
+   Shared component rules leave editorial copy and page structures intact. */
+body :is(h1, h2, h3, h4):not([class*="icon"]),
+body :is(h1, h2, h3, h4) :is(strong, b, span, a, em), .owc-display {
+	font-variation-settings: normal;
+	letter-spacing: -.045em;
+}
+body :is(h1, h2):not([class*="icon"]) { font-weight: 600 !important; }
+body h3:not([class*="icon"]) { font-weight: 600 !important; letter-spacing: -.025em; }
+
+/* An opaque, quiet header gives the photography and primary action contrast. */
+body .et-l--header .et_pb_section.et_pb_section_0_tb_header,
+body .et-l--header .et_pb_sticky_module {
+	background: rgba(255, 255, 255, .97) !important;
+	border-bottom-color: var(--owc-line);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+}
+@media (min-width: 981px) {
+	.et-l--header .et-menu > li > a { border-radius: 3px; }
+	.et-l--header .et-menu > li:last-child > a { box-shadow: none; }
+	.et-l--header .et-menu li ul.sub-menu { border-radius: 6px !important; }
+}
+
+/* Photo-led hero: larger graphic type, with room for every existing slide. */
+.owc-hero-heading {
+	font-size: clamp(32px, 4.5vw, 60px) !important;
+	line-height: 1.06 !important;
+	max-width: 22ch;
+	font-weight: 600 !important;
+	letter-spacing: -.045em;
+	text-shadow: 0 2px 18px rgba(0, 0, 0, .2);
+}
+.owc-hero-content { padding-block: 56px 84px; }
+.owc-hero-trust { font-size: 14px; font-weight: 500; }
+.owc-hero-button {
+	min-height: 48px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+	padding: 14px 24px;
+	font-size: 14px;
+	line-height: 1.3;
+}
+.owc-intro { max-width: 1040px; padding-block: clamp(56px, 7vw, 100px); }
+body .owc-intro .owc-intro-title {
+	font-size: clamp(34px, 4.4vw, 58px) !important;
+	font-weight: 600 !important;
+	line-height: 1.06;
+	letter-spacing: -.045em;
+}
+.owc-intro .owc-intro-lede { font-size: 17px; line-height: 1.75; max-width: 620px; }
+.owc-intro-link { text-transform: none; letter-spacing: 0; margin-left: 0; }
+.owc-intro-actions { gap: 16px; }
+
+/* Reduce the decorative glow and button shadows throughout the shared shell. */
+body .et_pb_section.owc-dark.owc-dark,
+body .et_pb_row.owc-dark.owc-dark,
+body .et_pb_column.owc-dark.owc-dark,
+body .et-l--footer .et_pb_section.et_pb_section {
+	background-image: none !important;
+}
+.owc-btn, body .et_pb_button, body a.et_pb_button,
+body .et_pb_promo_button, .owc-intro-btn, .owc-intro-btn--solid,
+.gform_wrapper .gform_button { box-shadow: none !important; }
+.owc-btn, body .et_pb_button, .owc-intro-btn { min-height: 48px; line-height: 1.3 !important; }
+.owc-btn--sm { min-height: 40px; }
+.owc-book-fab { background: var(--owc-brand); border-radius: 6px; box-shadow: 0 4px 20px rgba(29, 19, 25, .15); }
+.owc-book-fab:hover { background: var(--owc-brand-deep); }
+.owc-book-fab__dot { background: #d8e9b7; }
+
+/* Service and article grids are defined by alignment, photographs and rules. */
+.owc-svc-photo, .owc-blogs-feature-photo,
+.owc-home-services-modern .owc-service-featured .et_pb_image_wrap,
+.owc-home-services-modern .owc-service-featured .et_pb_image { border-radius: 4px !important; box-shadow: none; }
+body .owc-svc-grid .owc-svc-tile .owc-svc-title { letter-spacing: -.02em !important; line-height: 1.45 !important; }
+.owc-blog-card { border-radius: 6px !important; box-shadow: none !important; }
+.owc-blog-card:hover { box-shadow: none !important; }
+.owc-blog-card .owc-blog-photo { aspect-ratio: 3 / 2; }
+.owc-blog-card .owc-blog-meta { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500; }
+.owc-blog-card .owc-blog-title { letter-spacing: -.025em; }
+.owc-blog-card .owc-blog-more { padding-top: 16px; border-top: 1px solid var(--owc-line); }
+.owc-home-blog-head { gap: 20px; align-items: baseline; }
+.owc-home-blog-all { white-space: nowrap; }
+.owc-blogs-chips a, .owc-blogs-chips button, .owc-blogs-chips li > * { border-radius: 4px !important; }
+
+/* Smaller supporting labels keep oversized headings from competing with them. */
+.owc-eyebrow, .owc-about-eyebrow, .owc-blogs-eyebrow,
+.owc-contact-eyebrow, .owc-faq-eyebrow, .owc-careers-eyebrow {
+	text-transform: none;
+	letter-spacing: .01em;
+	font-size: 13px;
+	font-weight: 600;
+}
+.owc-about-stat dt { font-variant-numeric: tabular-nums; letter-spacing: -.045em; }
+.owc-locations-card { border-radius: 6px !important; box-shadow: none; }
+.owc-team-directory-item img { border-radius: 4px; }
+.sa_owl_theme .owl-item .sa_hover_container { border-radius: 6px !important; box-shadow: none; }
+.et_pb_toggle.et_pb_toggle_open { box-shadow: none !important; border-color: var(--owc-brand) !important; }
+.gform_wrapper :is(input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea) {
+	border-radius: 4px !important;
+	border-color: #cbc4cf !important;
+}
+.gform_wrapper :is(input, select, textarea):focus { border-color: var(--owc-brand) !important; }
+
+@media (max-width: 767px) {
+	.owc-hero-content { padding-block: 40px 88px; }
+	.owc-hero-heading { font-size: clamp(30px, 7vw, 42px) !important; line-height: 1.1 !important; }
+	.owc-hero-trust { font-size: 12px; gap: 8px; }
+	.owc-hero-buttons { gap: 10px; }
+	.owc-hero-button { padding-inline: 18px; }
+	.owc-home-blog-head { flex-wrap: wrap; }
+	.owc-mobile-bar { border-radius: 8px; box-shadow: 0 4px 24px rgba(29, 19, 25, .18); }
+}
+
+body.owc-scrolled .et-l--header .et_pb_sticky_module {
+	background: rgba(255, 255, 255, .97) !important;
+}
+
+/* Restore the earlier display face while retaining the contemporary layout. */
+body :is(h1, h2, h3, h4):not([class*="icon"]),
+body :is(h1, h2, h3, h4) :is(strong, b, span, a, em), .owc-display {
+	font-variation-settings: "SOFT" 50, "WONK" 0;
+	letter-spacing: -.015em;
+}
+body :is(h1, h2):not([class*="icon"]) { font-weight: 500 !important; }
+body .owc-intro .owc-intro-title, body .owc-hero-heading {
+	font-weight: 500 !important;
+	letter-spacing: -.015em;
+}
+
+
+/* Clinic names link to location details; keep the cue beside the name. */
+.owc-book-clinic__link-arrow { display: inline-block; width: 14px; height: 14px; margin-left: 6px; vertical-align: 0; flex-shrink: 0; }
+
+/* Keep all hero layers below the complete header/dropdown stacking context. */
+.et-l--header { position: relative; z-index: 100; }
+.owc-homepage .owc-hero { isolation: isolate; }
+@media (min-width: 981px) {
+ .et-l--header .et-menu li ul.sub-menu { background: #fff !important; }
+ .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu > li.owc-menu-heading > a {
+  border: 0 !important; border-bottom: 1px solid #ded5dd !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important;
+ }
+ .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu > li.owc-menu-heading > a::before,
+ .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu > li.owc-menu-heading > a::after { display: none !important; }
+}
+
+.owc-book-sheet__foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.owc-book-sheet__foot p { flex: 1 1 260px; margin: 0; padding: 0; font-size: 13px; line-height: 1.6; text-align: center; }
+.owc-book-sheet__locations { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.et-l--header .et-menu .owc-menu-all-services { margin-top: 12px; }
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li.owc-menu-all-services:not(.owc-menu-heading) > a {
+ display: block; padding: 13px 18px !important; border: 0 !important;
+ background: #511439 !important; color: #fff !important; opacity: 1 !important;
+ font-weight: 600 !important; border-radius: 4px; text-decoration: none !important;
+ transition: background-color .18s ease, box-shadow .18s ease;
+}
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li.owc-menu-all-services:not(.owc-menu-heading) > a:hover,
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li.owc-menu-heading) > li.owc-menu-all-services:not(.owc-menu-heading) > a:focus-visible {
+ background: #731d50 !important; color: #fff !important;
+ box-shadow: 0 4px 12px rgb(81 20 57 / 18%);
+}
+
+/* Onsite FAQ: one clear list, replacing the duplicated legacy columns. */
+.owc-onsite-faq { width: min(88%, 1200px); margin: 0 auto; padding: 72px 0; display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; text-align: left; }
+#main-content .owc-onsite-faq h2 { font: 500 clamp(32px, 3.2vw, 46px)/1.12 var(--owc-font-display) !important; text-transform: none; letter-spacing: -.025em; margin: 0; padding: 0; }
+.owc-onsite-faq details { border-top: 1px solid #d8cfd6; }
+.owc-onsite-faq details:last-child { border-bottom: 1px solid #d8cfd6; }
+.owc-onsite-faq summary { display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; font-size: 17px; font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; color: #1d1319; }
+.owc-onsite-faq summary::-webkit-details-marker { display: none; }
+.owc-onsite-faq summary span { font-size: 22px; flex-shrink: 0; }
+.owc-onsite-faq details[open] summary span { transform: rotate(45deg); }
+.owc-onsite-faq__answer { padding-bottom: 24px; font-size: 15px; line-height: 1.8; }
+.owc-onsite-faq__answer ul { padding-left: 22px; }
+@media (max-width: 767px) { .owc-onsite-faq { width: 90%; grid-template-columns: 1fr; gap: 28px; padding-block: 48px; } .owc-onsite-faq summary { font-size: 16px; } }
+
+/* Solid monochrome footer, without plum overlays or tinted inner modules. */
+body .et-l--footer,
+body .et-l--footer .et_pb_section.et_pb_section { background: #000 !important; background-image: none !important; }
+body .et-l--footer :is(.et_pb_row, .et_pb_column, .et_pb_menu) { background-color: transparent !important; background-image: none !important; }
+body .et-l--footer .et_pb_section::before,
+body .et-l--footer .et_pb_section::after { background: transparent !important; background-image: none !important; }
+body .et-l--footer :is(.et_pb_background_mask, .et_pb_background_pattern) { display: none; }
+body .et-l--footer :is(h1,h2,h3,h4,h5,h6,p,li,span,a,div),
+body .et-l--footer .et_pb_menu ul li a { color: #fff !important; }
+body .et-l--footer .et_pb_section + .et_pb_section { border-top: 1px solid #333; }
+body .et-l--footer .et_pb_menu__logo img { filter: grayscale(1) brightness(0) invert(1); }
+body .et-l--footer .et_pb_social_media_follow li a.icon { background: #222 !important; border-color: #555 !important; }
+body .et-l--footer .et_pb_social_media_follow li a.icon:hover { background: #444 !important; }
+body .et-l--footer a:hover { color: #ccc !important; }
+body .et-l--footer :is(button, input[type="submit"], .et_pb_newsletter_button) { background: #fff !important; color: #000 !important; }
+body .et-l--footer :focus-visible { outline-color: #fff !important; }
+
+/* The Patient Support banner meets the white clinic grid with a straight edge. */
+@media (min-width: 981px) {
+ .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:first-child {
+  background: #511439; border-radius: 7px 7px 0 0; padding: 0;
+ }
+ .et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) > li:first-child > a {
+  border-radius: 7px 7px 0 0 !important; box-shadow: none !important; border: 0 !important;
+ }
+}
+
+/* Call Us dropdown: no outline. The 1px panel border framed the maroon Patient Support
+   banner like a box; the shadow alone defines the panel. */
+@media (min-width: 981px) {
+	.et-l--header .et-menu li.mega-menu > ul.sub-menu:has(> li > a[href^="tel:"]) {
+		border: 0 !important;
+		outline: 0 !important;
+	}
+}
+
+/* Clinic page hero eyebrow ("Optimum {Clinic}"): solid white on the photo. The body-text
+   colour rule above was turning it grey. */
+body .owc-clinic-hero-title .owc-clinic-hero-eyebrow { color: #fff !important; }
+
+/* Dropdown "you are here" link: a hairline underline instead of the heavy 2px one. */
+.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu li:is(.current-menu-item, .current_page_item) > a,
+.et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu li:is(.current-menu-item, .current_page_item) > a {
+	text-decoration-line: underline !important;
+	text-decoration-thickness: 1px !important;
+	text-underline-offset: 4px !important;
+	text-decoration-color: rgba(81, 20, 57, .55) !important;
+}
+
+/* Footer menus on tablets/phones: Divi keeps each module's desktop alignment (the top
+   menu is right-aligned, the bottom one left-aligned), so they drifted off-centre once
+   the footer stacks. Centre everything and tighten the rows. */
+@media (max-width: 980px) {
+	body .et-l--footer .et_pb_menu .et_pb_menu_inner_container {
+		flex-direction: column !important;
+		align-items: center !important;
+		gap: 18px;
+		text-align: center !important;
+	}
+	body .et-l--footer .et_pb_menu .et_pb_menu__logo-wrap { justify-content: center !important; margin: 0 auto !important; width: auto !important; }
+	body .et-l--footer .et_pb_menu :is(.et_pb_menu__wrap, .et_pb_menu__menu, nav.et-menu-nav) {
+		justify-content: center !important;
+		width: 100% !important;
+		margin: 0 !important;
+	}
+	body .et-l--footer .et_pb_menu ul.et-menu {
+		justify-content: center !important;
+		text-align: center !important;
+		flex-wrap: wrap !important;
+		margin: 0 auto !important;
+		padding: 0 !important;
+		row-gap: 4px;
+	}
+	body .et-l--footer .et_pb_menu ul.et-menu > li { padding: 6px 12px !important; margin: 0 !important; }
+	body .et-l--footer .et_pb_menu ul.et-menu > li > a { padding: 4px 0 !important; line-height: 1.4 !important; }
+	body .et-l--footer .et_pb_text, body .et-l--footer .et_pb_social_media_follow { text-align: center !important; }
+}
+@media (max-width: 980px) {
+	body .et-l--footer .et_pb_menu .et_pb_menu__logo { width: 150px !important; max-width: 150px !important; }
+	body .et-l--footer .et_pb_menu .et_pb_menu__logo img { width: 150px !important; max-width: 150px !important; height: auto !important; }
+}
+@media (max-width: 980px) {
+	body .et-l--footer .et_pb_menu .et_pb_menu__logo-wrap {
+		display: flex !important; justify-content: center !important;
+		width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+	}
+	body .et-l--footer .et_pb_menu .et_pb_menu__logo { margin: 0 auto !important; padding: 0 !important; }
+	body .et-l--footer .et_pb_menu .et_pb_menu__logo a { display: block; margin: 0 auto; }
+}
+
+/* Services dropdown: a thin divider under each column heading (Core Care, Programs, ...). */
+@media (min-width: 981px) {
+	.et-db #et-boc .et-l .et_pb_menu_0_tb_header.et_pb_menu .et-menu-nav ul.sub-menu > li.owc-menu-heading.owc-menu-heading > a {
+		display: block !important;
+		padding-bottom: 10px !important;
+		margin-bottom: 6px !important;
+		border-bottom: 1px solid var(--owc-line) !important;
+	}
+}

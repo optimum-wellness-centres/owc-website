@@ -440,23 +440,13 @@ function owc_child_enqueue_home_hero_assets() {
 		file_exists( $home_css_path ) ? filemtime( $home_css_path ) : wp_get_theme()->get( 'Version' )
 	);
 
-	// Reuse the existing Divi service modules and links in a more spacious
-	// front-page layout. The script only runs when it finds all eight modules.
-	$home_sections_js_path = get_stylesheet_directory() . '/home-sections.js';
-	wp_enqueue_script(
-		'owc-home-sections',
-		get_stylesheet_directory_uri() . '/home-sections.js',
-		array(),
-		file_exists( $home_sections_js_path ) ? filemtime( $home_sections_js_path ) : wp_get_theme()->get( 'Version' ),
-		true
-	);
-	wp_localize_script(
-		'owc-home-sections',
-		'owcHomeServiceImages',
-		array(
-			'orthotics' => owc_child_versioned_image( 'home-service-orthotics.webp' ),
-			'more'      => owc_child_versioned_image( 'home-service-laser.webp' ),
-		)
+	// Static care introduction and first-visit feature.
+	$intro_css_path = get_stylesheet_directory() . '/home-intro.css';
+	wp_enqueue_style(
+		'owc-home-intro',
+		get_stylesheet_directory_uri() . '/home-intro.css',
+		array( 'owc-home' ),
+		file_exists( $intro_css_path ) ? filemtime( $intro_css_path ) : wp_get_theme()->get( 'Version' )
 	);
 
 	// Lets the FAQ accordion's open item close — see that file for why
@@ -472,3 +462,89 @@ function owc_child_enqueue_home_hero_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_home_hero_assets' );
+
+/**
+ * Modern design layer (tokens, type, header, buttons, booking sheet, motion).
+ * Loaded after every other stylesheet so it can restyle the older pages without
+ * touching them. Fonts: Fraunces (headlines) + Inter (text).
+ */
+function owc_child_enqueue_modern() {
+	wp_enqueue_style(
+		'owc-fonts',
+		'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..650,0..100,0..1&family=Inter:wght@400..700&display=swap',
+		array(),
+		null
+	);
+	$css = get_stylesheet_directory() . '/modern.css';
+	$js  = get_stylesheet_directory() . '/modern.js';
+	wp_enqueue_style( 'owc-modern', get_stylesheet_directory_uri() . '/modern.css', array( 'owc-child-style' ), filemtime( $css ) );
+	wp_enqueue_script( 'owc-modern', get_stylesheet_directory_uri() . '/modern.js', array(), filemtime( $js ), true );
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_modern', 999 );
+
+/**
+ * Preconnect to Google Fonts so the new type doesn't flash in late.
+ */
+function owc_child_font_preconnect( $urls, $relation ) {
+	if ( 'preconnect' === $relation ) {
+		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
+		$urls[] = 'https://fonts.googleapis.com';
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'owc_child_font_preconnect', 10, 2 );
+
+
+function owc_child_enqueue_homepage_refresh() {
+	if ( ! is_front_page() ) { return; }
+	$path = get_stylesheet_directory() . '/homepage.css';
+	wp_enqueue_style( 'owc-homepage-refresh', get_stylesheet_directory_uri() . '/homepage.css', array( 'owc-modern', 'owc-home-intro' ), filemtime( $path ) );
+	// Reuse the Locations map in compact mode beneath the homepage FAQ intro.
+	wp_enqueue_style( 'leaflet', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', array(), '1.9.4' );
+	wp_enqueue_script( 'leaflet', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', array(), '1.9.4', true );
+	wp_enqueue_script( 'owc-locations-map', get_stylesheet_directory_uri() . '/locations-map.js', array( 'leaflet' ), filemtime( get_stylesheet_directory() . '/locations-map.js' ), true );
+	$markers = function_exists( 'owc_locations_page_get_markers' ) ? owc_locations_page_get_markers() : array();
+	$markers = array_values( array_filter( $markers, static function ( $marker ) {
+		return ! in_array( $marker['name'], array( 'Corporate Office', 'CPS Onsite' ), true );
+	} ) );
+	wp_localize_script( 'owc-locations-map', 'owcLocationsMapData', array( 'markers' => $markers, 'mapboxToken' => defined( 'OWC_MAPBOX_TOKEN' ) ? OWC_MAPBOX_TOKEN : '' ) );
+	$reference = get_stylesheet_directory() . '/home-staging-sections.css';
+	wp_enqueue_style( 'owc-home-staging-sections', get_stylesheet_directory_uri() . '/home-staging-sections.css', array( 'owc-homepage-refresh' ), filemtime( $reference ) );
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_homepage_refresh', 1000 );
+
+/**
+ * Service pages (children of Services): layout pieces from
+ * owc-custom/includes/service-page-redesign.php. After modern.css.
+ */
+function owc_child_enqueue_service_pages() {
+	if ( ! is_page() || 12 !== (int) wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return;
+	}
+	$css = get_stylesheet_directory() . '/service-pages.css';
+	$js  = get_stylesheet_directory() . '/service-pages.js';
+	wp_enqueue_style( 'owc-service-pages', get_stylesheet_directory_uri() . '/service-pages.css', array( 'owc-modern' ), filemtime( $css ) );
+	wp_enqueue_script( 'owc-service-pages', get_stylesheet_directory_uri() . '/service-pages.js', array(), filemtime( $js ), true );
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_service_pages', 1000 );
+
+/**
+ * /indeed (job listings): restyle of the SociableKit jobs widget, heading and contact form.
+ */
+function owc_child_enqueue_indeed() {
+	if ( ! is_page( 'indeed' ) ) {
+		return;
+	}
+	$css = get_stylesheet_directory() . '/indeed.css';
+	wp_enqueue_style( 'owc-indeed', get_stylesheet_directory_uri() . '/indeed.css', array( 'owc-modern' ), filemtime( $css ) );
+}
+add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_indeed', 1000 );
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( is_page( 'indeed' ) ) {
+			$classes[] = 'owc-indeed';
+		}
+		return $classes;
+	}
+);

@@ -82,7 +82,7 @@ function owc_home_blog_shortcode( $atts ) {
 
 	return '<section class="owc-home-blog">'
 		. '<div class="owc-home-blog-head">'
-		. '<h2 class="owc-home-blog-heading">Wellness blogs</h2>'
+		. '<h2 class="owc-home-blog-heading">From the journal</h2>'
 		. '<a class="owc-home-blog-all" href="' . esc_url( get_permalink( 40 ) ) . '">All articles <span aria-hidden="true">&rarr;</span></a>'
 		. '</div>'
 		. '<ul class="owc-home-blog-grid">' . $cards . '</ul>'

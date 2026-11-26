@@ -103,6 +103,13 @@ function owc_services_tile_photo_overrides() {
 		3191 => array( 'theme:service-kinesiology.webp', 'Physiotherapist guiding a patient through a dumbbell exercise' ),
 		568 => array( 'theme:service-medical-cannabis.webp', 'Close-up of a cannabis plant\'s leaves' ),
 		556 => array( 'theme:home-service-laser.webp', 'Laser therapy applied to a knee' ),
+		14  => array( 'theme:service-acupuncture-tile.webp', 'Acupuncturist placing fine needles along a patient\'s forearm' ), // pexels-rdne-8313196.
+		618 => array( 'theme:service-telehealth-tile.webp', 'Doctor speaking with a patient over a laptop video call' ),     // pexels-tima-miroshnichenko-8376291.
+		591 => array( 'theme:service-pelvic-floor-tile.webp', 'Therapist coaching a patient through a glute bridge on an exercise mat' ), // pexels-shvetsa-4587402.
+		622 => array( 'theme:service-tcm-tile.webp', 'Ginger root, garlic, dried lavender and herbal capsules on marble' ),         // pexels-n-voitkevich-7615460.
+		578 => array( 'theme:service-mva-tile.webp', 'Driver holding the back of his neck after a car accident' ),                   // AdobeStock_534813553.
+		13  => array( 'theme:service-art-tile.webp', 'Therapist guiding a patient\'s head and jaw through a neck release' ),         // pexels-funkcines-terapijos-centras-927573878-20860591.
+		2759 => array( 'theme:service-stretch-tile.webp', 'Therapist guiding a seated hamstring stretch on an exercise mat' ),       // pexels-funkcines-terapijos-centras-927573878-20860624 (former physio banner).
 	);
 }
 
@@ -138,7 +145,8 @@ function owc_services_tile_image( $page_id ) {
 function owc_services_tile_html( $page, $class = '' ) {
 	$title = esc_html( wp_specialchars_decode( get_the_title( $page ) ) );
 	$descs = owc_services_descriptions();
-	$desc  = isset( $descs[ $page->ID ] ) ? '<span class="owc-svc-desc">' . esc_html( $descs[ $page->ID ] ) . '</span>' : '';
+	$description = $descs[ $page->ID ] ?? trim( $page->post_excerpt );
+	$desc = $description ? '<span class="owc-svc-desc">' . esc_html( $description ) . '</span>' : '';
 
 	return '<li class="owc-svc-tile' . ( $class ? ' ' . esc_attr( $class ) : '' ) . '">'
 		. '<a href="' . esc_url( get_permalink( $page ) ) . '">'
@@ -255,9 +263,32 @@ add_shortcode( 'owc_services_page', 'owc_services_page_shortcode' );
  */
 function owc_service_banner_photos() {
 	return array(
+		614  => array( 'service-heroes/shockwave-stock.webp', '52% 58%' ), // User-supplied Shockwave photo (pexels-pandaa-13185367).
+		591  => array( 'service-pelvic-floor-tile.webp', '50% 60%' ), // Same photograph as the Services cover.
+		3800 => array( 'service-heroes/osteopathy-stock.webp', '60% 10%' ), // User-supplied Osteopathy photo (pexels-yankrukov-5794021).
 		1673 => array( 'service-cosmetic-acupuncture.webp', 'center 50%' ), // Cosmetic (facial) Acupuncture.
 		3191 => array( 'service-kinesiology.webp', 'center 45%' ),         // Kinesiology.
 		568  => array( 'service-medical-cannabis.webp', 'center 58%' ),     // Medical Cannabis.
+		// Trial (2026-11-19): AI re-shoots of the old low-res stock banners, made with the old photo as a
+		485  => array( 'service-heroes/chiropractic-ref.webp', '70% 50%' ),    // Chiropractic.
+		560  => array( 'service-heroes/massage-therapy-stock.webp', '60% 12%' ), // Massage Therapy (pexels-gustavo-fring-5888100).
+		14   => array( 'service-heroes/acupuncture-ref.webp', '70% 50%' ),      // Acupuncture (2B).
+		13   => array( 'service-heroes/active-release-technique-stock.webp', '55% 38%' ), // Active Release (pexels-…-20860587).
+		2759 => array( 'service-heroes/stretch-therapy-calgary-stock.webp', '60% 30%' ), // Assisted Stretch: same photo as its Services tile (pexels-…-20860624).
+		556  => array( 'service-heroes/laser-therapy-ref.webp', '70% 50%' ),            // Laser Therapy (10B).
+		// Original banners (uploads/2025/01, 1440x460) upscaled 2x with SeedVR2 on fal; same photo, sharper.
+		578  => array( 'service-heroes/motor-vehicle-accident-whiplash-treatment-stock.webp', '62% 60%' ),                 // MVA/Whiplash (pexels-karola-g-4506162).
+		627  => array( 'service-heroes/wcb-wsib-original-seedvr2.webp', 'center center' ),                                 // WCB/WSIB (services21.jpg).
+		595  => array( 'service-heroes/physiotherapy-stock.webp', '42% 20%' ),                                             // Physiotherapy (pexels-funkcines-terapijos-centras-927573878-20860594).
+		609  => array( 'service-heroes/scoliosis-treatment-stock.webp', '40% 30%' ),                                       // Scoliosis (pexels-shvetsa-4226207).
+		605  => array( 'service-heroes/psychological-support-stock.webp', '50% 15%' ),                                     // Psychological Support (pexels-silverkblack-23496454); crop keeps the "Psychology Test" clipboard out on desktop.
+		618  => array( 'service-heroes/telehealth-stock.webp', '50% 40%' ),                                                // Telehealth (pexels-karola-g-7195374).
+		1672 => array( 'service-heroes/fertility-acupuncture-stock.webp', '55% 55%' ),  // Supplied photo (koreanmedicine-kwellness-9975339).
+		547  => array( 'service-heroes/graston-therapy-stock.webp', '40% 50%' ),        // Supplied photo (MX27DekLTU4lwRrc).
+		529  => array( 'service-heroes/custom-orthotics-ref.webp', '70% 50%' ), // Custom Orthotics (5B).
+		583  => array( 'service-heroes/naturopathic-medicine-stock.webp', 'center 50%' ),        // AdobeStock_445303874.
+		622  => array( 'service-heroes/traditional-chinese-medicine-stock.webp', '50% 22%' ),    // AdobeStock_477256851.
+		587  => array( 'service-heroes/optimum-onsite-stock.webp', '60% 50%' ),                  // AdobeStock_392920626.
 	);
 }
 
@@ -282,3 +313,58 @@ add_action(
 	},
 	99
 );
+
+/** Consolidate Onsite's duplicated legacy FAQ without changing its stored Divi content. */
+function owc_onsite_faq_layout( $content ) {
+	if ( is_admin() || ! is_page( 587 ) || ! class_exists( 'DOMDocument' ) || ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) ) {
+		return $content;
+	}
+	$previous = libxml_use_internal_errors( true );
+	$dom = new DOMDocument();
+	$dom->loadHTML( '<?xml encoding="UTF-8"><div id="owc-onsite-content">' . $content . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $previous );
+	$xpath = new DOMXPath( $dom );
+	$section = $xpath->query( '//h1[normalize-space(.)="FAQs"]/ancestor::div[contains(concat(" ",normalize-space(@class)," ")," et_pb_section ")][1]' )->item( 0 );
+	if ( ! $section ) {
+		return $content;
+	}
+	$answers = array();
+	foreach ( $xpath->query( './/h4', $section ) as $heading ) {
+		$answer = $xpath->query( '../following-sibling::div[contains(concat(" ",normalize-space(@class)," ")," dez-post-text ")][1]', $heading )->item( 0 );
+		if ( $answer ) {
+			$answers[] = $answer;
+		}
+	}
+	if ( count( $answers ) < 2 ) {
+		return $content;
+	}
+	$replacement = $dom->createElement( 'section' );
+	$replacement->setAttribute( 'class', 'owc-onsite-faq' );
+	$replacement->setAttribute( 'aria-labelledby', 'owc-onsite-faq-title' );
+	$intro = $replacement->appendChild( $dom->createElement( 'div' ) );
+	$intro->setAttribute( 'class', 'owc-onsite-faq__intro' );
+	$title = $intro->appendChild( $dom->createElement( 'h2', 'Questions about onsite care' ) );
+	$title->setAttribute( 'id', 'owc-onsite-faq-title' );
+	$list = $replacement->appendChild( $dom->createElement( 'div' ) );
+	$list->setAttribute( 'class', 'owc-onsite-faq__questions' );
+	foreach ( array( 'Which companies can use an onsite program?', 'Can the program be tailored to our workplace?' ) as $index => $question ) {
+		$details = $list->appendChild( $dom->createElement( 'details' ) );
+		$summary = $details->appendChild( $dom->createElement( 'summary', $question ) );
+		$icon = $summary->appendChild( $dom->createElement( 'span', '+' ) );
+		$icon->setAttribute( 'aria-hidden', 'true' );
+		$answer = $details->appendChild( $dom->createElement( 'div' ) );
+		$answer->setAttribute( 'class', 'owc-onsite-faq__answer' );
+		foreach ( $answers[ $index ]->childNodes as $child ) {
+			$answer->appendChild( $child->cloneNode( true ) );
+		}
+	}
+	$section->parentNode->replaceChild( $replacement, $section );
+	$root = $dom->getElementById( 'owc-onsite-content' );
+	$output = '';
+	foreach ( $root->childNodes as $child ) {
+		$output .= $dom->saveHTML( $child );
+	}
+	return $output;
+}
+add_filter( 'the_content', 'owc_onsite_faq_layout', 125 );

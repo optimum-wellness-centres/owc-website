@@ -2,7 +2,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Cache-busting for the homepage / services-list tile photos.
+ * Cache-busting for the homepage / services-list tile photos and the service pages'
+ * bottom-band "cta" photos (cta{N}.jpg, e.g. the reception photo replaced 2026-11-19).
  *
  * Those photos (uploads/2025/01/services{N}.jpg and their resized copies) are
  * hard-coded by URL in post content on ~30 pages, so replacing a photo means
@@ -22,7 +23,7 @@ function owc_version_service_photo_urls( $html ) {
 	$upload = wp_get_upload_dir();
 
 	return preg_replace_callback(
-		'#(https?://[^"\'\s,()]+?/wp-content/uploads/)(\d{4}/\d{2}/services\d+(?:-\d+x\d+)?\.jpg)(?![\w?])#i',
+		'#(https?://[^"\'\s,()]+?/wp-content/uploads/)(\d{4}/\d{2}/(?:services|cta)\d+(?:-\d+x\d+)?\.jpg)(?![\w?])#i',
 		function ( $m ) use ( &$mtimes, $upload ) {
 			$rel = $m[2];
 			if ( ! isset( $mtimes[ $rel ] ) ) {

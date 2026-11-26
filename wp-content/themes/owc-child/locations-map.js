@@ -14,6 +14,8 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		return;
 	}
 
+	var compact = el.getAttribute( 'data-compact' ) === 'true';
+	function initMap() {
 	var data    = window.owcLocationsMapData || {};
 	var markers = data.markers || [];
 	if ( ! markers.length ) {
@@ -28,6 +30,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 	// on a later resize would measure our own previous offset instead of
 	// where the content column actually is).
 	function sizeFullBleed() {
+		if ( compact ) { return; }
 		var vw         = document.documentElement.clientWidth;
 		var parentLeft = el.parentElement.getBoundingClientRect().left;
 		el.style.width      = vw + 'px';
@@ -41,7 +44,7 @@ document.addEventListener( 'DOMContentLoaded', function () {
 	// copyright notice already in the library file itself). The Mapbox/
 	// OpenStreetMap credit added by the tile layer below stays — that one
 	// *is* required by both providers' terms of service and can't be removed.
-	var map = L.map( el, { scrollWheelZoom: true, attributionControl: false } );
+	var map = L.map( el, { scrollWheelZoom: !compact, attributionControl: false } );
 	L.control.attribution( { prefix: false } ).addTo( map );
 
 	if ( data.mapboxToken ) {
@@ -84,4 +87,17 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		sizeFullBleed();
 		map.invalidateSize();
 	} );
+	}
+	// The homepage map is far below the hero: request tiles only as it approaches view.
+	// Keep the dedicated Locations page immediate.
+	if ( compact && 'IntersectionObserver' in window ) {
+		var observer = new IntersectionObserver( function ( entries ) {
+			if ( ! entries.some( function ( entry ) { return entry.isIntersecting; } ) ) return;
+			observer.disconnect();
+			initMap();
+		}, { rootMargin: '500px' } );
+		observer.observe( el );
+	} else {
+		initMap();
+	}
 } );

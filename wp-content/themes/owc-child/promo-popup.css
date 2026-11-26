@@ -1,0 +1,35 @@
+/* Orthotics promotion only; retain visible focus on interactive controls. */
+body #popmake-3403.pum-container {
+ width:520px!important;max-width:calc(100vw - 40px)!important;min-width:0!important;
+ padding:38px!important;border:1px solid #e4dce1!important;border-radius:16px!important;
+ box-shadow:0 20px 70px rgba(33,24,29,.18)!important;background:#fff!important;
+ max-height:calc(100dvh - 40px);overflow:auto!important;
+}
+body #popmake-3403 #pum_popup_title_3403 {
+ font-size:36px!important;line-height:1.08!important;letter-spacing:-.025em!important;
+ padding:0 26px 0 0!important;margin:0 0 22px!important;
+}
+body #popmake-3403 .pum-content,
+body #popmake-3403 .pum-content:focus {
+ outline:none!important;border:0!important;box-shadow:none!important;
+ font-size:17px!important;line-height:1.6!important;
+}
+body #popmake-3403 .pum-content p {font-size:17px!important;line-height:1.6!important;margin:0 0 20px!important;padding:0!important;}
+body #popmake-3403 .pum-content strong {display:block;font-size:22px!important;line-height:1.3!important;color:#511439!important;font-weight:600!important;}
+body #popmake-3403 .pum-content a {
+ display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;
+ width:100%;margin:24px 0 0!important;padding:15px 18px!important;
+ background:#511439!important;color:#fff!important;border:0!important;border-radius:6px!important;
+ font-family:var(--owc-font-body,Arial,sans-serif)!important;font-size:16px!important;
+ line-height:1.4!important;font-weight:600!important;text-shadow:none!important;
+ box-shadow:none!important;text-align:center;text-decoration:none!important;transition:background .18s,transform .18s;
+}
+body #popmake-3403 .pum-content a:hover {background:#351027!important;transform:translateY(-1px);}
+body #popmake-3403 .pum-content a:focus-visible {outline:2px solid #511439!important;outline-offset:4px!important;}
+body #popmake-3403 .pum-close {top:16px!important;right:16px!important;width:32px!important;height:32px!important;line-height:32px!important;font-size:20px!important;text-shadow:none!important;}
+@media(max-width:600px) {
+ body #popmake-3403.pum-container {width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:28px 24px!important;right:12px!important;left:auto!important;bottom:12px!important;}
+ body #popmake-3403 #pum_popup_title_3403 {font-size:30px!important;padding-right:30px!important;margin-bottom:18px!important;}
+ body #popmake-3403 .pum-content strong {font-size:20px!important;}
+}
+@media(prefers-reduced-motion:reduce){body #popmake-3403 .pum-content a{transition:none;transform:none!important;}}

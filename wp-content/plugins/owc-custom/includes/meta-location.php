@@ -26,6 +26,8 @@ function owc_location_field_keys() {
 		'owc_location_intro_heading',
 		'owc_location_intro_body',
 		'owc_location_services',
+		'owc_google_place_id',
+		'owc_hours_source',
 	);
 
 	foreach ( array( 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun' ) as $day ) {
@@ -228,6 +230,21 @@ function owc_render_location_meta_box( $post ) {
 		<?php endforeach; ?>
 	</table>
 	<p class="description">Leave both times blank for a day the clinic is closed.</p>
+	<div class="owc-field-row">
+		<div class="owc-field">
+			<label for="owc_hours_source">Hours source</label>
+			<select id="owc_hours_source" name="owc_hours_source">
+				<option value="" <?php selected( get_post_meta( $post->ID, 'owc_hours_source', true ), '' ); ?>>Google Business Profile (synced daily)</option>
+				<option value="manual" <?php selected( get_post_meta( $post->ID, 'owc_hours_source', true ), 'manual' ); ?>>Manual (use the times above, never sync)</option>
+			</select>
+			<p class="description">See Tools → Clinic Hours Sync. Edits to the times above are overwritten by the next sync unless this is set to Manual.</p>
+		</div>
+		<div class="owc-field">
+			<label for="owc_google_place_id">Google Place ID</label>
+			<input type="text" id="owc_google_place_id" name="owc_google_place_id" value="<?php echo $v( 'owc_google_place_id' ); ?>">
+			<p class="description">Found automatically on the first sync. <code>none</code> = no Google listing. Clear it to search again.</p>
+		</div>
+	</div>
 	<?php
 }
 

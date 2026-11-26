@@ -46,7 +46,7 @@ function owc_faq_items() {
 		),
 		array(
 			'Do you offer Direct Billing?',
-			'<p>Yes, we offer direct billing to most major insurance companies. You should contact your insurance company to confirm the services covered by your policy, including types of treatment and if there are any applicable restrictions. The difference between the cost of the services provided and the payment from the insurance company would be your responsibility. We do provide you with an itemized invoice if you wish to submit your claim on your own to your insurance company for reimbursement.</p>',
+			'<p>Yes, we offer direct billing to most major insurance companies for eligible services. Direct billing is not available for custom orthotics. You should contact your insurance company to confirm the services covered by your policy, including types of treatment and if there are any applicable restrictions. The difference between the cost of the services provided and the payment from the insurance company would be your responsibility. We do provide you with an itemized invoice if you wish to submit your claim on your own to your insurance company for reimbursement.</p>',
 		),
 		array(
 			'What are the methods of payment you accept?',

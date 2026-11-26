@@ -31,29 +31,12 @@ defined( 'ABSPATH' ) || exit;
 function owc_home_hero_shortcode() {
 	$videos = get_stylesheet_directory_uri() . '/videos/';
 	$photos = get_stylesheet_directory_uri() . '/images/hero/';
-	$phone  = '403-555-0100';
 
-	// Primary (solid) + secondary (outline) rather than two identical solid
-	// maroon buttons — on a dark video background two matching dark slabs
-	// read as one odd double-width block. The pill shape (999px) matches
-	// the CTA buttons already used elsewhere on the site (location header,
-	// practitioner panel), rather than the old slider button's 6px corners.
 	$button_row = '<div class="owc-hero-buttons">'
-		. '<a href="/locations" class="owc-hero-button owc-hero-button--primary">Locations</a>'
-		. '<a href="/our-team" class="owc-hero-button owc-hero-button--secondary">Our Team</a>'
+		. '<a href="https://booking.example.org/" class="owc-hero-button owc-hero-button--primary" data-owc-book-open aria-haspopup="dialog">Book an appointment</a>'
+		. '<a href="/locations/" class="owc-hero-button owc-hero-button--secondary">Find a clinic<svg class="owc-hero-link-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
 		. '</div>';
 
-	$phone_row = '<p class="owc-hero-phone"><a href="' . esc_attr( 'tel:' . preg_replace( '/\D+/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a></p>';
-
-	// Trust line — same idea as the old awards-badge slide (25 years,
-	// 4.9/4,200+ Google reviews, "Canadian Choice" award) but as one slim
-	// line on every slot instead of a whole white-box slide of its own,
-	// closer to how antleraddiction.com runs its rating line above the
-	// headline rather than as separate content.
-	$trust_row = '<p class="owc-hero-trust">'
-		. '<span class="owc-hero-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>'
-		. '<span>4.9 Rating from 4,200+ Google Reviews</span>'
-		. '</p>';
 
 	$slots = array(
 		array(
@@ -71,7 +54,9 @@ function owc_home_hero_shortcode() {
 					'alt'    => 'Clinician explaining spine anatomy on a model',
 				),
 			),
-			'heading' => 'Chiropractors In Calgary Providing Unmatched Care',
+			'heading' => 'Personalized care. For life in motion.',
+			'description' => "Chiropractic, physiotherapy and massage. Care for your spine, joints and everyday movement.",
+			'heading_html' => 'Personalized care.<br>For life in motion.',
 			'mobile_order' => 1,
 		),
 		array(
@@ -90,7 +75,8 @@ function owc_home_hero_shortcode() {
 					'pos'  => '70% 45%',
 				),
 			),
-			'heading' => 'Calgary Motor Vehicle Accident & Workplace Injury Rehabilitation | Expert Care',
+			'heading' => 'Support after an accident or workplace injury.',
+			'description' => "MVA/WCB approved. Same-day appointments available.",
 			'mobile_order' => 2,
 		),
 		array(
@@ -105,7 +91,8 @@ function owc_home_hero_shortcode() {
 					'alt'    => 'Two women running with their dogs, a father helping his daughter ride a bike, and a game of basketball',
 				),
 			),
-			'heading' => 'Get Back to the Things You Love',
+			'heading' => 'Get back to the things you love.',
+			'description' => "Chiropractors, physiotherapists and massage therapists supporting injury recovery.",
 			'mobile'  => 'skip', // phones: not shown (see home-hero.js) - three clips in one is a lot of data.
 		),
 		array(
@@ -121,7 +108,8 @@ function owc_home_hero_shortcode() {
 					'alt'  => 'Couple laughing together outdoors',
 				),
 			),
-			'heading' => 'Whole-Family Wellness Care, Close to Home',
+			'heading' => 'Care for every stage of life.',
+			'description' => "Personalized chiropractic and wellness care for changing mobility and joint concerns.",
 			'mobile_order' => 4,
 		),
 		array(
@@ -139,7 +127,8 @@ function owc_home_hero_shortcode() {
 					'alt'    => 'Kinesio taping being applied during a treatment',
 				),
 			),
-			'heading' => 'Hands-On Physiotherapy for Lasting Relief',
+			'heading' => 'Physiotherapy to help you move forward.',
+			'description' => "Physiotherapists supporting injury rehabilitation, strength and mobility.",
 			'mobile_order' => 3, // phones: before the couples photos.
 		),
 	);
@@ -186,20 +175,24 @@ function owc_home_hero_shortcode() {
 		$slots_html .= '<div class="owc-hero-slot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot="' . esc_attr( $index ) . '"' . $mobile_attr . '>'
 			. '<div class="owc-hero-media">' . $media_html . '</div>'
 			. '<div class="owc-hero-overlay"></div>'
-			. '<div class="owc-hero-content">'
-			. $trust_row
-			. '<h2 class="owc-hero-heading">' . ( isset( $slot['heading_html'] ) ? $slot['heading_html'] : esc_html( $slot['heading'] ) ) . '</h2>'
-			. $phone_row
+			. '<div class="owc-hero-content"><div class="owc-hero-inner">'
+			. '<' . ( 0 === $index ? 'h1' : 'h2' ) . ' class="owc-hero-heading">' . ( isset( $slot['heading_html'] ) ? $slot['heading_html'] : esc_html( $slot['heading'] ) ) . '</' . ( 0 === $index ? 'h1' : 'h2' ) . '>'
+			. '<p class="owc-hero-description">' . nl2br( esc_html( $slot['description'] ) ) . '</p>'
 			. ( isset( $slot['buttons'] ) ? $slot['buttons'] : $button_row )
-			. '</div>'
+			. '</div></div>'
 			. '</div>';
 
 		$dots_html .= '<button type="button" class="owc-hero-dot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot-target="' . esc_attr( $index ) . '" aria-label="Show slide ' . esc_attr( $index + 1 ) . '"></button>';
 	}
 
 	return '<div class="owc-hero" data-slot-interval="16000" data-media-interval="8000">'
+		// Homepage brand label.
+		. '<p class="owc-hero-location"><strong class="owc-hero-eyebrow">Optimum Wellness Centres</strong></p>'
 		. $slots_html
 		. '<div class="owc-hero-dots">' . $dots_html . '</div>'
+		// Prev/next arrows (inline SVG chevrons - a text arrow can render as an emoji on phones).
+		. '<button type="button" class="owc-hero-arrow owc-hero-arrow--prev" data-hero-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+		. '<button type="button" class="owc-hero-arrow owc-hero-arrow--next" data-hero-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
 		. '</div>';
 }
 add_shortcode( 'owc_home_hero', 'owc_home_hero_shortcode' );

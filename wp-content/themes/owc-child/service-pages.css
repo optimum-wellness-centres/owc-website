@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Service pages (children of Services) — layout pieces rendered by
+   owc-custom/includes/service-page-redesign.php. Loads only on those pages,
+   after modern.css, so it shares its tokens (--owc-*).
+   ========================================================================== */
+
+.owc-svc-wrap { width: min(1140px, 100% - 48px); margin: 0 auto; }
+.owc-svc-narrow { width: min(820px, 100% - 48px); }
+
+/* --- On this page ------------------------------------------------------- */
+.owc-svc-nav {
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	margin-top: -40px;
+	margin-bottom: 40px;
+	position: sticky;
+	top: var(--owc-header-h, 0px);
+	z-index: 50;
+	background: rgba(251, 248, 246, .9);
+	-webkit-backdrop-filter: saturate(1.4) blur(14px);
+	backdrop-filter: saturate(1.4) blur(14px);
+	border-bottom: 1px solid var(--owc-line);
+}
+.owc-svc-nav__inner { display: flex; align-items: center; gap: 18px; padding: 12px 0; }
+.owc-svc-nav__label {
+	flex: none;
+	font: 600 11.5px/1 var(--owc-font-body);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--owc-muted);
+}
+.owc-svc-nav__list {
+	display: flex; gap: 8px; margin: 0 !important; padding: 0 !important; list-style: none !important;
+	overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+	mask-image: linear-gradient(90deg, #000 92%, transparent);
+}
+.owc-svc-nav__list::-webkit-scrollbar { display: none; }
+.owc-svc-nav__list li { flex: none; padding: 0 !important; margin: 0 !important; }
+.owc-svc-nav__list li::before { display: none !important; }
+.owc-svc-nav__list a {
+	display: block; max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+	padding: 9px 14px; border-radius: 999px;
+	font: 500 14px/1.2 var(--owc-font-body) !important;
+	color: var(--owc-ink-2) !important; text-decoration: none !important;
+	transition: background-color .2s, color .2s;
+}
+.owc-svc-nav__list a:hover { background: var(--owc-surface-2); color: var(--owc-ink) !important; }
+.owc-svc-nav__list a.is-active { background: var(--owc-ink); color: #fff !important; }
+[id^="svc-"] { scroll-margin-top: calc(var(--owc-header-h, 0px) + 72px); }
+
+/* --- Ready to book? ------------------------------------------------------ */
+.owc-svc-bookbar { margin: 8px 0 72px; }
+.owc-svc-bookbar__inner {
+	display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+	padding: 26px 32px; border-radius: 22px;
+	background: var(--owc-surface-2);
+	border: 1px solid var(--owc-line);
+}
+.owc-svc-bookbar__title { margin: 0 !important; padding: 0 !important; font-size: 26px !important; line-height: 1.15 !important; font-weight: 500 !important; color: var(--owc-ink) !important; letter-spacing: -.015em; }
+.owc-svc-bookbar__text { margin: 4px 0 0 !important; padding: 0 !important; font-size: 15.5px !important; color: var(--owc-ink-2) !important; }
+.owc-svc-bookbar__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.owc-svc-bookbar svg, .owc-svc-gift svg { width: 16px; height: 16px; }
+
+/* --- FAQs: one column, questions with answers underneath ----------------- */
+.owc-svc-faq { padding: 88px 0 72px; }
+.owc-svc-faq__title {
+	font-size: clamp(32px, 3.2vw, 46px) !important;
+	line-height: 1.08 !important;
+	margin: 0 0 28px !important;
+	padding: 0 !important;
+	color: var(--owc-ink) !important;
+	text-align: left !important;
+}
+.owc-svc-faq__item { padding: 28px 0; border-top: 1px solid var(--owc-line); }
+.owc-svc-faq__item:last-child { border-bottom: 1px solid var(--owc-line); }
+.owc-svc-faq__q {
+	margin: 0 0 10px !important; padding: 0 !important;
+	font-size: 22px !important; line-height: 1.3 !important; font-weight: 560 !important;
+	color: var(--owc-ink) !important; text-transform: none !important; letter-spacing: -.01em !important;
+}
+.owc-svc-faq__a :is(p, li) { font-size: 17px !important; line-height: 1.7 !important; color: var(--owc-ink-2) !important; text-align: left !important; }
+.owc-svc-faq__a p { margin: 0 0 12px !important; padding: 0 !important; }
+.owc-svc-faq__a p:last-child { margin-bottom: 0 !important; }
+.owc-svc-faq__a ul, .owc-svc-faq__a ol { margin: 6px 0 12px 1.2em !important; padding: 0 !important; }
+.owc-svc-faq__a a { color: var(--owc-brand) !important; text-decoration: underline; text-decoration-color: rgba(81, 20, 57, .3); }
+
+/* --- Need help choosing + gift card -------------------------------------- */
+.owc-svc-help { padding: 24px 0 88px; }
+.owc-svc-band { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: stretch; }
+.owc-svc-band__card {
+	border-radius: 28px; padding: 52px 48px;
+	display: flex; flex-direction: column; justify-content: center;
+}
+.owc-svc-band__title { font-size: clamp(28px, 2.6vw, 38px) !important; line-height: 1.1 !important; margin: 0 0 14px !important; padding: 0 !important; color: #fff !important; }
+.owc-svc-band__card > p { font-size: 17px !important; line-height: 1.65 !important; color: rgba(255, 255, 255, .78) !important; margin: 0 0 22px !important; padding: 0 !important; max-width: 46ch; }
+.owc-svc-band__contact { list-style: none !important; margin: 0 0 28px !important; padding: 0 !important; display: grid; gap: 10px; }
+.owc-svc-band__contact li { display: flex; align-items: center; gap: 12px; padding: 0 !important; font-size: 16px; }
+.owc-svc-band__contact li::before { display: none !important; }
+.owc-svc-band__contact svg { width: 18px; height: 18px; color: var(--owc-sand); flex: none; }
+.owc-svc-band__contact a { color: #fff !important; text-decoration: none !important; border-bottom: 1px solid rgba(255, 255, 255, .25); }
+.owc-svc-band__contact a:hover { border-bottom-color: #fff; }
+.owc-svc-band__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.owc-svc-band__photo { border-radius: 28px; overflow: hidden; min-height: 360px; background: var(--owc-surface-2); }
+.owc-svc-band__img { width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 40%; display: block; }
+
+.owc-btn--light { background: #fff !important; color: var(--owc-night) !important; border-color: #fff !important; box-shadow: none !important; }
+.owc-btn--light:hover { background: var(--owc-sand) !important; border-color: var(--owc-sand) !important; color: var(--owc-night) !important; }
+.owc-btn--outline-light { background: transparent !important; color: #fff !important; border-color: rgba(255, 255, 255, .4) !important; box-shadow: none !important; }
+.owc-btn--outline-light:hover { background: rgba(255, 255, 255, .1) !important; border-color: #fff !important; color: #fff !important; }
+
+.owc-svc-gift {
+	margin-top: 20px;
+	display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px;
+	padding: 20px 28px 20px 20px;
+	border-radius: 24px; background: var(--owc-surface); border: 1px solid var(--owc-line);
+	box-shadow: var(--owc-shadow-1);
+}
+.owc-svc-gift__media { width: 190px; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; background: #111; }
+.owc-svc-gift__img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
+.owc-svc-gift__title { margin: 0 0 4px !important; padding: 0 !important; font-size: 24px !important; line-height: 1.2 !important; color: var(--owc-ink) !important; }
+.owc-svc-gift__body p { margin: 0 !important; padding: 0 !important; font-size: 16px !important; color: var(--owc-ink-2) !important; }
+.owc-svc-gift__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* --- Find what you need next (4 photo cards) -------------------------------- */
+.owc-svc-next { padding: 88px 0 104px; background: var(--owc-surface-2); width: 100vw; margin-left: calc(50% - 50vw); }
+.owc-svc-next__title { font-size: clamp(30px, 3vw, 42px) !important; line-height: 1.1 !important; margin: 0 0 32px !important; padding: 0 !important; color: var(--owc-ink) !important; }
+.owc-svc-next__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.owc-svc-next__card {
+	display: flex; flex-direction: column;
+	border-radius: 20px; overflow: hidden; background: var(--owc-surface);
+	text-decoration: none !important; color: var(--owc-ink-2) !important;
+	box-shadow: 0 1px 0 rgba(29, 19, 25, .04);
+	transition: transform .35s var(--owc-ease), box-shadow .35s var(--owc-ease);
+}
+.owc-svc-next__card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -22px rgba(29, 19, 25, .35); }
+.owc-svc-next__media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--owc-line); }
+.owc-svc-next__media img {
+	width: 100% !important; height: 100% !important; object-fit: cover; display: block;
+	transition: transform .9s var(--owc-ease);
+}
+.owc-svc-next__card:hover .owc-svc-next__media img { transform: scale(1.04); }
+.owc-svc-next__body { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 24px; flex: 1; }
+.owc-svc-next__name { margin: 0 !important; padding: 0 !important; font-size: 22px !important; line-height: 1.2 !important; font-weight: 500 !important; color: var(--owc-ink) !important; letter-spacing: -.01em; }
+.owc-svc-next__text {
+	font-size: 15px; line-height: 1.55;
+	display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.owc-svc-next__go {
+	margin-top: auto; padding-top: 14px;
+	display: inline-flex; align-items: center; gap: 8px;
+	font: 600 14.5px/1 var(--owc-font-body) !important; color: var(--owc-brand);
+}
+.owc-svc-next__go svg { width: 16px; height: 16px; transition: transform .25s var(--owc-ease); }
+.owc-svc-next__card:hover .owc-svc-next__go svg { transform: translateX(4px); }
+
+/* --- Condensed lists (5+ short items) -------------------------------------- */
+#main-content .et_pb_text_inner ul.owc-svc-condensed {
+	columns: 2; column-gap: 40px; margin: 8px 0 20px !important;
+}
+#main-content .et_pb_text_inner ul.owc-svc-condensed > li { break-inside: avoid; margin-bottom: 8px; }
+#main-content .et_pb_text_inner ul.owc-svc-condensed a { font-weight: 500; }
+
+/* --- Responsive ------------------------------------------------------------ */
+@media (max-width: 980px) {
+	.owc-svc-band { grid-template-columns: 1fr; }
+	.owc-svc-band__photo { min-height: 280px; order: -1; }
+	.owc-svc-next__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+	.owc-svc-wrap, .owc-svc-narrow { width: calc(100% - 32px); }
+	.owc-svc-nav__label { display: none; }
+	.owc-svc-bookbar__inner { padding: 22px; }
+	.owc-svc-band__card { padding: 34px 26px; border-radius: 22px; }
+	.owc-svc-band__photo { border-radius: 22px; min-height: 220px; }
+	.owc-svc-gift { grid-template-columns: 1fr; text-align: left; padding: 18px; }
+	.owc-svc-gift__media { width: 100%; }
+	.owc-svc-gift__actions { justify-content: flex-start; }
+	.owc-svc-next__grid { grid-template-columns: 1fr; }
+	#main-content .et_pb_text_inner ul.owc-svc-condensed { columns: 1; }
+	.owc-svc-faq__q { font-size: 20px !important; }
+}
+
+/* Never let long words (the support email) or full-bleed bands push the page sideways. */
+body.owc-svc-page { overflow-x: clip; }
+.owc-svc-band > *, .owc-svc-gift > *, .owc-svc-bookbar__inner > * { min-width: 0; }
+.owc-svc-band__contact a, .owc-svc-gift a { overflow-wrap: anywhere; }
+
+/* The link-card band is the last thing on the page: let it meet the footer
+   (the body template adds 80px section + 28.5px row padding below the content). */
+body.owc-svc-page .et-l--body .et_pb_section:has(.owc-svc-next) { padding-bottom: 0 !important; }
+body.owc-svc-page .et-l--body .et_pb_row:has(.owc-svc-next) { padding-bottom: 0 !important; }
+.owc-svc-next ~ p:empty, .owc-svc-next + p { display: none !important; }

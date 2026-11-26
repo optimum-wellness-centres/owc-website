@@ -19,9 +19,12 @@ require_once __DIR__ . '/includes/neuropathy-page.php';
 require_once __DIR__ . '/includes/collage-hero.php';
 require_once __DIR__ . '/includes/team-directory-page.php';
 require_once __DIR__ . '/includes/locations-page.php';
+require_once __DIR__ . '/includes/hours-sync.php';
 require_once __DIR__ . '/includes/home-hero.php';
+require_once __DIR__ . '/includes/home-intro.php';
 require_once __DIR__ . '/includes/google-rating.php';
 require_once __DIR__ . '/includes/home-blog.php';
+require_once __DIR__ . '/includes/homepage.php';
 require_once __DIR__ . '/includes/blogs-page.php';
 require_once __DIR__ . '/includes/services-page.php';
 require_once __DIR__ . '/includes/about-page.php';
@@ -32,7 +35,14 @@ require_once __DIR__ . '/includes/services-grid.php';
 require_once __DIR__ . '/includes/mobile-header.php';
 require_once __DIR__ . '/includes/services-menu.php';
 require_once __DIR__ . '/includes/service-intro-layout.php';
+require_once __DIR__ . '/includes/service-page-redesign.php';
 require_once __DIR__ . '/includes/faq-page.php';
 require_once __DIR__ . '/includes/careers-page.php';
 require_once __DIR__ . '/includes/contact-page.php';
+require_once __DIR__ . '/includes/modern-shell.php';
+require_once __DIR__ . '/includes/clinic-hero-eyebrow.php';
 require_once __DIR__ . '/includes/modality-sync/bootstrap.php';
+
+require_once __DIR__ . '/includes/patient-education-page.php';
+
+require_once __DIR__ . '/includes/service-hero-preview.php';

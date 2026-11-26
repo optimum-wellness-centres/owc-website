@@ -191,6 +191,78 @@
 	background-color: #ffffff;
 }
 
+/* Prev/next arrows - translucent. Two fixed site banners share the hero's
+   edges: the "Book Appointment" tab (left, ~30px wide) and the social icons
+   (right, ~18-50px in), so the arrows are inset past both (48px / 64px).
+   The headline starts 40px in once the viewport is narrower than ~1340px,
+   which would put it under a mid-height arrow, so below that the arrows
+   sit at the bottom either side of the dots instead. */
+.owc-hero {
+	touch-action: pan-y;
+}
+
+.owc-hero-arrow {
+	position: absolute;
+	z-index: 3;
+	bottom: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.16);
+	color: #ffffff;
+	cursor: pointer;
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.owc-hero-arrow svg {
+	width: 18px;
+	height: 18px;
+}
+
+.owc-hero-arrow:hover,
+.owc-hero-arrow:focus-visible {
+	background: rgba(255, 255, 255, 0.32);
+	border-color: rgba(255, 255, 255, 0.6);
+}
+
+.owc-hero-arrow--prev {
+	left: calc(50% - 102px);
+}
+
+.owc-hero-arrow--next {
+	right: calc(50% - 102px);
+}
+
+@media (min-width: 1360px) {
+	.owc-hero-arrow {
+		top: 50%;
+		bottom: auto;
+		width: 48px;
+		height: 48px;
+		margin-top: -24px;
+	}
+
+	.owc-hero-arrow svg {
+		width: 22px;
+		height: 22px;
+	}
+
+	.owc-hero-arrow--prev {
+		left: 48px;
+	}
+
+	.owc-hero-arrow--next {
+		right: 64px;
+	}
+}
+
 @media (max-width: 767px) {
 	.owc-hero {
 		height: auto;
@@ -209,4 +281,12 @@
 	.owc-hero-buttons {
 		flex-wrap: wrap;
 	}
+}
+
+/* Keep replaced video elements fitted to the panel, including Safari metadata/poster changes. */
+.owc-hero .owc-hero-media { overflow:hidden; }
+.owc-hero .owc-hero-media > .owc-hero-media-item {
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center;aspect-ratio:auto!important;
+ display:block;box-sizing:border-box;
 }

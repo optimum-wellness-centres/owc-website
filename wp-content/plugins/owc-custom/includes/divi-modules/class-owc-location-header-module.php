@@ -78,11 +78,11 @@ class OWC_Location_Header_Module extends ET_Builder_Module {
 		if ( $services_raw ) {
 			foreach ( preg_split( '/\r\n|\r|\n/', trim( $services_raw ) ) as $line ) {
 				$line = trim( $line );
-				if ( '' === $line || false === strpos( $line, '|' ) ) {
+				if ( '' === $line ) {
 					continue;
 				}
-				list( $name, $url ) = array_map( 'trim', explode( '|', $line, 2 ) );
-				if ( $name && $url ) {
+				list( $name, $url ) = array_pad( array_map( 'trim', explode( '|', $line, 2 ) ), 2, '' );
+				if ( $name ) {
 					$services[] = array( 'name' => $name, 'url' => $url );
 				}
 			}
@@ -175,7 +175,7 @@ class OWC_Location_Header_Module extends ET_Builder_Module {
 				<p class="owc-location-aside-label"><?php esc_html_e( 'Services We Offer', 'owc-custom' ); ?></p>
 				<ul class="owc-location-services-list">
 					<?php foreach ( $services as $service ) : ?>
-						<li><a href="<?php echo esc_url( $service['url'] ); ?>"><?php echo esc_html( $service['name'] ); ?></a></li>
+						<li><?php if ( $service['url'] ) : ?><a href="<?php echo esc_url( $service['url'] ); ?>"><?php echo esc_html( $service['name'] ); ?></a><?php else : ?><span><?php echo esc_html( $service['name'] ); ?></span><?php endif; ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>

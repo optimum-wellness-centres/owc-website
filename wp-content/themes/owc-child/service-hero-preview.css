@@ -1,0 +1,9 @@
+/* Shared split service hero. Rollout is scoped to local and staging in PHP. */
+.owc-service-hero.et_pb_section{min-height:440px!important;background-size:0!important;background-repeat:no-repeat!important;background-color:#fff!important;align-items:center;border-bottom:1px solid #e4dce1}
+.owc-service-hero.et_pb_section::before{inset:0 55% 0 0;background:#fff!important}
+.owc-service-hero.et_pb_section::after{content:"";position:absolute;inset:0 0 0 45%;background-image:inherit;background-size:cover;background-position:inherit;z-index:0}
+.owc-service-hero .owc-service-hero-row.et_pb_row{width:45%!important;padding:60px 40px 60px max(32px,calc((100vw - 1200px)/2))!important}
+.owc-service-hero-title .et_pb_text_inner{font-family:var(--owc-font-display,Georgia,serif)!important;font-size:clamp(38px,4.2vw,66px)!important;line-height:1.08!important;letter-spacing:-.035em!important;font-weight:500!important;color:#21181d!important;text-shadow:none!important;overflow-wrap:normal}
+.owc-service-hero-title .et_pb_text_inner::before{content:"Personalized care, built around you";display:block;font-family:var(--owc-font-body,Arial,sans-serif);font-size:12px;font-weight:600;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;color:#511439;margin-bottom:22px}
+@media(max-width:767px){.owc-service-hero.et_pb_section{display:block;min-height:0!important;padding-bottom:260px!important}.owc-service-hero.et_pb_section::before{display:none}.owc-service-hero.et_pb_section::after{inset:auto 0 0;height:260px}.owc-service-hero .owc-service-hero-row.et_pb_row{width:100%!important;padding:36px 24px!important}.owc-service-hero-title .et_pb_text_inner{font-size:42px!important;max-width:none}.owc-service-hero-title .et_pb_text_inner::before{margin-bottom:14px;font-size:11px}}
+body #page-container #et-boc .et-l .owc-service-hero-title .et_pb_text_inner{font-family:var(--owc-font-display,Georgia,serif)!important;font-weight:500!important}

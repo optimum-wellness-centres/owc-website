@@ -37,27 +37,31 @@
 	// `playing` event confirms frames are actually advancing — with a
 	// short fallback timer in case that event is ever slow to fire —
 	// so the crossfade always starts against real motion.
-	function activateVideo(video, reveal) {
-		var revealed = false;
+	function cancelVideoActivation(video) {
+		if (video._owcCancelActivation) video._owcCancelActivation();
+	}
 
+	function activateVideo(video, reveal) {
+		cancelVideoActivation(video);
+		hydratePoster(video);
+		video.muted = true;
+		video.defaultMuted = true;
+		video.playsInline = true;
+		video.preload = 'auto';
+		var cancelled = false;
+		function cleanup() { video.removeEventListener('playing', fire); }
 		function fire() {
-			if (revealed) return;
-			revealed = true;
-			video.removeEventListener('playing', fire);
+			if (cancelled) return;
+			cancelled = true;
+			cleanup();
 			reveal();
 		}
-
+		video._owcCancelActivation = function () { cancelled = true; cleanup(); };
 		video.addEventListener('playing', fire);
-		setTimeout(fire, 200);
-
-		try {
-			video.currentTime = 0;
-		} catch (e) {
-			// Ignored — some browsers throw if metadata isn't loaded yet;
-			// play() below still works, it just won't seek to 0 first.
-		}
-		var playPromise = video.play();
-		if (playPromise && playPromise.catch) playPromise.catch(function () {});
+		// Retain buffered playback position: seeking to zero on every activation
+		// introduces an avoidable Safari decode/seek gap.
+		var promise = video.play();
+		if (promise && promise.catch) promise.catch(function () { cleanup(); });
 	}
 
 	// The inactive item in a video slot ships with preload="none" (see
@@ -71,7 +75,8 @@
 		function start() {
 			hydratePoster(video);
 			video.preload = 'auto';
-			video.load();
+			// Never reset a clip that became active while this idle task waited.
+			if (video.paused && video.networkState === 0) video.load();
 		}
 
 		if ('requestIdleCallback' in window) {
@@ -142,6 +147,8 @@
 		var mediaInterval = parseInt(hero.getAttribute('data-media-interval'), 10) || 4000;
 		var activeSlotIndex = 0;
 		var slotTimer = null;
+		var paused = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+		var motionButton = hero.querySelector('[data-hero-motion]');
 
 		var slotMediaItems = slots.map(function (slot) {
 			return Array.prototype.slice.call(slot.querySelectorAll('.owc-hero-media-item'));
@@ -159,13 +166,18 @@
 				slotMediaTimers[index] = null;
 			}
 			slotMediaItems[index].forEach(function (item) {
-				if (item.tagName === 'VIDEO') item.pause();
+				if (item.tagName === 'VIDEO') { cancelVideoActivation(item); item.pause(); }
 			});
 		}
 
 		function startSlotMedia(index) {
 			var items = slotMediaItems[index];
 			if (!items.length) return;
+			if (paused) {
+				items.forEach(function (item) { if (item.tagName === 'VIDEO') hydratePoster(item); });
+				stopSlotMedia(index);
+				return;
+			}
 
 			// Lazy loading: this slot's videos load now (play() fetches the visible one anyway),
 			// and the next slot's videos are warmed up during idle time, a full slide ahead.
@@ -197,6 +209,7 @@
 				var incoming = items[next];
 
 				function swap() {
+					if (activeSlotIndex !== index || paused) return;
 					outgoing.classList.remove('is-active');
 					incoming.classList.add('is-active');
 					if (outgoing.tagName === 'VIDEO') outgoing.pause();
@@ -229,6 +242,7 @@
 
 		function startSlotRotation() {
 			if (slotTimer) clearInterval(slotTimer);
+			if (paused) return;
 			slotTimer = setInterval(function () {
 				goToSlot((activeSlotIndex + 1) % slots.length);
 			}, slotInterval);
@@ -241,6 +255,76 @@
 			});
 		});
 
+		// Prev/next arrows and touch swipe. Both reset the auto-rotation timer, same as a dot click.
+		function step(delta) {
+			goToSlot((activeSlotIndex + delta + slots.length) % slots.length);
+			startSlotRotation();
+		}
+
+		Array.prototype.forEach.call(hero.querySelectorAll('[data-hero-step]'), function (btn) {
+			if (slots.length < 2) {
+				btn.style.display = 'none';
+				return;
+			}
+			btn.addEventListener('click', function () {
+				step(parseInt(btn.getAttribute('data-hero-step'), 10));
+			});
+		});
+
+		// Swipe: a mostly-horizontal drag of 50px+ changes slide; vertical drags still scroll the
+		// page (the CSS sets touch-action: pan-y on the hero).
+		var touchStartX = 0;
+		var touchStartY = 0;
+		hero.addEventListener(
+			'touchstart',
+			function (e) {
+				if (e.touches.length !== 1) return;
+				touchStartX = e.touches[0].clientX;
+				touchStartY = e.touches[0].clientY;
+			},
+			{ passive: true }
+		);
+		hero.addEventListener(
+			'touchend',
+			function (e) {
+				if (slots.length < 2 || !e.changedTouches.length) return;
+				var dx = e.changedTouches[0].clientX - touchStartX;
+				var dy = e.changedTouches[0].clientY - touchStartY;
+				if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+					step(dx < 0 ? 1 : -1);
+				}
+			},
+			{ passive: true }
+		);
+
+		function updateMotionButton() {
+			if (!motionButton) return;
+			motionButton.textContent = paused ? 'Play motion' : 'Pause motion';
+			motionButton.setAttribute('aria-label', paused ? 'Play slideshow and video' : 'Pause slideshow and video');
+		}
+		if (motionButton) {
+			motionButton.addEventListener('click', function () {
+				paused = !paused;
+				if (paused) {
+					if (slotTimer) clearInterval(slotTimer);
+					stopSlotMedia(activeSlotIndex);
+				} else {
+					startSlotMedia(activeSlotIndex);
+					startSlotRotation();
+				}
+				updateMotionButton();
+			});
+		}
+		document.addEventListener('visibilitychange', function () {
+			if (document.hidden) {
+				if (slotTimer) clearInterval(slotTimer);
+				stopSlotMedia(activeSlotIndex);
+			} else if (!paused) {
+				startSlotMedia(activeSlotIndex);
+				startSlotRotation();
+			}
+		});
+		updateMotionButton();
 		startSlotMedia(activeSlotIndex);
 		startSlotRotation();
 	}

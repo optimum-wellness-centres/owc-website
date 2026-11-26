@@ -30,11 +30,11 @@ function owc_locations_page_parse_services( $raw ) {
 
 	foreach ( preg_split( '/\r\n|\r|\n/', trim( $raw ) ) as $line ) {
 		$line = trim( $line );
-		if ( '' === $line || false === strpos( $line, '|' ) ) {
+		if ( '' === $line ) {
 			continue;
 		}
-		list( $name, $url ) = array_map( 'trim', explode( '|', $line, 2 ) );
-		if ( $name && $url ) {
+		list( $name, $url ) = array_pad( array_map( 'trim', explode( '|', $line, 2 ) ), 2, '' );
+		if ( $name ) {
 			$services[] = array( 'name' => $name, 'url' => $url );
 		}
 	}
@@ -307,7 +307,8 @@ function owc_locations_directory_shortcode() {
 		if ( $services ) {
 			$rows = '';
 			foreach ( $services as $service ) {
-				$rows .= '<li><a href="' . esc_url( $service['url'] ) . '">' . esc_html( $service['name'] ) . '</a></li>';
+				$label = esc_html( $service['name'] );
+				$rows .= '<li>' . ( $service['url'] ? '<a href="' . esc_url( $service['url'] ) . '">' . $label . '</a>' : '<span>' . $label . '</span>' ) . '</li>';
 			}
 			$services_card = '<div class="owc-locations-card">'
 				. '<div class="owc-locations-card-head">' . owc_locations_page_icon( 'services' ) . '<h3 class="owc-locations-card-heading">Services Offered</h3></div>'

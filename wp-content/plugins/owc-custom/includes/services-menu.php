@@ -15,10 +15,10 @@ defined( 'ABSPATH' ) || exit;
  */
 function owc_services_menu_groups() {
 	return array(
-		'Core Care'              => array( 'chiropractic', 'physiotherapy', 'massage-therapy', 'kinesiology-calgary', 'psychological-support', 'naturopathic-medicine', 'traditional-chinese-medicine' ),
-		'Conditions & Programs'  => array( 'motor-vehicle-accident-whiplash-treatment', 'wcb-wsib', 'custom-orthotics', 'optimum-onsite', 'telehealth', 'neuropathy-treatment' ),
-		'Treatments'             => array( 'active-release-technique', 'stretch-therapy-calgary', 'graston-therapy', 'laser-therapy', 'shockwave-therapy', 'pelvic-floor-therapy', 'scoliosis-treatment' ),
-		'Acupuncture & Holistic' => array( 'acupuncture', 'cosmetic-acupuncture', 'fertility-acupuncture', 'traditional-chinese-medicine', 'iv-therapy', 'medical-cannabis' ),
+		'Core Care'              => array( 'chiropractic', 'physiotherapy', 'massage-therapy', 'traditional-chinese-medicine', 'psychological-support', 'naturopathic-medicine' ),
+		'Programs'  => array( 'motor-vehicle-accident-whiplash-treatment', 'wcb-wsib', 'optimum-onsite', 'telehealth', 'medical-cannabis', 'scoliosis-treatment' ),
+		'Treatments'             => array( 'active-release-technique', 'stretch-therapy-calgary', 'graston-therapy', 'laser-therapy', 'shockwave-therapy', 'neuropathy-treatment' ),
+		'Additional Care' => array( 'kinesiology-calgary', 'custom-orthotics', 'acupuncture', 'pelvic-floor-therapy' ),
 	);
 }
 
@@ -82,6 +82,10 @@ function owc_services_menu_regroup( $items, $args ) {
 		}
 	}
 
+	// Keep specialist acupuncture in the full Services listing rather
+	// than the primary navigation. Exclude them before the future-services catch-all.
+	unset( $children['cosmetic-acupuncture'], $children['fertility-acupuncture'], $children['iv-therapy'] );
+
 	$groups       = owc_services_menu_groups();
 	$ordered      = array();
 	$placed_items = array();
@@ -137,6 +141,16 @@ function owc_services_menu_regroup( $items, $args ) {
 		$left->classes[] = 'owc-col-' . $last;
 		$ordered[]       = $left;
 	}
+
+
+	// A deliberate final destination for care not featured in the short menu.
+	$all_services          = clone $heading;
+	$all_services->ID      = -400;
+	$all_services->db_id   = -400;
+	$all_services->title   = 'All services >';
+	$all_services->url     = get_permalink( 12 );
+	$all_services->classes = array( 'menu-item', 'owc-menu-all-services', 'owc-col-' . $last );
+	$ordered[]             = $all_services;
 
 	// Rebuild the list: everything else in its original place, the regrouped children where the
 	// first child used to be.
