@@ -279,7 +279,7 @@ function owc_service_banner_photos() {
 		// Original banners (uploads/2025/01, 1440x460) upscaled 2x with SeedVR2 on fal; same photo, sharper.
 		578  => array( 'service-heroes/motor-vehicle-accident-whiplash-treatment-stock.webp', '62% 60%' ),                 // MVA/Whiplash (pexels-karola-g-4506162).
 		627  => array( 'service-heroes/wcb-wsib-original-seedvr2.webp', 'center center' ),                                 // WCB/WSIB (services21.jpg).
-		595  => array( 'service-heroes/physiotherapy-stock.webp', '42% 20%' ),                                             // Physiotherapy (pexels-funkcines-terapijos-centras-927573878-20860594).
+		595  => array( 'service-heroes/physiotherapy-adobe-480827302.webp', '50% 30%' ),                                   // Physiotherapy (Adobe Stock 480827302; 9504px master -> 2400px, sharpened).
 		609  => array( 'service-heroes/scoliosis-treatment-stock.webp', '40% 30%' ),                                       // Scoliosis (pexels-shvetsa-4226207).
 		605  => array( 'service-heroes/psychological-support-stock.webp', '50% 15%' ),                                     // Psychological Support (pexels-silverkblack-23496454); crop keeps the "Psychology Test" clipboard out on desktop.
 		618  => array( 'service-heroes/telehealth-stock.webp', '50% 40%' ),                                                // Telehealth (pexels-karola-g-7195374).
