@@ -25,9 +25,18 @@ function owc_spec_hp_items( $items, $kind ) {
 	return array_values( array_filter( $items, static fn( $it ) => $kind === $it->raw( 'kind' ) ) );
 }
 
-/** Theme-relative media paths (videos/…, images/…) become full URLs. */
+/**
+ * Theme-relative media paths (videos/…, images/…) become full URLs, stamped with
+ * the file's modified time (?v=) so a replaced photo/video isn't served stale
+ * from Cloudflare's cache (it keeps static files for hours).
+ */
 function owc_spec_hp_media_url( $src ) {
-	return preg_match( '#^(https?:)?//#', $src ) ? $src : get_stylesheet_directory_uri() . '/' . ltrim( $src, '/' );
+	if ( preg_match( '#^(https?:)?//#', $src ) ) {
+		return $src;
+	}
+	$rel  = ltrim( $src, '/' );
+	$file = get_stylesheet_directory() . '/' . $rel;
+	return get_stylesheet_directory_uri() . '/' . $rel . ( is_file( $file ) ? '?v=' . filemtime( $file ) : '' );
 }
 
 add_filter(
