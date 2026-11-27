@@ -411,10 +411,10 @@ html.owc-sheet-open { overflow: hidden; }
 	font-size: 18px !important;
 }
 
-/* Vertical "Book Appointment" side tab + floating social column: replaced by the
-   floating book button; socials stay in the footer. */
-.icon-bar-tcul,
-.et-l--header .et_pb_social_media_follow { display: none !important; }
+/* Vertical "Book Appointment" side tab: replaced by the floating book button.
+   (The floating square social column on the right is shown again, as on the
+   original site - Divi header module, styled in the Theme Builder.) */
+.icon-bar-tcul { display: none !important; }
 
 /* 7. Old Divi content -------------------------------------------------------- */
 /* Maroon slabs become deep "night" bands with a soft brand glow (modern.js tags them). */
@@ -938,8 +938,12 @@ body .et-l--header .et_pb_section.et_pb_section_0_tb_header,
 body .et-l--header .et_pb_sticky_module {
 	background: rgba(255, 255, 255, .97) !important;
 	border-bottom-color: var(--owc-line);
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
+	/* No backdrop blur: on a 97%-opaque header it was invisible, and a
+	   backdrop-filter makes the header the containing block for position:fixed
+	   children - it pinned the floating social column to the header (off the top
+	   of the screen) instead of the window. */
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
 }
 @media (min-width: 981px) {
 	.et-l--header .et-menu > li > a { border-radius: 3px; }
