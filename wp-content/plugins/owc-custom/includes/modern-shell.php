@@ -280,3 +280,29 @@ function owc_modern_service_clinic_chips( $content ) {
 }
 add_filter( 'the_content', 'owc_modern_service_clinic_chips', 99 );
 
+/**
+ * Promo bar (Simple Banner): when it is rendered server-side (Simple Banner's
+ * "wp_body_open" option), turn its stacked lines into one line here, so the bar
+ * paints at its final height and doesn't shift the page. Same rule as the
+ * modern.js fallback: a <br> followed by more visible text becomes a "·"
+ * separator; a trailing <br> is dropped.
+ */
+function owc_banner_one_line( $html ) {
+	if ( ! is_string( $html ) || false === stripos( $html, '<br' ) ) {
+		return $html;
+	}
+	$parts = preg_split( '#<br\s*/?>#i', $html );
+	$out   = array_shift( $parts );
+	foreach ( $parts as $i => $part ) {
+		$rest = implode( '', array_slice( $parts, $i ) );
+		$text = trim( str_replace( array( "\xc2\xa0", '&nbsp;' ), ' ', wp_strip_all_tags( $rest ) ) );
+		$out .= ( '' !== $text ? '<span class="owc-banner-sep">·</span>' : '' ) . $part;
+	}
+	return $out;
+}
+add_filter(
+	'option_simple_banner_text',
+	static function ( $value ) {
+		return ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) ? $value : owc_banner_one_line( $value );
+	}
+);

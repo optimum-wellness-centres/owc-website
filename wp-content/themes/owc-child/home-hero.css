@@ -290,3 +290,20 @@
  object-fit:cover!important;object-position:center;aspect-ratio:auto!important;
  display:block;box-sizing:border-box;
 }
+
+/* Hidden media never paints: Chrome counts a video's first frame as an LCP
+   candidate even at opacity 0 (the idle-preloaded second video was replacing
+   the first poster as LCP). visibility flips only after the 1s fade-out, so the
+   crossfade itself is unchanged. */
+.owc-hero .owc-hero-media > .owc-hero-media-item { visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
+.owc-hero .owc-hero-media > .owc-hero-media-item.is-active { visibility: visible; transition: opacity 1s ease, visibility 0s; }
+/* First slide's still frame (the LCP image), under its video. Sized as a plain
+   16:9 box that overfills the hero (no object-fit), so Chrome measures it at
+   exactly the hero's area - the same as a video frame. With object-fit: cover it
+   measured a fraction of a pixel smaller, and a later (even hidden) video frame
+   then replaced it as the LCP seconds after load. */
+.owc-hero .owc-hero-media { container-type: size; will-change: transform; }
+.owc-hero .owc-hero-media > .owc-hero-lcp {
+	position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+	width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); max-width: none; object-fit: fill; display: block;
+}

@@ -24,6 +24,7 @@ require_once __DIR__ . '/includes/hours-sync.php';
 require_once __DIR__ . '/includes/home-hero.php';
 require_once __DIR__ . '/includes/home-intro.php';
 require_once __DIR__ . '/includes/google-rating.php';
+require_once __DIR__ . '/includes/page-speed.php';
 require_once __DIR__ . '/includes/home-blog.php';
 require_once __DIR__ . '/includes/homepage.php';
 require_once __DIR__ . '/includes/blogs-page.php';

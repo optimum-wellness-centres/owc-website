@@ -118,7 +118,14 @@ function owc_home_hero_html( $o = array() ) {
 			// data-poster; home-hero.js loads them shortly before they are needed, so a visitor doesn't
 			// download ~5MB of hidden videos while the first slide is still painting.
 			$is_first_video = ( 0 === $index && $is_active );
-			$media_html    .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_first_video ? 'auto' : 'none' ) . '" ' . ( $is_first_video ? 'poster="' . esc_url( $media['poster'] ) . '" fetchpriority="high"' : 'data-poster="' . esc_url( $media['poster'] ) . '"' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
+			// LCP: the very first frame is a real <img> under the video (the video has no
+			// poster), so Chrome measures it at the full hero size. With a poster, Chrome
+			// measured it a fraction of a pixel smaller than a video frame, so a later,
+			// hidden video's first frame "won" LCP seconds later.
+			if ( $is_first_video ) {
+				$media_html .= '<img class="owc-hero-lcp" src="' . esc_url( $media['poster'] ) . '" alt="" aria-hidden="true" fetchpriority="high" decoding="async">';
+			}
+			$media_html    .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_first_video ? 'auto' : 'none' ) . '" ' . ( $is_first_video ? 'data-lcp-poster="1"' : 'data-poster="' . esc_url( $media['poster'] ) . '"' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
 				. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
 				. '</video>';
 			} else {
