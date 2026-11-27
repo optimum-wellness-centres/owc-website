@@ -178,6 +178,7 @@ body a.et_pb_button,
 body .et_pb_promo_button,
 .et_pb_text_inner button,
 .gform_wrapper input[type="submit"],
+.gform_wrapper button[type="submit"], /* Gravity Forms 3 renders <button>, not <input> */
 .gform_wrapper .gform_button {
 	display: inline-flex;
 	align-items: center;
@@ -504,6 +505,14 @@ html.owc-sheet-open { overflow: hidden; }
 	border-color: var(--owc-brand) !important;
 	box-shadow: 0 0 0 4px rgba(81, 20, 57, .1) !important;
 	outline: none !important;
+}
+/* Gravity Forms 3's theme shrinks and greys placeholders; keep them in the
+   field's own font and colour (the footer rule below still sets its own colour). */
+.gform_wrapper :is(input, textarea)::placeholder {
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	color: inherit !important;
+	opacity: 1;
 }
 
 /* 8. Footer -------------------------------------------------------------------- */
