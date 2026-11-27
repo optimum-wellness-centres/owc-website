@@ -944,6 +944,7 @@ body .et-l--header .et_pb_sticky_module {
 	   of the screen) instead of the window. */
 	backdrop-filter: none;
 	-webkit-backdrop-filter: none;
+	will-change: opacity; /* keeps the header on its own layer, as the blur did (same text rendering), without capturing fixed children */
 }
 @media (min-width: 981px) {
 	.et-l--header .et-menu > li > a { border-radius: 3px; }
