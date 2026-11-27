@@ -57,7 +57,7 @@ add_filter(
 				'rotate_prefix' => owc_f( 'text', 'Wide: headline start', array( 'description' => 'E.g. "Personalized treatment for". Used with the rotating words below.' ) ),
 				'rotate_words'  => owc_f( 'textarea', 'Wide: rotating words', array( 'description' => 'Comma-separated. When filled (and Layout is "wide"), slide 1\'s headline becomes the headline start + a rotating word. Other slides keep their own headings.' ) ),
 				'hero_text'     => owc_f( 'textarea', 'Wide: slide 1 text under the headline' ),
-				'top_line'      => owc_f( 'config', 'Top line', array( 'description' => '"rating" = show the Google rating (4.9 ★★★★★ 4,000+ patient reviews) instead of the eyebrow text.' ) ),
+				'top_line'      => owc_f( 'config', 'Top line', array( 'description' => '"rating" = show the Google rating (4.9 ★★★★★ 4,000+ patient reviews) instead of the eyebrow text; "none" = show nothing.' ) ),
 			),
 			'render'      => static function ( $v, $items ) {
 				$slots = array();

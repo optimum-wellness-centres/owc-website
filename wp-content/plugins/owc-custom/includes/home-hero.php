@@ -54,7 +54,7 @@ function owc_home_hero_html( $o = array() ) {
 			'rotate_words'  => array(),
 			'hero_text'     => '',
 			// Top-left line: '' = the eyebrow text; 'rating' = the combined
-			// Google rating (same figures as the homepage panels).
+			// Google rating (same figures as the homepage panels); 'none' = nothing.
 			'top_line'      => '',
 		),
 		array_filter( (array) $o, static fn( $x ) => '' !== $x && array() !== $x )
@@ -168,6 +168,9 @@ add_shortcode( 'owc_home_hero', 'owc_home_hero_shortcode' );
 
 /** The small line in the hero's top-left corner: eyebrow text, or the Google rating. */
 function owc_home_hero_top_line( $o ) {
+	if ( 'none' === trim( (string) $o['top_line'] ) ) {
+		return '';
+	}
 	if ( 'rating' === trim( (string) $o['top_line'] ) && function_exists( 'owc_google_rating_text' ) ) {
 		$t = owc_google_rating_text();
 		return '<p class="owc-hero-location owc-hero-location--rating">'
