@@ -696,3 +696,17 @@ body.home #main-content { background: var(--owc-paper); }
 @media (prefers-reduced-motion: reduce) {
 	.owc-hero .owc-hero-rot-word { transition: none; }
 }
+
+/* Hero top line as the Google rating (hero block "Top line" = rating). Prefixed with
+   .owc-hero-location--rating to beat the ".owc-hero-location span" rules above. */
+.owc-hero .owc-hero-location--rating span.owc-hero-rating { display: inline-flex; align-items: center; gap: 10px; margin: 0; opacity: 1; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .3); }
+.owc-hero .owc-hero-location--rating span.owc-hero-rating > span { display: inline; margin: 0; opacity: 1; }
+.owc-hero .owc-hero-location--rating span.owc-hero-rating-score { font: 600 22px/1 var(--owc-font-body); letter-spacing: -.02em; }
+.owc-hero .owc-hero-location--rating span.owc-hero-rating-stars { color: #f0b429; font-size: 15px; letter-spacing: 1px; line-height: 1; }
+.owc-hero .owc-hero-location--rating span.owc-hero-rating-count { font: 500 13px/1.3 var(--owc-font-body); opacity: .92; }
+@media (max-width: 767px) {
+	.owc-hero .owc-hero-location--rating span.owc-hero-rating { gap: 8px; }
+	.owc-hero .owc-hero-location--rating span.owc-hero-rating-score { font-size: 19px; }
+	.owc-hero .owc-hero-location--rating span.owc-hero-rating-stars { font-size: 13px; }
+	.owc-hero .owc-hero-location--rating span.owc-hero-rating-count { font-size: 12px; }
+}
