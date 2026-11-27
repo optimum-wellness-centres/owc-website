@@ -44,6 +44,10 @@ add_filter(
 				'btn1_url'   => owc_f( 'url', 'Main button URL', array( 'description' => 'Opens the clinic picker; this URL is the fallback.' ) ),
 				'btn2_label' => owc_f( 'text', 'Second button text' ),
 				'btn2_url'   => owc_f( 'url', 'Second button URL' ),
+				'layout'        => owc_f( 'config', 'Layout', array( 'description' => '"wide" = video/photo across the full width behind the text. Blank = text panel left, media right.' ) ),
+				'rotate_prefix' => owc_f( 'text', 'Wide: headline start', array( 'description' => 'E.g. "Personalized treatment for". Used with the rotating words below.' ) ),
+				'rotate_words'  => owc_f( 'textarea', 'Wide: rotating words', array( 'description' => 'Comma-separated. When filled (and Layout is "wide"), every slide shares this one headline and the slides only change the video/photo.' ) ),
+				'hero_text'     => owc_f( 'textarea', 'Wide: text under the headline' ),
 			),
 			'render'      => static function ( $v, $items ) {
 				$slots = array();
@@ -80,6 +84,10 @@ add_filter(
 						'btn1_url'   => $v->raw( 'btn1_url' ),
 						'btn2_label' => $v->raw( 'btn2_label' ),
 						'btn2_url'   => $v->raw( 'btn2_url' ),
+						'layout'        => trim( $v->raw( 'layout' ) ),
+						'rotate_prefix' => $v->raw( 'rotate_prefix' ),
+						'rotate_words'  => array_filter( array_map( static fn( $w ) => trim( wp_specialchars_decode( $w, ENT_QUOTES ) ), explode( ',', $v->raw( 'rotate_words' ) ) ) ),
+						'hero_text'     => wp_specialchars_decode( $v->raw( 'hero_text' ), ENT_QUOTES ),
 						'slots'      => $slots,
 					)
 				);

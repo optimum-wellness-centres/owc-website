@@ -44,9 +44,20 @@ function owc_home_hero_html( $o = array() ) {
 			'btn1_url'   => 'https://booking.example.org/',
 			'btn2_label' => 'Find a clinic',
 			'btn2_url'   => '/locations/',
+			// Layout: '' / 'split' = text panel left, media right (default);
+			// 'wide' = media full-bleed behind the text (suits the 16:9 footage).
+			'layout'        => 'split',
+			// Wide layout only: one headline for every slide, ending in a
+			// rotating word ("Personalized treatment for [back pain]"). When
+			// words are given, the slides only swap media.
+			'rotate_prefix' => '',
+			'rotate_words'  => array(),
+			'hero_text'     => '',
 		),
 		array_filter( (array) $o, static fn( $x ) => '' !== $x && array() !== $x )
 	);
+	$wide   = 'wide' === $o['layout'];
+	$shared = $wide && ! empty( $o['rotate_words'] );
 	$button_row = '<div class="owc-hero-buttons">'
 		. '<a href="' . esc_url( $o['btn1_url'] ) . '" class="owc-hero-button owc-hero-button--primary" data-owc-book-open aria-haspopup="dialog">' . wp_kses_post( $o['btn1_label'] ) . '</a>'
 		. '<a href="' . esc_url( $o['btn2_url'] ) . '" class="owc-hero-button owc-hero-button--secondary">' . wp_kses_post( $o['btn2_label'] ) . '<svg class="owc-hero-link-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
@@ -100,20 +111,45 @@ function owc_home_hero_html( $o = array() ) {
 		$slots_html .= '<div class="owc-hero-slot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot="' . esc_attr( $index ) . '"' . $mobile_attr . '>'
 			. '<div class="owc-hero-media">' . $media_html . '</div>'
 			. '<div class="owc-hero-overlay"></div>'
-			. '<div class="owc-hero-content"><div class="owc-hero-inner">'
+			. ( $shared ? '' : '<div class="owc-hero-content"><div class="owc-hero-inner">'
 			. '<' . ( 0 === $index ? 'h1' : 'h2' ) . ' class="owc-hero-heading">' . ( isset( $slot['heading_html'] ) ? wp_kses_post( $slot['heading_html'] ) : esc_html( $slot['heading'] ) ) . '</' . ( 0 === $index ? 'h1' : 'h2' ) . '>'
 			. '<p class="owc-hero-description">' . nl2br( esc_html( $slot['description'] ) ) . '</p>'
 			. ( isset( $slot['buttons'] ) ? $slot['buttons'] : $button_row )
-			. '</div></div>'
+			. '</div></div>' )
 			. '</div>';
 
 		$dots_html .= '<button type="button" class="owc-hero-dot' . ( 0 === $index ? ' is-active' : '' ) . '" data-slot-target="' . esc_attr( $index ) . '" aria-label="Show slide ' . esc_attr( $index + 1 ) . '"></button>';
 	}
 
-	return '<div class="owc-hero" data-slot-interval="16000" data-media-interval="8000">'
+	$shared_html = '';
+	if ( $shared ) {
+		$words = array_values( array_filter( array_map( 'trim', (array) $o['rotate_words'] ) ) );
+		$sizer = '';
+		foreach ( $words as $w ) {
+			$sizer = mb_strlen( $w ) > mb_strlen( $sizer ) ? $w : $sizer;
+		}
+		$list = '';
+		foreach ( $words as $i => $w ) {
+			$list .= '<span class="owc-hero-rot-word' . ( 0 === $i ? ' is-active' : '' ) . '">' . esc_html( $w ) . '</span>';
+		}
+		$shared_html = '<div class="owc-hero-content owc-hero-content--shared"><div class="owc-hero-inner">'
+			. '<h1 class="owc-hero-heading owc-hero-heading--rotate">'
+			. '<span class="owc-hero-rot-prefix">' . wp_kses_post( $o['rotate_prefix'] ) . '</span> '
+			. '<span class="owc-hero-rot" data-owc-hero-words aria-hidden="true">'
+			. '<span class="owc-hero-rot-sizer">' . esc_html( $sizer ) . '</span>' . $list . '</span>'
+			// Screen readers and search engines get the whole list once, not a moving word.
+			. '<span class="screen-reader-text">' . esc_html( implode( ', ', $words ) ) . '</span>'
+			. '</h1>'
+			. ( '' !== $o['hero_text'] ? '<p class="owc-hero-description">' . nl2br( esc_html( $o['hero_text'] ) ) . '</p>' : '' )
+			. $button_row
+			. '</div></div>';
+	}
+
+	return '<div class="owc-hero' . ( $wide ? ' owc-hero--wide' : '' ) . ( $shared ? ' owc-hero--shared' : '' ) . '" data-slot-interval="16000" data-media-interval="8000">'
 		// Homepage brand label.
 		. '<p class="owc-hero-location"><strong class="owc-hero-eyebrow">' . wp_kses_post( $o['eyebrow'] ) . '</strong></p>'
 		. $slots_html
+		. $shared_html
 		. '<div class="owc-hero-dots">' . $dots_html . '</div>'
 		// Prev/next arrows (inline SVG chevrons - a text arrow can render as an emoji on phones).
 		. '<button type="button" class="owc-hero-arrow owc-hero-arrow--prev" data-hero-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'

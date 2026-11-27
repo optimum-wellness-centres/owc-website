@@ -636,3 +636,63 @@ body.home #main-content { background: var(--owc-paper); }
 @media (min-width: 768px) and (max-width: 980px) {
 	.owc-homepage .owc-hero .owc-hero-content { padding-top: 160px; }
 }
+
+/* ==========================================================================
+   Hero: "wide" layout (Divi hero block, Layout = "wide"). The footage is
+   16:9, so it runs full-bleed behind the text instead of being cropped into
+   the right half. Overrides the split rules above at every breakpoint by
+   specificity (.owc-hero.owc-hero--wide), so no media query order games.
+   ========================================================================== */
+.owc-homepage .owc-hero.owc-hero--wide { --owc-hero-gutter: max(6%, calc((100% - 1267px) / 2)); background: #1a1a1a; height: min(760px, 84vh); min-height: 600px; max-height: 780px; }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-media { inset: 0; left: 0; top: 0; }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-overlay {
+	display: block;
+	background:
+		linear-gradient(90deg, rgba(24, 10, 20, .8) 0%, rgba(24, 10, 20, .55) 38%, rgba(24, 10, 20, .12) 72%, rgba(24, 10, 20, 0) 100%),
+		linear-gradient(0deg, rgba(24, 10, 20, .55) 0%, rgba(24, 10, 20, 0) 26%);
+}
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-content {
+	position: absolute; inset: 0; z-index: 2; height: auto; width: 100% !important; max-width: none; margin: 0;
+	padding: 96px var(--owc-hero-gutter) 112px !important; justify-content: center;
+}
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-inner { width: auto; max-width: 760px; margin-inline: 0; }
+#main-content .owc-homepage .owc-hero.owc-hero--wide .owc-hero-heading {
+	font-family: var(--owc-font-display); font-weight: 500 !important; color: #fff;
+	font-size: clamp(46px, 4.9vw, 74px) !important; line-height: 1.04 !important; letter-spacing: -.04em;
+	max-width: 13ch; margin: 0 0 28px; text-shadow: 0 2px 24px rgba(0, 0, 0, .25);
+}
+#main-content .owc-homepage .owc-hero.owc-hero--wide .owc-hero-heading--rotate { max-width: none; }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-description { color: #f1e8ee; font-size: 16px; line-height: 1.7; max-width: 46ch; margin: 0 0 32px; text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-location { top: 30px; left: var(--owc-hero-gutter) !important; max-width: none; }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-dots { left: var(--owc-hero-gutter) !important; right: auto !important; top: auto; bottom: 26px; }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-arrow { top: auto; bottom: 26px; margin: 0; width: 44px; height: 44px; border-color: rgba(255, 255, 255, .45); background: rgba(24, 10, 20, .25); }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-arrow--prev { left: auto; right: calc(var(--owc-hero-gutter) + 54px); }
+.owc-homepage .owc-hero.owc-hero--wide .owc-hero-arrow--next { left: auto; right: var(--owc-hero-gutter); }
+
+/* Rotating word: the prefix on one line, the word on the next, sliding up
+   (same quick vertical swap as the old intro line). */
+.owc-hero .owc-hero-rot-prefix { display: block; }
+.owc-hero .owc-hero-rot { position: relative; display: block; height: 1.12em; overflow: hidden; color: #f3c6de; font-style: italic; }
+.owc-hero .owc-hero-rot-sizer { visibility: hidden; white-space: nowrap; }
+.owc-hero .owc-hero-rot-word { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; transform: translateY(70%); transition: transform .225s cubic-bezier(.65, 0, .35, 1), opacity .225s ease; }
+.owc-hero .owc-hero-rot-word.is-active { opacity: 1; transform: translateY(0); }
+.owc-hero .owc-hero-rot-word.is-leaving { opacity: 0; transform: translateY(-70%); }
+.owc-hero .owc-hero-rot-word.no-anim { transition: none; }
+.owc-hero .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 767px) {
+	.owc-homepage .owc-hero.owc-hero--wide { --owc-hero-gutter: 7%; height: 640px; min-height: 0; max-height: none; }
+	.owc-homepage .owc-hero.owc-hero--wide .owc-hero-overlay {
+		background: linear-gradient(0deg, rgba(24, 10, 20, .85) 0%, rgba(24, 10, 20, .55) 55%, rgba(24, 10, 20, .3) 100%);
+	}
+	.owc-homepage .owc-hero.owc-hero--wide .owc-hero-content { justify-content: flex-end; padding: 72px var(--owc-hero-gutter) 92px !important; }
+	#main-content .owc-homepage .owc-hero.owc-hero--wide .owc-hero-heading { font-size: clamp(34px, 9vw, 44px) !important; margin-bottom: 18px; }
+	.owc-homepage .owc-hero.owc-hero--wide .owc-hero-rot { font-size: .82em; }
+	.owc-homepage .owc-hero.owc-hero--wide .owc-hero-description { font-size: 14px; margin-bottom: 22px; }
+	.owc-homepage .owc-hero.owc-hero--wide .owc-hero-location { top: 20px; }
+	.owc-homepage .owc-hero.owc-hero--wide .owc-hero-dots { bottom: 14px; }
+	.owc-homepage .owc-hero.owc-hero--wide .owc-hero-arrow { bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.owc-hero .owc-hero-rot-word { transition: none; }
+}

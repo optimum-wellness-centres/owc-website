@@ -329,6 +329,38 @@
 		startSlotRotation();
 	}
 
+	// Wide layout: rotating word in the shared headline (quick vertical swap,
+	// like the old intro line). Reduced motion: the first word just stays.
+	function initWords(hero) {
+		var box = hero.querySelector('[data-owc-hero-words]');
+		if (!box) return;
+		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		var words = Array.prototype.slice.call(box.querySelectorAll('.owc-hero-rot-word'));
+		if (words.length < 2) return;
+		var i = 0;
+		var timer = null;
+		function next() {
+			var cur = words[i];
+			i = (i + 1) % words.length;
+			var nxt = words[i];
+			nxt.classList.add('no-anim');
+			nxt.classList.remove('is-leaving');
+			void nxt.offsetWidth; // park it below without animating
+			nxt.classList.remove('no-anim');
+			cur.classList.remove('is-active');
+			cur.classList.add('is-leaving');
+			nxt.classList.add('is-active');
+		}
+		function start() { if (!timer) timer = setInterval(next, 975); }
+		function stop() { clearInterval(timer); timer = null; }
+		document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+		start();
+	}
+
+	document.addEventListener('DOMContentLoaded', function () {
+		Array.prototype.slice.call(document.querySelectorAll('.owc-hero')).forEach(initWords);
+	});
+
 	document.addEventListener('DOMContentLoaded', function () {
 		Array.prototype.slice.call(document.querySelectorAll('.owc-hero')).forEach(initHero);
 	});
