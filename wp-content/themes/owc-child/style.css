@@ -1396,11 +1396,23 @@ html:has(body.page-id-46) {
 		border-left-color: var(--owc-brand, #511439) !important;
 	}
 
-	/* Services (and the other grid menus): the plugin's rows x columns flattened into one
-	   two-column list, so items flow top-to-bottom with no gaps between rows */
+	/* Grid menus (Services, Call Us, About Us): the plugin's rows x columns flattened into
+	   one list. Long lists (a column with 4+ links) become a two-column grid; short ones
+	   (About Us) stay a single column. Grid, not CSS multi-column: rows stay aligned
+	   (no uneven gaps) and it behaves the same in iOS Safari. */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu {
+		overflow-x: hidden !important;
+	}
 	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-megamenu > ul.mega-sub-menu {
-		columns: 2;
-		column-gap: 18px;
+		width: auto !important;
+		columns: auto !important;
+	}
+	/* layout only while open (.mega-toggle-on), so the plugin can still collapse it */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-megamenu.mega-toggle-on:has(li.mega-menu-item + li.mega-menu-item + li.mega-menu-item + li.mega-menu-item) > ul.mega-sub-menu {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 16px;
+		align-items: start;
 	}
 	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-row,
 	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-row > ul.mega-sub-menu,
@@ -1409,7 +1421,14 @@ html:has(body.page-id-46) {
 		display: contents !important;
 	}
 	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-column li.mega-menu-item {
-		break-inside: avoid;
+		min-width: 0;
+		display: flex !important; /* link fills its grid row, so the left rule stays continuous */
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-column li.mega-menu-item > a.mega-menu-link {
+		flex: 1 1 auto;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-megamenu.mega-toggle-on:has(li.mega-menu-item + li.mega-menu-item + li.mega-menu-item + li.mega-menu-item) > ul.mega-sub-menu {
+		align-items: stretch;
 	}
 
 	/* Call Us: clinic name as a small label, number underneath */
@@ -1435,6 +1454,13 @@ html:has(body.page-id-46) {
 		margin-right: 4px;
 	}
 
+	/* very narrow phones: clinic numbers get the full width */
+	@media (max-width: 370px) {
+		body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-megamenu.mega-toggle-on:has(a[href^="tel:"]) > ul.mega-sub-menu {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
 	/* The floating Call / Book bar steps aside while the menu is open (the menu has
 	   both), so it no longer covers the bottom of the panel. */
 	body:has(#mega-menu-wrap-primary-menu .mega-menu-toggle.mega-menu-open) .owc-mobile-bar {
@@ -1458,4 +1484,15 @@ html:has(body.page-id-46) {
 		font-weight: 600 !important;
 		font-size: 16px !important;
 	}
+}
+
+/* Small phones: nothing may run past the screen edge (each of these let the page
+   scroll sideways). */
+.owc-location-services-list > li { min-width: 0; max-width: 100%; }
+.owc-location-services-list > li > a { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 340px) {
+	.et-l--footer .et-menu a, .et-l--footer .et_pb_menu a { white-space: normal !important; }
+}
+@media (max-width: 360px) {
+	.owc-homepage .owc-care-trust .owc-care-intro__stats dd { font-size: 23px !important; }
 }

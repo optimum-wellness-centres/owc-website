@@ -506,6 +506,10 @@ html.owc-sheet-open { overflow: hidden; }
 	box-shadow: 0 0 0 4px rgba(81, 20, 57, .1) !important;
 	outline: none !important;
 }
+/* Consent text contains long URLs (privacy policy / terms) that couldn't wrap, so on
+   phones the line ran ~25px past the form and the whole page scrolled sideways. */
+.gform_wrapper .ginput_container_consent { min-width: 0; max-width: 100%; }
+.gform_wrapper .gfield_consent_label { min-width: 0; overflow-wrap: anywhere; }
 /* Gravity Forms 3's theme shrinks and greys placeholders; keep them in the
    field's own font and colour (the footer rule below still sets its own colour). */
 .gform_wrapper :is(input, textarea)::placeholder {
