@@ -97,6 +97,9 @@ function owc_modern_render_booking_sheet() {
 			Call
 		</a>
 		<button type="button" class="owc-mobile-bar__book" data-owc-book-open aria-haspopup="dialog">Book a visit</button>
+		<button type="button" class="owc-mobile-bar__tuck" data-owc-bar-tuck aria-expanded="true" aria-label="Hide quick actions">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+		</button>
 	</nav>
 
 	<dialog class="owc-book-sheet" id="owc-book-sheet" aria-labelledby="owc-book-sheet-title">

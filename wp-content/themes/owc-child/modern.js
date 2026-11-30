@@ -20,6 +20,35 @@
 	window.addEventListener('scroll', onScroll, { passive: true });
 	onScroll();
 
+	/* Phone quick bar (Call / Book a visit): the handle tucks it down to a visible
+	   strip; tapping the handle or the strip brings it back. Remembered per browser. */
+	var bar = document.querySelector('.owc-mobile-bar');
+	var tuck = bar && bar.querySelector('[data-owc-bar-tuck]');
+	if (bar && tuck) {
+		var setTucked = function (on, save) {
+			body.classList.toggle('owc-bar-tucked', on);
+			tuck.setAttribute('aria-expanded', on ? 'false' : 'true');
+			tuck.setAttribute('aria-label', on ? 'Show quick actions' : 'Hide quick actions');
+			if (save) { try { localStorage.setItem('owcBarTucked', on ? '1' : '0'); } catch (e) {} }
+		};
+		var saved = null;
+		try { saved = localStorage.getItem('owcBarTucked'); } catch (e) {}
+		setTucked(saved === '1', false);
+		tuck.addEventListener('click', function (e) {
+			e.stopPropagation();
+			var tucked = body.classList.contains('owc-bar-tucked') || body.classList.contains('owc-scroll-down');
+			if (tucked) { body.classList.remove('owc-scroll-down'); setTucked(false, true); } else { setTucked(true, true); }
+		});
+		bar.addEventListener('click', function (e) {
+			if (tuck.contains(e.target)) return; // the handle has its own toggle
+			if (body.classList.contains('owc-bar-tucked') || body.classList.contains('owc-scroll-down')) {
+				e.preventDefault();
+				body.classList.remove('owc-scroll-down');
+				setTucked(false, true);
+			}
+		}, true);
+	}
+
 	/* Maroon Divi slabs -> deep night bands. Detected by computed colour so it
 	   works on every page without per-page CSS. */
 	function isMaroon(rgb) {

@@ -273,7 +273,29 @@ body.owc-at-top .owc-book-fab { opacity: 0; pointer-events: none; transform: tra
 		box-shadow: 0 16px 40px -12px rgba(26, 12, 21, .55);
 		transition: transform .3s var(--owc-ease);
 	}
-	body.owc-scroll-down .owc-mobile-bar { transform: translateY(140%); }
+	/* Tucked (handle tapped, or while scrolling down): slides down but a strip of
+	   the bar + its handle stay visible; tap either to bring it back. */
+	body.owc-scroll-down .owc-mobile-bar,
+	body.owc-bar-tucked .owc-mobile-bar { transform: translateY(calc(100% + 12px + env(safe-area-inset-bottom) - 10px)); }
+	body.owc-bar-tucked .owc-mobile-bar > a,
+	body.owc-bar-tucked .owc-mobile-bar > button:not(.owc-mobile-bar__tuck) { pointer-events: none; }
+	body.owc-bar-tucked .owc-mobile-bar { cursor: pointer; }
+	.owc-mobile-bar .owc-mobile-bar__tuck {
+		position: absolute; left: 50%; bottom: 100%;
+		width: 56px; height: 22px; padding: 0; margin: 0 0 0 -28px;
+		display: flex; align-items: center; justify-content: center;
+		border-radius: 10px 10px 0 0; border: 0;
+		background: rgba(26, 12, 21, .92); color: rgba(255, 255, 255, .85);
+		-webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+		cursor: pointer;
+	}
+	.owc-mobile-bar .owc-mobile-bar__tuck::before { content: ""; position: absolute; inset: -12px -10px -4px; } /* bigger tap target */
+	.owc-mobile-bar .owc-mobile-bar__tuck svg { width: 18px; height: 18px; transition: transform .3s var(--owc-ease); }
+	body.owc-bar-tucked .owc-mobile-bar__tuck svg,
+	body.owc-scroll-down .owc-mobile-bar__tuck svg { transform: rotate(180deg); }
+	.owc-mobile-bar .owc-mobile-bar__tuck:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+	/* Booking sheet footer: "All Locations" centred on its own line */
+	.owc-book-sheet__foot { justify-content: center; }
 	.owc-mobile-bar a, .owc-mobile-bar button {
 		display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 		height: 48px; padding: 0 20px;
