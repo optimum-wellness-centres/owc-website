@@ -123,7 +123,7 @@ function owc_home_hero_html( $o = array() ) {
 			// measured it a fraction of a pixel smaller than a video frame, so a later,
 			// hidden video's first frame "won" LCP seconds later.
 			if ( $is_first_video ) {
-				$media_html .= '<img class="owc-hero-lcp" src="' . esc_url( $media['poster'] ) . '" alt="" aria-hidden="true" fetchpriority="high" decoding="async">';
+				$media_html .= owc_home_hero_lcp_img( $media['poster'] );
 			}
 			$media_html    .= '<video class="owc-hero-media-item' . ( $is_active ? ' is-active' : '' ) . '" muted loop playsinline preload="' . ( $is_first_video ? 'auto' : 'none' ) . '" ' . ( $is_first_video ? 'data-lcp-poster="1"' : 'data-poster="' . esc_url( $media['poster'] ) . '"' ) . ' aria-label="' . esc_attr( $media['alt'] ) . '">'
 				. '<source src="' . esc_url( $media['src'] ) . '" type="video/mp4">'
@@ -281,4 +281,35 @@ function owc_home_hero_default_slots( $videos = null, $photos = null ) {
 			'mobile_order' => 3, // phones: before the couples photos.
 		),
 	);
+}
+
+/**
+ * The first slide's still frame (LCP image). If WebP copies exist next to the
+ * poster (<name>-1280.webp / <name>-1920.webp), serve them responsively: phones
+ * get the 1280px one (~24KB instead of the ~80KB JPEG).
+ */
+function owc_home_hero_lcp_img( $poster_url ) {
+	$attrs = ' alt="" aria-hidden="true" fetchpriority="high" decoding="async">';
+	$base  = get_stylesheet_directory_uri() . '/';
+	$path  = strtok( $poster_url, '?' );
+	if ( 0 === strpos( $path, $base ) ) {
+		$rel     = substr( $path, strlen( $base ) );
+		$dir     = get_stylesheet_directory() . '/';
+		$stem    = preg_replace( '/\.(jpe?g|png|webp)$/i', '', $rel );
+		$sources = array();
+		foreach ( array( 1280, 1920 ) as $w ) {
+			$file = $stem . '-' . $w . '.webp';
+			if ( is_file( $dir . $file ) ) {
+				$sources[ $w ] = $base . $file . '?v=' . filemtime( $dir . $file );
+			}
+		}
+		if ( isset( $sources[1920] ) ) {
+			$srcset = array();
+			foreach ( $sources as $w => $u ) {
+				$srcset[] = esc_url( $u ) . ' ' . $w . 'w';
+			}
+			return '<img class="owc-hero-lcp" src="' . esc_url( $sources[1920] ) . '" srcset="' . implode( ', ', $srcset ) . '" sizes="(max-width: 767px) 640px, 100vw"' . $attrs;
+		}
+	}
+	return '<img class="owc-hero-lcp" src="' . esc_url( $poster_url ) . '"' . $attrs;
 }

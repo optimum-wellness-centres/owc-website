@@ -469,12 +469,10 @@ add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_home_hero_assets' );
  * touching them. Fonts: Fraunces (headlines) + Inter (text).
  */
 function owc_child_enqueue_modern() {
-	wp_enqueue_style(
-		'owc-fonts',
-		'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..650,0..100,0..1&family=Inter:wght@400..700&display=swap',
-		array(),
-		null
-	);
+	// Self-hosted copies of the Google Fonts files (fonts/google/, same files and
+	// unicode-ranges as fonts.googleapis.com): no extra connections before first paint.
+	$fonts = get_stylesheet_directory() . '/fonts/google/fonts.css';
+	wp_enqueue_style( 'owc-fonts', get_stylesheet_directory_uri() . '/fonts/google/fonts.css', array(), filemtime( $fonts ) );
 	$css = get_stylesheet_directory() . '/modern.css';
 	$js  = get_stylesheet_directory() . '/modern.js';
 	wp_enqueue_style( 'owc-modern', get_stylesheet_directory_uri() . '/modern.css', array( 'owc-child-style' ), filemtime( $css ) );
@@ -482,17 +480,11 @@ function owc_child_enqueue_modern() {
 }
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_modern', 999 );
 
-/**
- * Preconnect to Google Fonts so the new type doesn't flash in late.
+/*
+ * No font preloads: on a slow phone connection a preloaded 118KB Fraunces file
+ * competed with the render-blocking CSS and delayed the first paint. The fonts
+ * use font-display: swap, so text paints at once in the fallback font.
  */
-function owc_child_font_preconnect( $urls, $relation ) {
-	if ( 'preconnect' === $relation ) {
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
-		$urls[] = 'https://fonts.googleapis.com';
-	}
-	return $urls;
-}
-add_filter( 'wp_resource_hints', 'owc_child_font_preconnect', 10, 2 );
 
 
 function owc_child_enqueue_homepage_refresh() {
