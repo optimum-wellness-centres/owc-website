@@ -1280,3 +1280,182 @@ html:has(body.page-id-46) {
 		overscroll-behavior: contain;
 	}
 }
+
+/* ==========================================================================
+   Phone menu panel (Max Mega Menu, <= 767px) in the site's own style: white
+   sheet, Inter type, hairline dividers, thin rotating chevrons, Services in two
+   columns, Call Us as clinic label + number, Book Online as the brand button.
+   Was the plugin's stock theme: dark grey slab, bold Arial, tiny triangles.
+   ========================================================================== */
+@media (max-width: 767px) {
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu {
+		background: var(--owc-surface, #fff) !important;
+		padding: 4px 22px 28px !important;
+		border-top: 1px solid var(--owc-line, #e3dfe7);
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item {
+		border-bottom: 1px solid var(--owc-line, #e3dfe7) !important;
+		margin: 0 !important;
+		background: transparent !important;
+	}
+
+	/* top-level links */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item > a.mega-menu-link {
+		display: flex !important;
+		align-items: center;
+		justify-content: flex-start;
+		height: auto !important;
+		min-height: 56px;
+		padding: 14px 0 !important;
+		background: transparent !important;
+		color: var(--owc-ink, #1d1319) !important;
+		font: 500 17px/1.3 var(--owc-font-body) !important;
+		letter-spacing: -0.01em !important;
+		text-transform: none !important;
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item.mega-current-menu-item > a.mega-menu-link,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item.mega-current-menu-ancestor > a.mega-menu-link,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item.mega-toggle-on > a.mega-menu-link {
+		color: var(--owc-brand, #511439) !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item > a.mega-menu-link i {
+		color: var(--owc-brand, #511439);
+		margin-right: 8px;
+		font-size: 15px;
+	}
+
+	/* chevron instead of the Dashicons triangle */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item > a.mega-menu-link > span.mega-indicator {
+		position: relative !important;
+		display: inline-flex !important;
+		align-items: center;
+		justify-content: center;
+		width: 32px !important;
+		height: 32px !important;
+		margin: -4px -6px -4px auto !important; /* pushed to the right edge */
+		border-radius: 50%;
+		background: var(--owc-surface-2, #f0edf5);
+		float: none !important;
+		left: auto !important;
+		right: auto !important;
+		top: auto !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item > a.mega-menu-link > span.mega-indicator::after {
+		content: "" !important;
+		font-family: inherit !important;
+		display: block;
+		width: 7px;
+		height: 7px;
+		margin: -3px 0 0;
+		border-right: 1.75px solid currentColor;
+		border-bottom: 1.75px solid currentColor;
+		transform: rotate(45deg);
+		transition: transform .25s var(--owc-ease, ease), margin .25s var(--owc-ease, ease);
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item.mega-toggle-on > a.mega-menu-link > span.mega-indicator::after {
+		transform: rotate(-135deg);
+		margin: 3px 0 0;
+	}
+
+	/* submenus: plain list, inset under a hairline, no plugin fills */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item > ul.mega-sub-menu {
+		background: transparent !important;
+		padding: 0 0 16px !important;
+		margin: 0 !important;
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu li.mega-menu-row,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu li.mega-menu-column,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu li.mega-menu-item {
+		width: 100% !important;
+		padding: 0 !important;
+		margin: 0 !important;
+		background: transparent !important;
+		border: 0 !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu a.mega-menu-link {
+		display: block !important;
+		padding: 9px 0 9px 14px !important;
+		border-left: 2px solid var(--owc-line, #e3dfe7) !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		color: var(--owc-ink-2, #4b4047) !important;
+		font: 400 15px/1.4 var(--owc-font-body) !important;
+		letter-spacing: 0 !important;
+		text-transform: none !important;
+		white-space: normal !important;
+		transition: color .2s, border-color .2s;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu a.mega-menu-link:hover,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu a.mega-menu-link:focus-visible,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu li.mega-current-menu-item > a.mega-menu-link {
+		color: var(--owc-brand, #511439) !important;
+		border-left-color: var(--owc-brand, #511439) !important;
+	}
+
+	/* Services (and the other grid menus): the plugin's rows x columns flattened into one
+	   two-column list, so items flow top-to-bottom with no gaps between rows */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-megamenu > ul.mega-sub-menu {
+		columns: 2;
+		column-gap: 18px;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-row,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-row > ul.mega-sub-menu,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-column,
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-column > ul.mega-sub-menu {
+		display: contents !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu li.mega-menu-megamenu li.mega-menu-column li.mega-menu-item {
+		break-inside: avoid;
+	}
+
+	/* Call Us: clinic name as a small label, number underneath */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu a.mega-menu-link[href^="tel:"] {
+		padding-top: 10px !important;
+		padding-bottom: 10px !important;
+		padding-left: 12px !important;
+		color: var(--owc-ink, #1d1319) !important;
+		font-size: 14px !important;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu a.mega-menu-link[href^="tel:"]::first-line {
+		color: var(--owc-muted, #7c7177);
+		font-size: 11.5px;
+		font-weight: 600;
+		letter-spacing: .08em;
+		text-transform: uppercase;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu ul.mega-sub-menu a.mega-menu-link[href^="tel:"] i {
+		color: var(--owc-brand, #511439);
+		font-size: 12px;
+		margin-right: 4px;
+	}
+
+	/* The floating Call / Book bar steps aside while the menu is open (the menu has
+	   both), so it no longer covers the bottom of the panel. */
+	body:has(#mega-menu-wrap-primary-menu .mega-menu-toggle.mega-menu-open) .owc-mobile-bar {
+		opacity: 0 !important;
+		visibility: hidden !important;
+		pointer-events: none !important;
+	}
+
+	/* Book Online: the brand button, last in the list */
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item:last-child {
+		border-bottom: 0 !important;
+		padding-top: 20px !important;
+	}
+	body #mega-menu-wrap-primary-menu #mega-menu-primary-menu > li.mega-menu-item:last-child > a.mega-menu-link {
+		justify-content: center;
+		min-height: 52px;
+		padding: 14px 20px !important;
+		border-radius: var(--owc-r-sm, 4px) !important;
+		background: var(--owc-brand, #511439) !important;
+		color: #fff !important;
+		font-weight: 600 !important;
+		font-size: 16px !important;
+	}
+}
