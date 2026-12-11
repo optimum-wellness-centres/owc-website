@@ -23,12 +23,16 @@ add_filter(
 		$s['owc_blogs_list'] = array(
 			'name'   => 'OWC Blogs: Header + article list',
 			'fields' => array(
-				'eyebrow'   => owc_f( 'text', 'Eyebrow' ),
-				'title'     => owc_f( 'text', 'Title (H1)' ),
-				'title_em'  => owc_f( 'text', 'Title — emphasised ending' ),
-				'all_label' => owc_f( 'text', '"All" filter label', array( 'description' => 'Topic filters come from blog categories.' ) ),
-				'more'      => owc_f( 'text', 'Featured article link text' ),
-				'empty'     => owc_f( 'text', 'Text when a topic has no articles' ),
+				'eyebrow'      => owc_f( 'text', 'Eyebrow' ),
+				'title'        => owc_f( 'text', 'Title (H1)' ),
+				'title_em'     => owc_f( 'text', 'Title — emphasised ending' ),
+				'all_label'    => owc_f( 'text', '"All" filter label', array( 'description' => 'Topic filters come from blog categories.' ) ),
+				'more'         => owc_f( 'text', 'Featured article link text' ),
+				'empty'        => owc_f( 'text', 'Text when a topic has no articles' ),
+				'search_label' => owc_f( 'text', 'Search label' ),
+				'placeholder'  => owc_f( 'text', 'Search placeholder' ),
+				'button'       => owc_f( 'text', 'Search button' ),
+				'empty_search' => owc_f( 'text', 'Text when a search has no results' ),
 			),
 			'render' => static function ( $v ) {
 				$atts = array();

@@ -103,6 +103,22 @@
 	color: #ffffff;
 }
 
+/* Search and result count, shared by Blogs and Patient Education. */
+.owc-education-toolbar { display: flex; justify-content: space-between; gap: 32px; align-items: end; border-block: 1px solid var(--b-rule); padding: 24px 0; margin-top: 32px; }
+.owc-education-toolbar form { flex: 0 1 560px; }
+.owc-education-toolbar label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--b-ink); }
+.owc-education-search { display: flex; gap: 10px; }
+.owc-education-search input { min-width: 0; flex: 1; border: 1px solid #cbbfc7; border-radius: 3px; background: #fff; padding: 12px 14px; font: inherit; color: var(--b-ink); }
+.owc-education-search button { border: 1px solid var(--b-burgundy); border-radius: 3px; background: var(--b-burgundy); color: #fff; padding: 12px 20px; font: 600 15px/1.4 var(--owc-font-body); cursor: pointer; }
+.owc-education-search button:hover { background: var(--b-burgundy-dark); }
+.owc-education-search input:focus-visible, .owc-education-search button:focus-visible { outline: 2px solid var(--b-burgundy); outline-offset: 3px; }
+.owc-education-count { flex-shrink: 0; margin: 0; padding: 0 0 12px; color: var(--owc-muted); font-size: 14px; }
+.owc-education-count a { margin-left: 12px; color: var(--b-burgundy); }
+@media (max-width: 760px) {
+	.owc-education-toolbar { display: block; }
+	.owc-education-count { margin-top: 18px; padding: 0; }
+}
+
 /* --- list ---------------------------------------------------------------- */
 
 .owc-blogs-list {
