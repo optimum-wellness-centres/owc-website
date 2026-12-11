@@ -133,10 +133,13 @@ add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_collage_hero_styles' );
 
 /**
  * Shared services photo grid on the service pages (see owc-custom services-grid.php):
- * load its stylesheet only on pages that still carry the old tile block it replaces.
+ * load its stylesheet only on pages that carry the old tile block it replaces, or the
+ * [owc_svc_grid] module that converted service pages store instead.
  */
 function owc_child_enqueue_services_grid_styles() {
-	if ( ! is_singular( 'page' ) || false === strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), '<strong>AND MUCH MORE</strong>' ) ) {
+	$stored = is_singular( 'page' ) ? (string) get_post_field( 'post_content', get_queried_object_id() ) : '';
+	// Old tile block (replaced at render time) or a converted page's [owc_svc_grid] module.
+	if ( false === strpos( $stored, '<strong>AND MUCH MORE</strong>' ) && false === strpos( $stored, '[owc_svc_grid' ) ) {
 		return;
 	}
 

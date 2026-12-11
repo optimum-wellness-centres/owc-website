@@ -190,3 +190,16 @@ body.owc-svc-page { overflow-x: clip; }
 body.owc-svc-page .et-l--body .et_pb_section:has(.owc-svc-next) { padding-bottom: 0 !important; }
 body.owc-svc-page .et-l--body .et_pb_row:has(.owc-svc-next) { padding-bottom: 0 !important; }
 .owc-svc-next ~ p:empty, .owc-svc-next + p { display: none !important; }
+
+/* Converted service pages: each generated piece sits in its own full-width Divi
+   section (.owc-svc-holder). The section must add nothing around it: display:
+   contents removes its box, so the piece lays out (and the "On this page" bar
+   stays sticky) exactly as when it sat directly in the page content. */
+.owc-svc-holder.et_pb_section,
+.owc-svc-holder.et_pb_fullwidth_section {
+	display: contents !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	background: none !important;
+	min-height: 0 !important;
+}

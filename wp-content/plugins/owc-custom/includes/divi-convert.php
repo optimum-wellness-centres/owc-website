@@ -556,6 +556,170 @@ class OWC_Divi_Convert_Command {
 		WP_CLI::success( "Library item {$id}: Divi > Divi Library > \"Service pages: shared sections\"." );
 	}
 
+	/**
+	 * Store each service page's finished layout as Divi modules (see divi-specs/service-pages.php).
+	 *
+	 * The page's text stays in its own Divi text modules (with the same clean-up the
+	 * page has been shown with), and the generated parts become OWC modules. The
+	 * render-time rewrites then skip the page. Original content is kept in post meta
+	 * `_owc_pre_svc_content`; `wp owc-divi unconvert-services` restores it.
+	 *
+	 * [--ids=<ids>]
+	 * : Comma-separated page IDs (default: every service page built with Divi).
+	 *
+	 * [--dry-run]
+	 * : Write the new content to /tmp/owc-svc-<id>.txt instead of saving.
+	 *
+	 * [--force]
+	 * : Rebuild pages already converted (from their ORIGINAL content: overwrites Divi edits).
+	 *
+	 * [--nav-gap=<gap>]
+	 * : Empty-paragraph spacing the page's "On this page" bar had: both (default), before or none.
+	 *
+	 * @subcommand convert-services
+	 */
+	public function convert_services( $args, $assoc ) {
+		$ids = isset( $assoc['ids'] ) ? array_map( 'intval', explode( ',', $assoc['ids'] ) ) : get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'post_parent' => OWC_SVC_PARENT_ID, 'fields' => 'ids', 'numberposts' => -1 ) );
+		foreach ( $ids as $id ) {
+			$post = get_post( $id );
+			if ( ! $post || OWC_SVC_PARENT_ID !== (int) $post->post_parent ) {
+				WP_CLI::warning( "$id: not a service page, skipped." );
+				continue;
+			}
+			$baked = get_post_meta( $id, '_owc_svc_baked', true );
+			if ( $baked && ! isset( $assoc['force'] ) ) {
+				WP_CLI::log( "$id {$post->post_name}: already converted, skipped." );
+				continue;
+			}
+			$orig = $baked ? (string) get_post_meta( $id, '_owc_pre_svc_content', true ) : $post->post_content;
+			if ( false === strpos( $orig, '[et_pb_section' ) ) {
+				WP_CLI::log( "$id {$post->post_name}: not a Divi page, skipped." );
+				continue;
+			}
+			$GLOBALS['owc_svc_baking']   = true;
+			$gap                         = $assoc['nav-gap'] ?? 'both';
+			$GLOBALS['owc_svc_nav_gaps'] = array( 'none' === $gap ? 'off' : 'on', 'both' === $gap ? 'on' : 'off' );
+			$c = owc_services_grid_replace_block( $orig );
+			if ( false !== strpos( $orig, '<strong>AND MUCH MORE</strong>' ) && false !== strpos( $c, 'column_structure="' ) ) {
+				$c = owc_service_intro_layout_apply( $c );
+			}
+			$c = owc_svc_redesign( $c, $id );
+			unset( $GLOBALS['owc_svc_baking'], $GLOBALS['owc_svc_nav_gaps'] );
+			if ( false !== strpos( $c, '[owc_svc_part' ) ) {
+				WP_CLI::warning( "$id: leftover render-time part, skipped." );
+				continue;
+			}
+			if ( isset( $assoc['dry-run'] ) ) {
+				file_put_contents( "/tmp/owc-svc-{$id}.txt", $c );
+				WP_CLI::log( "$id {$post->post_name}: " . strlen( $orig ) . ' -> ' . strlen( $c ) . " bytes (dry run, /tmp/owc-svc-{$id}.txt)" );
+				continue;
+			}
+			if ( ! $baked ) {
+				update_post_meta( $id, '_owc_pre_svc_content', wp_slash( $orig ) );
+			}
+			wp_save_post_revision( $id );
+			global $wpdb;
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $c ), array( 'ID' => $id ) );
+			update_post_meta( $id, '_owc_svc_baked', '1' );
+			update_post_meta( $id, '_et_pb_use_builder', 'on' );
+			clean_post_cache( $id );
+			$this->clear_divi_cache( $id );
+			WP_CLI::success( "$id {$post->post_name}: converted (" . strlen( $c ) . ' bytes).' );
+		}
+	}
+
+	/**
+	 * Restore service pages to their content from before convert-services.
+	 *
+	 * [--ids=<ids>]
+	 * : Comma-separated page IDs (default: every converted service page).
+	 *
+	 * @subcommand unconvert-services
+	 */
+	public function unconvert_services( $args, $assoc ) {
+		$ids = isset( $assoc['ids'] ) ? array_map( 'intval', explode( ',', $assoc['ids'] ) ) : get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'meta_key' => '_owc_svc_baked', 'fields' => 'ids', 'numberposts' => -1 ) );
+		global $wpdb;
+		foreach ( $ids as $id ) {
+			$old = (string) get_post_meta( $id, '_owc_pre_svc_content', true );
+			if ( '' === $old ) {
+				WP_CLI::warning( "$id: nothing to restore." );
+				continue;
+			}
+			wp_save_post_revision( $id );
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $old ), array( 'ID' => $id ) );
+			delete_post_meta( $id, '_owc_svc_baked' );
+			delete_post_meta( $id, '_owc_pre_svc_content' );
+			clean_post_cache( $id );
+			$this->clear_divi_cache( $id );
+			WP_CLI::success( "$id restored." );
+		}
+	}
+
+	/**
+	 * Clinic pages (children of Our Team) are drawn by the Theme Builder body layout
+	 * 824 (clinic hero, clinic header, team grid), which had no Post Content area:
+	 * anything added to a clinic page in Divi never showed. This appends a full-width
+	 * Post Content section at the end of that layout, so each clinic page can carry
+	 * its own Divi sections (e.g. local copy) below the team. Clinic pages with no
+	 * content of their own look exactly as before. Empty leftover sections on clinic
+	 * pages are cleared so they can't add blank space.
+	 *
+	 * [--revert]
+	 * : Restore layout 824 and the cleared pages.
+	 *
+	 * @subcommand clinic-content-area
+	 */
+	public function clinic_content_area( $args, $assoc ) {
+		global $wpdb;
+		$layout = 824;
+		$kids   = get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'post_parent' => 37, 'fields' => 'ids', 'numberposts' => -1 ) );
+		if ( isset( $assoc['revert'] ) ) {
+			$old = (string) get_post_meta( $layout, '_owc_pre_content_area', true );
+			if ( '' !== $old ) {
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $old ), array( 'ID' => $layout ) );
+				delete_post_meta( $layout, '_owc_pre_content_area' );
+			}
+			foreach ( $kids as $id ) {
+				$was = get_post_meta( $id, '_owc_pre_content_area', true );
+				if ( '' !== (string) $was ) {
+					$wpdb->update( $wpdb->posts, array( 'post_content' => $was ), array( 'ID' => $id ) );
+					delete_post_meta( $id, '_owc_pre_content_area' );
+					clean_post_cache( $id );
+				}
+			}
+			clean_post_cache( $layout );
+			$this->clear_divi_cache( 'all' );
+			WP_CLI::success( 'Reverted.' );
+			return;
+		}
+		$content = (string) get_post_field( 'post_content', $layout );
+		if ( false !== strpos( $content, 'owc-clinic-page-content' ) ) {
+			WP_CLI::log( 'Layout 824 already has the content area.' );
+		} else {
+			update_post_meta( $layout, '_owc_pre_content_area', wp_slash( $content ) );
+			$content .= '[et_pb_section fb_built="1" fullwidth="on" module_class="owc-clinic-page-content" _builder_version="4.27.7" _module_preset="default" global_colors_info="{}" theme_builder_area="et_body_layout"]'
+				. '[et_pb_fullwidth_post_content _builder_version="4.27.7" _module_preset="default" global_colors_info="{}" theme_builder_area="et_body_layout"][/et_pb_fullwidth_post_content]'
+				. '[/et_pb_section]';
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $layout ) );
+			clean_post_cache( $layout );
+			WP_CLI::success( 'Layout 824: Post Content section added.' );
+		}
+		foreach ( $kids as $id ) {
+			$c = (string) get_post_field( 'post_content', $id );
+			// Only sections with nothing inside them (no rows, modules or text).
+			$stripped = trim( preg_replace( '#\[et_pb_section\b[^\]]*\]\s*\[/et_pb_section\]#', '', $c ) );
+			if ( '' !== trim( $c ) && '' === $stripped ) {
+				update_post_meta( $id, '_owc_pre_content_area', wp_slash( $c ) );
+				$wpdb->update( $wpdb->posts, array( 'post_content' => '' ), array( 'ID' => $id ) );
+				clean_post_cache( $id );
+				WP_CLI::log( "Page $id: empty leftover section cleared." );
+			} elseif ( '' !== trim( $c ) ) {
+				WP_CLI::warning( "Page $id has its own content; it will now show below the team: " . substr( $c, 0, 120 ) );
+			}
+		}
+		$this->clear_divi_cache( 'all' );
+	}
+
 	private function clear_divi_cache( $id ) {
 		if ( class_exists( 'ET_Core_PageResource' ) ) {
 			ET_Core_PageResource::remove_static_resources( $id, 'all' );

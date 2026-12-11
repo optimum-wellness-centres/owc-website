@@ -25,6 +25,14 @@ function owc_service_intro_layout( $content ) {
 	if ( false === strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), '<strong>AND MUCH MORE</strong>' ) || false === strpos( $content, 'column_structure="' ) ) {
 		return $content;
 	}
+	if ( function_exists( 'owc_svc_is_baked' ) && owc_svc_is_baked() ) {
+		return $content; // converted page: the rewritten row is already stored
+	}
+	return owc_service_intro_layout_apply( $content );
+}
+
+/** The row rewrite itself (also used when converting a page, see owc_svc_bake()). */
+function owc_service_intro_layout_apply( $content ) {
 
 	$pattern = '#\[et_pb_row column_structure="(2_3,1_3|3_5,2_5|3_4,1_4)"([^\]]*)\]\s*'
 		. '\[et_pb_column type="[0-9_]+"([^\]]*)\](.*?)\[/et_pb_column\]\s*'

@@ -440,11 +440,32 @@ function owc_svc_tidy_intro( $section, &$nav, $current_url ) {
 	return $section;
 }
 
-function owc_svc_redesign( $content ) {
-	if ( ! owc_svc_is_service_page() || false === strpos( $content, '[et_pb_section' ) ) {
+/** Converted pages store the finished layout as Divi modules: no render-time rewrite. */
+function owc_svc_is_baked( $page_id = 0 ) {
+	return (bool) get_post_meta( $page_id ? $page_id : get_queried_object_id(), '_owc_svc_baked', true );
+}
+
+/**
+ * A generated piece: at render time a parked HTML part; when converting a page
+ * (owc_svc_bake()) a full-width Divi section holding the matching OWC module.
+ */
+function owc_svc_block( $kind, $html_cb, $module = '' ) {
+	if ( ! empty( $GLOBALS['owc_svc_baking'] ) ) {
+		$module = $module ? $module : '[owc_svc_' . $kind . ' _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"][/owc_svc_' . $kind . ']';
+		return "\n" . '[et_pb_section fb_built="1" fullwidth="on" module_class="owc-svc-holder owc-svc-holder--' . $kind . '" _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"]' . $module . '[/et_pb_section]' . "\n";
+	}
+	return owc_svc_part( call_user_func( $html_cb ) );
+}
+
+function owc_svc_redesign( $content, $page_id = 0 ) {
+	$baking = ! empty( $GLOBALS['owc_svc_baking'] );
+	if ( ! $baking && ( ! owc_svc_is_service_page() || owc_svc_is_baked() ) ) {
 		return $content;
 	}
-	$page_id = get_queried_object_id();
+	if ( false === strpos( $content, '[et_pb_section' ) ) {
+		return $content;
+	}
+	$page_id = $page_id ? $page_id : get_queried_object_id();
 	$url     = get_permalink( $page_id );
 	if ( ! preg_match_all( '#\[et_pb_section\b.*?\[/et_pb_section\]#s', $content, $all, PREG_OFFSET_CAPTURE ) ) {
 		return $content;
@@ -461,7 +482,7 @@ function owc_svc_redesign( $content ) {
 		if ( 0 === $i ) {
 			$new  = owc_svc_tidy_intro( $sec, $nav, $url );
 			if ( 587 !== $page_id ) { // Optimum Onsite comes to the client's office: no clinic picker.
-				$new .= owc_svc_part( owc_svc_html_booking_bar() );
+				$new .= owc_svc_block( 'bookbar', 'owc_svc_html_booking_bar' );
 			}
 		} elseif ( preg_match( '/Locations (?:Offering|That Offer)/i', $sec ) ) {
 			// Apply the final colour scheme before Divi renders, rather than waiting
@@ -489,11 +510,13 @@ function owc_svc_redesign( $content ) {
 			$items = owc_svc_parse_faq( $sec );
 			if ( $items ) {
 				$faq_title = trim( html_entity_decode( $fm[1] ) );
-				$new       = owc_svc_part( owc_svc_html_faq( $faq_title, $items ) );
+				$new       = $baking
+					? owc_svc_block( 'faq', null, owc_svc_faq_shortcode( $faq_title, $items ) )
+					: owc_svc_part( owc_svc_html_faq( $faq_title, $items ) );
 				$nav['svc-faqs'] = owc_svc_label( $faq_title );
 			}
 		} elseif ( false !== strpos( $sec, '[et_pb_image' ) && preg_match( '/Gift Card|Stay in Touch|Need Help Choosing|Need more Information/i', $sec ) && false !== strpos( $sec, 'column_structure="1_2,1_2"' ) ) {
-			$new  = $band ? '' : owc_svc_part( owc_svc_html_band() );
+			$new  = $band ? '' : owc_svc_block( 'help', 'owc_svc_html_band' );
 			$band = true;
 		}
 		if ( $new !== $sec ) {
@@ -506,10 +529,13 @@ function owc_svc_redesign( $content ) {
 	}
 	$nav['svc-help'] = owc_svc_t( 'nav_help' );
 	if ( ! $band ) {
-		$content .= owc_svc_part( owc_svc_html_band() ); // every service page gets the band
+		// Every service page gets the band. When appended like this it used to follow a stray <br>.
+		$content .= owc_svc_block( 'help', 'owc_svc_html_band', $baking ? '[owc_svc_help gap_before="on" _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"][/owc_svc_help]' : '' );
 	}
-	$content  = owc_svc_part( owc_svc_html_nav( $nav ) ) . $content;
-	$content .= owc_svc_part( owc_svc_html_cards() );
+	$gaps     = $baking ? (array) ( $GLOBALS['owc_svc_nav_gaps'] ?? array() ) : array();
+	$nav_sc   = '[owc_svc_nav' . ( isset( $gaps[0] ) ? ' gap_before="' . $gaps[0] . '"' : '' ) . ( isset( $gaps[1] ) ? ' gap_after="' . $gaps[1] . '"' : '' ) . ' _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"][/owc_svc_nav]';
+	$content  = ( $baking ? owc_svc_block( 'nav', null, $nav_sc ) : owc_svc_part( owc_svc_html_nav( $nav ) ) ) . $content;
+	$content .= owc_svc_block( 'cards', 'owc_svc_html_cards' );
 	return $content;
 }
 add_filter( 'the_content', 'owc_svc_redesign', 6 );

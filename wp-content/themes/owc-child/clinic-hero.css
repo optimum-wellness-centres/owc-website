@@ -81,3 +81,11 @@
 		padding-right: 20px !important;
 	}
 }
+
+/* Clinic pages: the page's own Divi content (Theme Builder layout 824 "Post
+   Content" section, added 2026-12). Adds no space when a clinic has none. */
+.owc-clinic-page-content.et_pb_section {
+	padding: 0;
+	min-height: 0;
+	background: none;
+}

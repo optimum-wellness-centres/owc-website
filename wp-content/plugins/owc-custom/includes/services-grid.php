@@ -59,7 +59,7 @@ add_shortcode( 'owc_services_grid', 'owc_services_grid_shortcode' );
  * shared component, keeping that section's own heading text.
  */
 function owc_services_grid_replace_block( $content ) {
-	if ( is_admin() || isset( $_GET['et_fb'] ) || false === strpos( $content, OWC_SERVICES_GRID_MARKER ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ( is_admin() && empty( $GLOBALS['owc_svc_baking'] ) ) || isset( $_GET['et_fb'] ) || false === strpos( $content, OWC_SERVICES_GRID_MARKER ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return $content;
 	}
 
@@ -78,7 +78,9 @@ function owc_services_grid_replace_block( $content ) {
 	}
 
 	$replacement = '[et_pb_section fb_built="1" module_class="owc-svc-section"][et_pb_row module_class="owc-svc-row"][et_pb_column type="4_4"]'
-		. '[owc_services_grid heading="' . esc_attr( $heading ) . '"]'
+		. ( empty( $GLOBALS['owc_svc_baking'] )
+			? '[owc_services_grid heading="' . esc_attr( $heading ) . '"]'
+			: '[owc_svc_grid heading="' . esc_attr( $heading ) . '" _builder_version="4.27.7" _module_preset="default" global_colors_info="{}"][/owc_svc_grid]' )
 		. '[/et_pb_column][/et_pb_row][/et_pb_section]';
 
 	return substr( $content, 0, $start ) . $replacement . substr( $content, $end );

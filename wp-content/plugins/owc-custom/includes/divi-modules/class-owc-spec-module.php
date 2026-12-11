@@ -29,7 +29,7 @@ class OWC_Spec_Module extends OWC_Raw_Module {
 			$this->child_slug      = $this->spec['child'];
 			$this->child_item_text = $this->spec['child_label'] ?? 'Item';
 		}
-		$this->fullwidth = true;
+		$this->fullwidth = $this->spec['fullwidth'] ?? true;
 	}
 
 	public function get_fields() {
