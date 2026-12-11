@@ -466,7 +466,7 @@ add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_home_hero_assets' );
 /**
  * Modern design layer (tokens, type, header, buttons, booking sheet, motion).
  * Loaded after every other stylesheet so it can restyle the older pages without
- * touching them. Fonts: Fraunces (headlines) + Inter (text).
+ * touching them. Fonts: Source Serif 4 (headlines) + Hanken Grotesk (text); see fonts/google/.
  */
 function owc_child_enqueue_modern() {
 	// Self-hosted copies of the Google Fonts files (fonts/google/, same files and
@@ -481,7 +481,7 @@ function owc_child_enqueue_modern() {
 add_action( 'wp_enqueue_scripts', 'owc_child_enqueue_modern', 999 );
 
 /*
- * No font preloads: on a slow phone connection a preloaded 118KB Fraunces file
+ * No font preloads: on a slow phone connection a preloaded ~120KB headline font file
  * competed with the render-blocking CSS and delayed the first paint. The fonts
  * use font-display: swap, so text paints at once in the fallback font.
  */

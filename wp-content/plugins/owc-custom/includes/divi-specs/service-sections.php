@@ -42,10 +42,16 @@ add_filter(
 			'card4_link'   => 'Card 4: link text',
 			'nav_label'    => '"On this page" label',
 			'nav_help'     => '"On this page" link to the help band',
+			'book_tag'     => '"Ready to book?" bar: heading level',
+			'help_tag'     => 'Help band: heading level',
+			'gift_tag'     => 'Gift card: heading level',
+			'next_tag'     => '"Find what you need next": heading level',
 		);
 		$fields = array();
 		foreach ( owc_svc_text_defaults() as $k => $default ) {
-			$fields[ $k ] = owc_f( 'text', $labels[ $k ] ?? $k );
+			$fields[ $k ] = '_tag' === substr( $k, -4 )
+				? owc_f( 'text', $labels[ $k ] ?? $k, array( 'type' => 'select', 'options' => array( 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4' ), 'default' => $default ) )
+				: owc_f( 'text', $labels[ $k ] ?? $k );
 		}
 		$s['owc_svc_settings'] = array(
 			'name'   => 'OWC Service pages: shared sections (all service pages)',

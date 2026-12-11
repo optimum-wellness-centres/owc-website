@@ -136,7 +136,7 @@ function owc_faq_page_shortcode() {
 	foreach ( owc_faq_items() as $i => $item ) {
 		$list .= '<details class="owc-faq-item" name="owc-faq">'
 			. '<summary><span class="owc-faq-num">' . sprintf( '%02d', $i + 1 ) . '</span>'
-			. '<span class="owc-faq-q">' . $item[0] . '</span>'
+			. '<h3 class="owc-faq-q">' . $item[0] . '</h3>'
 			. '<span class="owc-faq-toggle" aria-hidden="true"></span></summary>'
 			. '<div class="owc-faq-a">' . wp_kses_post( $item[1] ) . '</div>'
 			. '</details>';

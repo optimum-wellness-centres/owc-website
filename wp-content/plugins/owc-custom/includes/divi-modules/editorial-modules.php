@@ -155,7 +155,7 @@ class OWC_Ed_Faq_Item_Module extends OWC_Raw_Child_Module {
 	public function render( $attrs, $content, $render_slug ) {
 		return '<!--owc:faq--><details class="%%owc_p%%-item" name="owc-faq">'
 			. '<summary><span class="%%owc_p%%-num">%%owc_n%%</span>'
-			. '<span class="%%owc_p%%-q">' . $this->p( 'question' ) . '</span>'
+			. '<h3 class="%%owc_p%%-q">' . $this->p( 'question' ) . '</h3>' // H3 for SEO; faq.css keeps the plain-text look
 			. '<span class="%%owc_p%%-toggle" aria-hidden="true"></span></summary>'
 			. '<div class="%%owc_p%%-a">' . $this->body() . '</div>'
 			. '</details><!--/owc-->';

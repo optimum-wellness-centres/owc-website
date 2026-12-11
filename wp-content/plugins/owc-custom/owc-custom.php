@@ -29,6 +29,7 @@ require_once __DIR__ . '/includes/home-blog.php';
 require_once __DIR__ . '/includes/homepage.php';
 require_once __DIR__ . '/includes/blogs-page.php';
 require_once __DIR__ . '/includes/services-page.php';
+require_once __DIR__ . '/includes/seo-cleanup.php';
 require_once __DIR__ . '/includes/about-page.php';
 require_once __DIR__ . '/includes/layout-fixes.php';
 require_once __DIR__ . '/includes/retired-redirects.php';

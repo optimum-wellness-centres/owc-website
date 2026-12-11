@@ -220,7 +220,18 @@ function owc_svc_text_defaults() {
 		'card4_link'    => 'Get in touch',
 		'nav_label'     => 'On this page',
 		'nav_help'      => 'Need help choosing?',
+		// Heading levels (SEO), editable in the same Divi Library item.
+		'book_tag'      => 'h3',
+		'help_tag'      => 'h2',
+		'gift_tag'      => 'h3',
+		'next_tag'      => 'h2',
 	);
+}
+
+/** Heading level for a shared section: h2, h3 or h4 only. */
+function owc_svc_tag( $key ) {
+	$tag = strtolower( owc_svc_t( $key ) );
+	return in_array( $tag, array( 'h2', 'h3', 'h4' ), true ) ? $tag : ( owc_svc_text_defaults()[ $key ] ?? 'h2' );
 }
 
 /**
@@ -249,7 +260,7 @@ function owc_svc_t( $key ) {
 
 function owc_svc_html_booking_bar() {
 	return '<aside class="owc-svc-bookbar" aria-label="Book an appointment"><div class="owc-svc-wrap owc-svc-bookbar__inner">'
-		. '<div><h2 class="owc-svc-bookbar__title">' . esc_html( owc_svc_t( 'book_title' ) ) . '</h2><p class="owc-svc-bookbar__text">' . esc_html( owc_svc_t( 'book_text' ) ) . '</p></div>'
+		. '<div><' . owc_svc_tag( 'book_tag' ) . ' class="owc-svc-bookbar__title">' . esc_html( owc_svc_t( 'book_title' ) ) . '</' . owc_svc_tag( 'book_tag' ) . '><p class="owc-svc-bookbar__text">' . esc_html( owc_svc_t( 'book_text' ) ) . '</p></div>'
 		. '<div class="owc-svc-bookbar__actions">'
 		. '<a class="owc-btn" href="' . esc_url( OWC_SVC_BOOKING_URL ) . '" data-owc-book-open>' . esc_html( owc_svc_t( 'book_btn' ) ) . '</a>'
 		. '<a class="owc-btn owc-btn--ghost" href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', OWC_SVC_PHONE ) ) . '">' . owc_svc_icon( 'phone' ) . esc_html( OWC_SVC_PHONE ) . '</a>'
@@ -271,7 +282,7 @@ function owc_svc_html_band() {
 	return '<section class="owc-svc-help" id="svc-help"><div class="owc-svc-wrap">'
 		. '<div class="owc-svc-band">'
 		. '<div class="owc-svc-band__card owc-dark">'
-		. '<h2 class="owc-svc-band__title">' . esc_html( owc_svc_t( 'help_title' ) ) . '</h2>'
+		. '<' . owc_svc_tag( 'help_tag' ) . ' class="owc-svc-band__title">' . esc_html( owc_svc_t( 'help_title' ) ) . '</' . owc_svc_tag( 'help_tag' ) . '>'
 		. '<p>' . esc_html( owc_svc_t( 'help_text' ) ) . '</p>'
 		. '<ul class="owc-svc-band__contact" role="list">'
 		. '<li>' . owc_svc_icon( 'phone' ) . '<a href="' . esc_attr( $tel ) . '">' . esc_html( OWC_SVC_PHONE ) . '</a></li>'
@@ -283,7 +294,7 @@ function owc_svc_html_band() {
 		. '</div>'
 		. '<div class="owc-svc-gift">'
 		. '<div class="owc-svc-gift__media">' . $gift . '</div>'
-		. '<div class="owc-svc-gift__body"><h3 class="owc-svc-gift__title">' . esc_html( owc_svc_t( 'gift_title' ) ) . '</h3><p>' . esc_html( owc_svc_t( 'gift_text' ) ) . '</p></div>'
+		. '<div class="owc-svc-gift__body"><' . owc_svc_tag( 'gift_tag' ) . ' class="owc-svc-gift__title">' . esc_html( owc_svc_t( 'gift_title' ) ) . '</' . owc_svc_tag( 'gift_tag' ) . '><p>' . esc_html( owc_svc_t( 'gift_text' ) ) . '</p></div>'
 		. '<div class="owc-svc-gift__actions"><a class="owc-btn owc-btn--sm" href="' . esc_attr( $tel ) . '">' . owc_svc_icon( 'phone' ) . esc_html( owc_svc_t( 'gift_btn1' ) ) . '</a><a class="owc-btn owc-btn--ghost owc-btn--sm" href="mailto:' . esc_attr( OWC_SVC_EMAIL ) . '?subject=' . rawurlencode( 'Gift card' ) . '">' . esc_html( owc_svc_t( 'gift_btn2' ) ) . '</a></div>'
 		. '</div>'
 		. '</div></section>';
@@ -300,7 +311,7 @@ function owc_svc_html_cards() {
 		array( owc_svc_t( 'card3_title' ), $blog_text, home_url( '/blogs/' ), owc_svc_t( 'card3_link' ), $blog_img, 'Latest article from the Optimum Wellness Centres blog', '50% 50%' ),
 		array( owc_svc_t( 'card4_title' ), owc_svc_t( 'card4_text' ), home_url( '/contact-us/' ), owc_svc_t( 'card4_link' ), $theme . 'service-cards/contact.webp', 'Patient calling Optimum Wellness Centres', '55% 30%' ),
 	);
-	$out = '<section class="owc-svc-next"><div class="owc-svc-wrap"><h2 class="owc-svc-next__title">' . esc_html( owc_svc_t( 'next_title' ) ) . '</h2><div class="owc-svc-next__grid">';
+	$out = '<section class="owc-svc-next"><div class="owc-svc-wrap"><' . owc_svc_tag( 'next_tag' ) . ' class="owc-svc-next__title">' . esc_html( owc_svc_t( 'next_title' ) ) . '</' . owc_svc_tag( 'next_tag' ) . '><div class="owc-svc-next__grid">';
 	foreach ( $cards as $c ) {
 		$media = $c[4]
 			? '<img src="' . esc_url( $c[4] ) . '" alt="' . esc_attr( $c[5] ) . '" loading="lazy" decoding="async" style="object-position:' . esc_attr( $c[6] ) . '">'
