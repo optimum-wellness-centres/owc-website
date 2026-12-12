@@ -233,12 +233,19 @@ function owc_modern_service_clinic_chips( $content ) {
 	if ( is_admin() || ! is_page() || ! preg_match( '/Locations (?:Offering|That Offer)/i', $content ) ) {
 		return $content;
 	}
-	return preg_replace_callback(
+	$out = preg_replace_callback(
 		'#(Locations (?:Offering|That Offer)[^<]*</span>\s*(?:</strong>\s*)?</h[23]>.*?)<div class="editor-text tcul-ul"[^>]*>(.*?)</div>#s',
 		function ( $m ) {
+			// On many pages the list box is nested (box > section-head > box > links), so
+			// the box's own boxes are still open after the first </div>. A marker records
+			// how many; owc_modern_chips_close() then removes those leftover closing tags,
+			// which otherwise closed the page container early (pushing the FAQs, help band
+			// and cards outside it, so the sticky "On this page" bar stopped sticking).
+			$open = max( 0, preg_match_all( '#<div\b#i', $m[2] ) - preg_match_all( '#</div>#i', $m[2] ) );
+			$mark = $open ? '<!--owc-chips-close:' . $open . '-->' : '';
 			$clinics = owc_modern_service_locations( get_queried_object_id() );
 			if ( null !== $clinics ) {
-				return $m[1] . '<div class="editor-text tcul-ul owc-chips-wrap">' . owc_modern_service_location_chips_html( $clinics ) . '</div>';
+				return $m[1] . '<div class="editor-text tcul-ul owc-chips-wrap">' . owc_modern_service_location_chips_html( $clinics ) . '</div>' . $mark;
 			}
 			preg_match_all( '#<a\s[^>]*href="([^"]*)"[^>]*>(.*?)</a>#s', $m[2], $links, PREG_SET_ORDER );
 			$chips = array();
@@ -276,10 +283,42 @@ function owc_modern_service_clinic_chips( $content ) {
 			if ( ! $chips ) {
 				return $m[0];
 			}
-			return $m[1] . '<div class="editor-text tcul-ul owc-chips-wrap"><ul class="owc-chips" role="list">' . implode( '', $chips ) . '</ul></div>';
+			return $m[1] . '<div class="editor-text tcul-ul owc-chips-wrap"><ul class="owc-chips" role="list">' . implode( '', $chips ) . '</ul></div>' . $mark;
 		},
 		$content
 	);
+	return owc_modern_chips_close( (string) $out );
+}
+
+/**
+ * After each <!--owc-chips-close:N--> marker, remove the next N closing </div> tags
+ * that are not paired with a <div> opened after the marker (the replaced list box's
+ * leftover closers). Everything else is kept as is.
+ */
+function owc_modern_chips_close( $html ) {
+	while ( preg_match( '#<!--owc-chips-close:(\d+)-->#', $html, $mk, PREG_OFFSET_CAPTURE ) ) {
+		$need  = (int) $mk[1][0];
+		$from  = $mk[0][1];
+		$pos   = $from + strlen( $mk[0][0] );
+		$depth = 0;
+		$cut   = array();
+		while ( $need > 0 && preg_match( '#<(/?)div\b[^>]*>#i', $html, $t, PREG_OFFSET_CAPTURE, $pos ) ) {
+			$pos = $t[0][1] + strlen( $t[0][0] );
+			if ( '' === $t[1][0] ) {
+				++$depth;
+			} elseif ( $depth > 0 ) {
+				--$depth;
+			} else {
+				$cut[] = array( $t[0][1], strlen( $t[0][0] ) );
+				--$need;
+			}
+		}
+		foreach ( array_reverse( $cut ) as $c ) {
+			$html = substr_replace( $html, '', $c[0], $c[1] );
+		}
+		$html = substr_replace( $html, '', $from, strlen( $mk[0][0] ) );
+	}
+	return $html;
 }
 add_filter( 'the_content', 'owc_modern_service_clinic_chips', 99 );
 

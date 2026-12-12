@@ -11,7 +11,7 @@
 .owc-svc-nav {
 	width: 100vw;
 	margin-left: calc(50% - 50vw);
-	margin-top: -40px;
+	margin-top: 0;
 	margin-bottom: 40px;
 	position: sticky;
 	top: var(--owc-header-h, 0px);
@@ -203,3 +203,12 @@ body.owc-svc-page .et-l--body .et_pb_row:has(.owc-svc-next) { padding-bottom: 0 
 	background: none !important;
 	min-height: 0 !important;
 }
+
+/* "On this page" bar sits directly under the photo header (2026-12-11): no top
+   padding on the Theme Builder section/row that holds the page content, no empty
+   paragraph above the bar, and no negative margin pulling it up. */
+.et-l--body .et_pb_section:has(.owc-svc-nav),
+.et-l--body .et_pb_row:has(.owc-svc-nav) {
+	padding-top: 0 !important;
+}
+.owc-svc-holder--nav > p:empty:first-child { display: none !important; }
