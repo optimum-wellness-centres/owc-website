@@ -26,9 +26,9 @@ function owc_clinic_hero_eyebrow_text( $output, $render_slug ) {
 }
 add_filter( 'et_module_shortcode_output', 'owc_clinic_hero_eyebrow_text', 10, 2 );
 
-/** Match the service hero layout on local/staging clinic pages. */
+/** Clinic pages use the split hero layout (was limited to local + staging while previewed; on everywhere since Dec 2026). */
 function owc_clinic_split_hero_enabled() {
- return in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'local.example.test', 'staging.example.test' ), true );
+ return true;
 }
 add_filter( 'et_module_shortcode_output', function( $output, $slug ) {
  if ( ! is_string( $output ) || ! owc_clinic_split_hero_enabled() || 'et_pb_section' !== $slug || ! function_exists( 'owc_is_location_page' ) || ! owc_is_location_page( get_queried_object_id() ) ) { return $output; }

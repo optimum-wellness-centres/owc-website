@@ -7,3 +7,8 @@
 .owc-service-hero-title .et_pb_text_inner::before{content:"Personalized care, built around you";display:block;font-family:var(--owc-font-body,Arial,sans-serif);font-size:12px;font-weight:600;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;color:#511439;margin-bottom:22px}
 @media(max-width:767px){.owc-service-hero.et_pb_section{display:block;min-height:0!important;padding-bottom:260px!important}.owc-service-hero.et_pb_section::before{display:none}.owc-service-hero.et_pb_section::after{inset:auto 0 0;height:260px}.owc-service-hero .owc-service-hero-row.et_pb_row{width:100%!important;padding:36px 24px!important}.owc-service-hero-title .et_pb_text_inner{font-size:42px!important;max-width:none}.owc-service-hero-title .et_pb_text_inner::before{margin-bottom:14px;font-size:11px}}
 body #page-container #et-boc .et-l .owc-service-hero-title .et_pb_text_inner{font-family:var(--owc-font-display,Georgia,serif)!important;font-weight:500!important}
+
+/* The photo as an <img> (alt text for SEO), drawn exactly where the ::after background was. */
+.owc-service-hero.et_pb_section .owc-service-hero-img{position:absolute;top:0;right:0;bottom:0;left:45%;width:55%;height:100%;max-width:none;margin:0;padding:0;object-fit:cover;z-index:0;display:block}
+.owc-service-hero.et_pb_section.has-owc-hero-img::after{content:none}
+@media(max-width:767px){.owc-service-hero.et_pb_section .owc-service-hero-img{top:auto;left:0;width:100%;height:260px}}
