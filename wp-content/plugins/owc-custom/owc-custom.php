@@ -53,4 +53,5 @@ require_once __DIR__ . '/includes/patient-education-page.php';
 
 require_once __DIR__ . '/includes/service-hero-preview.php';
 
+require_once __DIR__ . '/includes/sa-slider.php';
 require_once __DIR__ . '/includes/divi-convert.php';

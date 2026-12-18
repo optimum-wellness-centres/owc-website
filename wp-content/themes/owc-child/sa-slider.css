@@ -1,0 +1,83 @@
+/*
+ * [slide-anything] carousels rendered by owc-custom/includes/sa-slider.php
+ * (replaces the Slide Anything plugin's Owl Carousel). Card look comes from the
+ * existing .sa_owl_theme rules in modern.css; this file only does layout,
+ * dots and arrows (same metrics as the plugin's sa-owl-theme.css).
+ */
+.owc-sa { background: transparent; }
+.owc-sa__root { position: relative; }
+.owc-sa--dots .owc-sa__root { margin-bottom: 22px; }
+
+.owc-sa__track {
+	--n: var(--owc-sa-n0, 1);
+	display: flex;
+	align-items: flex-start;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.owc-sa__track::-webkit-scrollbar { display: none; }
+.owc-sa__track:focus-visible { outline: 2px solid var(--owc-brand, #511439); outline-offset: 4px; }
+@media (min-width: 480px)  { .owc-sa__track { --n: var(--owc-sa-n1, 1); } }
+@media (min-width: 768px)  { .owc-sa__track { --n: var(--owc-sa-n2, 1); } }
+@media (min-width: 980px)  { .owc-sa__track { --n: var(--owc-sa-n3, 1); } }
+@media (min-width: 1200px) { .owc-sa__track { --n: var(--owc-sa-n4, 1); } }
+@media (min-width: 1500px) { .owc-sa__track { --n: var(--owc-sa-n5, 1); } }
+
+.owc-sa .owl-item {
+	flex: 0 0 calc(100% / var(--n));
+	min-width: 0;
+	scroll-snap-align: start;
+	box-sizing: border-box;
+}
+.owc-sa .owl-item > div { box-sizing: border-box; }
+
+/* Partner logos. */
+.owc-sa-logo { display: flex; align-items: center; justify-content: center; }
+.owc-sa-logo a { display: block; width: 100%; height: 100%; }
+.owc-sa-logo img { display: block; width: 100%; height: 100%; max-width: none; }
+
+/* Dots (metrics from sa-owl-theme.css; colours/active width from modern.css). */
+.owc-sa .owl-dots {
+	position: absolute; left: 0; width: 100%; bottom: -22px;
+	padding: 10px 0 0; text-align: center; font-size: 12px; line-height: 12px;
+}
+.owc-sa .owl-dots .owl-dot {
+	display: inline-block; padding: 0; margin: 0; border: 0; background: none;
+	cursor: pointer; font: inherit; line-height: inherit; vertical-align: top;
+}
+.owc-sa .owl-dots .owl-dot span {
+	display: inline-block; border-style: none; background-color: rgba(0, 0, 0, .2);
+	width: 10px; height: 10px; border-radius: 50%; margin: 0 3px;
+	transition: all .3s ease-in-out;
+}
+.owc-sa .owl-dots .owl-dot:focus-visible { outline: 2px solid var(--owc-brand, #511439); outline-offset: 2px; }
+.owc-sa .owl-dots[hidden] { display: none; }
+
+/* Arrows: hidden until hover / keyboard focus, like the plugin's autohide-arrows. */
+.owc-sa__nav button {
+	position: absolute; top: 50%; z-index: 2;
+	width: 30px; height: 40px; margin-top: -20px; padding: 0; border: 0;
+	background: rgba(0, 0, 0, .3); color: #fff; cursor: pointer;
+	opacity: 0; pointer-events: none; transition: opacity .2s, background-color .3s;
+}
+.owc-sa__prev { left: 10px; }
+.owc-sa__next { right: 10px; }
+.owc-sa__nav button::before {
+	content: ""; position: absolute; top: 50%; left: 50%; width: 9px; height: 9px;
+	border: solid currentColor; border-width: 0 0 2px 2px;
+	transform: translate(-30%, -50%) rotate(45deg);
+}
+.owc-sa__next::before { transform: translate(-70%, -50%) rotate(-135deg) !important; }
+.owc-sa__root:hover .owc-sa__nav button,
+.owc-sa__root:focus-within .owc-sa__nav button { opacity: 1; pointer-events: auto; }
+.owc-sa__nav button:hover, .owc-sa__nav button:focus-visible { background-color: rgba(0, 0, 0, .8); }
+.owc-sa__nav[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.owc-sa__track { scroll-behavior: auto; }
+}
