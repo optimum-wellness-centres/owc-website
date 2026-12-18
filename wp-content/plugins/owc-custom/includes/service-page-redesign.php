@@ -219,7 +219,7 @@ function owc_svc_text_defaults() {
 		'card4_text'    => 'Questions about care, coverage or booking? Get in touch.',
 		'card4_link'    => 'Get in touch',
 		'cov_title'     => 'Coverage & Direct Billing',
-		'cov_text'      => 'Most extended health plans cover part or all of the cost of physiotherapy, chiropractic, massage therapy, psychological support and our other services, and we can direct bill many insurers.',
+		'cov_text'      => 'Most extended health plans cover part or all of the cost of physiotherapy, chiropractic, massage therapy, psychological support and our other services, and we can direct bill most insurers.',
 		'cov_note'      => 'Coverage and direct billing depend on your plan and may not apply to every service. Please check your benefits with your provider; our clinic team is happy to help.',
 		'cov_link'      => 'Yes, we direct bill. Learn more',
 		'nav_label'     => 'On this page',
