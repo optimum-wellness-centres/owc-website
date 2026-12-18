@@ -46,6 +46,11 @@ add_filter(
 			'help_tag'     => 'Help band: heading level',
 			'gift_tag'     => 'Gift card: heading level',
 			'next_tag'     => '"Find what you need next": heading level',
+			'cov_title'    => 'Coverage & Direct Billing: heading',
+			'cov_text'     => 'Coverage & Direct Billing: text',
+			'cov_note'     => 'Coverage & Direct Billing: note (may not apply to every service)',
+			'cov_link'     => 'Coverage & Direct Billing: link text',
+			'cov_tag'      => 'Coverage & Direct Billing: heading level',
 		);
 		$fields = array();
 		foreach ( owc_svc_text_defaults() as $k => $default ) {

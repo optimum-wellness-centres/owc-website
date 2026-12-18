@@ -218,6 +218,10 @@ function owc_svc_text_defaults() {
 		'card4_title'   => 'Contact us',
 		'card4_text'    => 'Questions about care, coverage or booking? Get in touch.',
 		'card4_link'    => 'Get in touch',
+		'cov_title'     => 'Coverage & Direct Billing',
+		'cov_text'      => 'Most extended health plans cover part or all of the cost of physiotherapy, chiropractic, massage therapy, psychological support and our other services, and we can direct bill many insurers.',
+		'cov_note'      => 'Coverage and direct billing depend on your plan and may not apply to every service. Please check your benefits with your provider; our clinic team is happy to help.',
+		'cov_link'      => 'Yes, we direct bill. Learn more',
 		'nav_label'     => 'On this page',
 		'nav_help'      => 'Need help choosing?',
 		// Heading levels (SEO), editable in the same Divi Library item.
@@ -225,6 +229,7 @@ function owc_svc_text_defaults() {
 		'help_tag'      => 'h2',
 		'gift_tag'      => 'h3',
 		'next_tag'      => 'h2',
+		'cov_tag'       => 'h2',
 	);
 }
 
@@ -273,6 +278,20 @@ function owc_svc_html_faq( $title, $items ) {
 		$out .= '<div class="owc-svc-faq__item"><h3 class="owc-svc-faq__q">' . $it['q'] . '</h3><div class="owc-svc-faq__a">' . $it['a'] . '</div></div>';
 	}
 	return $out . '</div></div></section>';
+}
+
+/** "Coverage & Direct Billing", shown under the Locations list on every service page. */
+function owc_svc_html_coverage( $o = array() ) {
+	// Per-page wording ($o: title, text, note, link) overrides the shared wording, e.g. Custom
+	// Orthotics, which can't be direct billed.
+	$w = static fn( $k ) => isset( $o[ $k ] ) && '' !== trim( $o[ $k ] ) ? $o[ $k ] : owc_svc_t( 'cov_' . $k );
+	$tag = owc_svc_tag( 'cov_tag' );
+	return '<div class="owc-svc-coverage">'
+		. '<' . $tag . ' class="owc-svc-coverage__title">' . esc_html( $w( 'title' ) ) . '</' . $tag . '>'
+		. '<p class="owc-svc-coverage__text">' . esc_html( $w( 'text' ) ) . '</p>'
+		. '<p class="owc-svc-coverage__note">' . esc_html( $w( 'note' ) ) . '</p>'
+		. '<p class="owc-svc-coverage__more"><a class="owc-svc-coverage__link" href="' . esc_url( get_permalink( 389 ) ) . '">' . esc_html( $w( 'link' ) ) . ' <span aria-hidden="true">&rarr;</span></a></p>'
+		. '</div>';
 }
 
 function owc_svc_html_band() {

@@ -13,6 +13,7 @@
  *   owc_svc_nav      "On this page" bar: built from the page's own headings
  *   owc_svc_bookbar  "Ready to book?" bar   } wording + heading levels: Divi Library
  *   owc_svc_help     help band + gift card  } "Service pages: shared sections"
+ *   owc_svc_coverage Coverage & Direct Billing, under Locations (shared wording too)
  *   owc_svc_cards    "Find what you need next" cards
  *   owc_svc_faq      FAQ list (questions + answers editable here)
  *   owc_svc_grid     shared services photo grid (heading editable)
@@ -112,6 +113,21 @@ add_filter(
 				// gap_before: a page whose band used to be appended after its last section got a
 				// stray <br> from wpautop there; kept so the page looks exactly as before.
 				return ( $v->on( 'gap_before', 'off' ) ? '<br>' : '' ) . owc_svc_html_band();
+			},
+		);
+		$s['owc_svc_coverage'] = array(
+			'name'      => 'OWC Service page: Coverage & Direct Billing',
+			'fullwidth' => false,
+			'fields'    => array(
+				'note'      => owc_f( 'config', 'Shared wording', array( 'description' => $shared . ' Fill in the fields below only to use different wording on this page.' ) ),
+				'title'     => owc_f( 'text', 'This page only: heading' ),
+				'text'      => owc_f( 'textarea', 'This page only: text' ),
+				'cov_note'  => owc_f( 'textarea', 'This page only: note' ),
+				'link_text' => owc_f( 'text', 'This page only: link text' ),
+			),
+			'render'    => static function ( $v ) {
+				$d = static fn( $k ) => wp_specialchars_decode( owc_svc_dec( $v->raw( $k ) ), ENT_QUOTES );
+				return owc_svc_html_coverage( array( 'title' => $d( 'title' ), 'text' => $d( 'text' ), 'note' => $d( 'cov_note' ), 'link' => $d( 'link_text' ) ) );
 			},
 		);
 		$s['owc_svc_cards'] = array(

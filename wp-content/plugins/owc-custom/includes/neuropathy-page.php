@@ -623,7 +623,7 @@ function owc_neuropathy_service_presentation( $content ) {
 	$fragment->loadHTML( '<?xml encoding="UTF-8">' . owc_svc_html_nav( $nav ), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 	$nav_node = $fragment->getElementsByTagName( 'nav' )->item( 0 );
 	if ( $nav_node ) { $root->insertBefore( $dom->importNode( $nav_node, true ), $hero->nextSibling ); }
-	$locations = '<section id="svc-neuro-locations" class="owc-neuro-locations owc-neuro-section"><div class="owc-neuro-container"><h2 class="owc-neuro-h2">Locations offering Neuropathy Treatment</h2><p>Neuropathy appointments are booked by phone. Choose a clinic for its contact details and directions.</p>' . owc_modern_service_location_chips_html( array_filter( array_map( 'get_post', owc_neuropathy_booking_clinic_ids() ) ) ) . '</div></section>';
+	$locations = '<section id="svc-neuro-locations" class="owc-neuro-locations owc-neuro-section"><div class="owc-neuro-container"><h2 class="owc-neuro-h2">Locations offering Neuropathy Treatment</h2><p>Neuropathy appointments are booked by phone. Choose a clinic for its contact details and directions.</p>' . owc_modern_service_location_chips_html( array_filter( array_map( 'get_post', owc_neuropathy_booking_clinic_ids() ) ) ) . ( function_exists( 'owc_svc_html_coverage' ) ? owc_svc_html_coverage() : '' ) . '</div></section>';
 	$end = new DOMDocument();
 	$end->loadHTML( '<?xml encoding="UTF-8"><div id="neuro-extra">' . $locations . owc_svc_html_cards() . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING );
 	$extra = $end->getElementById( 'neuro-extra' );
