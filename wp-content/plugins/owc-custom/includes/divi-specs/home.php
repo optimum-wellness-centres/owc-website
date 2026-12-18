@@ -21,6 +21,25 @@ function owc_spec_hp_item_kinds() {
 	);
 }
 
+/** A "heading level" dropdown (SEO). $levels: tag => label; the first entry is the default. */
+function owc_spec_hp_level( $label, $levels = array( 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4' ), $default = null ) {
+	return owc_f(
+		'text',
+		$label,
+		array(
+			'type'    => 'select',
+			'options' => $levels,
+			'default' => null === $default ? array_key_first( $levels ) : $default,
+		)
+	);
+}
+
+/** The chosen heading level, limited to $levels (falls back to $default). */
+function owc_spec_hp_tag( $v, $key, $levels, $default ) {
+	$tag = strtolower( trim( $v->raw( $key, $default ) ) );
+	return isset( $levels[ $tag ] ) ? $tag : $default;
+}
+
 function owc_spec_hp_items( $items, $kind ) {
 	return array_values( array_filter( $items, static fn( $it ) => $kind === $it->raw( 'kind' ) ) );
 }
@@ -58,6 +77,7 @@ add_filter(
 				'rotate_words'  => owc_f( 'textarea', 'Wide: rotating words', array( 'description' => 'Comma-separated. When filled (and Layout is "wide"), slide 1\'s headline becomes the headline start + a rotating word. Other slides keep their own headings.' ) ),
 				'hero_text'     => owc_f( 'textarea', 'Wide: slide 1 text under the headline' ),
 				'top_line'      => owc_f( 'config', 'Top line', array( 'description' => '"rating" = show the Google rating (4.9 ★★★★★ 4,000+ patient reviews) instead of the eyebrow text; "none" = show nothing.' ) ),
+				'slide_tag'     => owc_spec_hp_level( 'Heading level of slides 2 onward (slide 1 is the page H1)' ),
 			),
 			'render'      => static function ( $v, $items ) {
 				$slots = array();
@@ -99,6 +119,7 @@ add_filter(
 						'rotate_words'  => array_filter( array_map( static fn( $w ) => trim( wp_specialchars_decode( $w, ENT_QUOTES ) ), explode( ',', $v->raw( 'rotate_words' ) ) ) ),
 						'hero_text'     => wp_specialchars_decode( $v->raw( 'hero_text' ), ENT_QUOTES ),
 						'top_line'      => trim( $v->raw( 'top_line' ) ),
+						'slide_tag'     => owc_spec_hp_tag( $v, 'slide_tag', array( 'h2' => 1, 'h3' => 1, 'h4' => 1 ), 'h2' ),
 						'slots'      => $slots,
 					)
 				);
@@ -134,10 +155,15 @@ add_filter(
 				'fv_prepare'    => owc_f( 'text', 'First visit: link text' ),
 				'follow_text'   => owc_f( 'textarea', 'Closing text' ),
 				'follow_link'   => owc_f( 'text', 'Closing link text' ),
+				'heading_tag'   => owc_spec_hp_level( 'Heading: level', array( 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'p' => 'Plain text (not a heading)' ) ),
+				'care_tag'      => owc_spec_hp_level( 'Service link names: level', array( 'strong' => 'Bold text (not a heading)', 'h3' => 'H3', 'h4' => 'H4' ) ),
+				'trust_tag'     => owc_spec_hp_level( 'Highlights heading: level', array( 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'p' => 'Plain text (not a heading)' ), 'h3' ),
+				'fv_tag'        => owc_spec_hp_level( 'First visit heading: level', array( 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'p' => 'Plain text (not a heading)' ) ),
+				'step_tag'      => owc_spec_hp_level( 'First visit steps: level', array( 'h3' => 'H3', 'h4' => 'H4', 'strong' => 'Bold text (not a heading)' ) ),
 			),
 			'render'      => static function ( $v, $items ) {
 				$o = array();
-				foreach ( array( 'heading', 'explore_label', 'welcome', 'browse_label', 'trust_title', 'fv_eyebrow', 'fv_title', 'fv_lede', 'fv_prepare', 'follow_text', 'follow_link' ) as $k ) {
+				foreach ( array( 'heading', 'explore_label', 'welcome', 'browse_label', 'trust_title', 'fv_eyebrow', 'fv_title', 'fv_lede', 'fv_prepare', 'follow_text', 'follow_link', 'heading_tag', 'care_tag', 'trust_tag', 'fv_tag', 'step_tag' ) as $k ) {
 					$o[ $k ] = $v->raw( $k );
 				}
 				foreach ( owc_spec_hp_items( $items, 'care' ) as $it ) {
@@ -182,7 +208,8 @@ add_filter(
 		$s['owc_hp_reviews'] = array(
 			'name'   => 'OWC Home: Reviews',
 			'fields' => array(
-				'title'      => owc_f( 'text', 'Heading (H2)' ),
+				'title'      => owc_f( 'text', 'Heading' ),
+				'title_tag'  => owc_spec_hp_level( 'Heading: level' ),
 				'subtitle'   => owc_f( 'text', 'Subheading' ),
 				'link_label' => owc_f( 'text', 'Link text' ),
 				'link_url'   => owc_f( 'url', 'Link URL' ),
@@ -190,8 +217,9 @@ add_filter(
 			),
 			'render' => static function ( $v ) {
 				$rating = str_replace( ' Google reviews', ' patient reviews', owc_google_rating_shortcode() );
+				$tag    = owc_spec_hp_tag( $v, 'title_tag', array( 'h2' => 1, 'h3' => 1, 'h4' => 1 ), 'h2' );
 				return "\n\t\t<section class=\"owc-hp-reviews owc-hp-band\" aria-labelledby=\"owc-hp-reviews-title\">\n\t\t\t<div class=\"owc-hp-container\">\n\t\t\t\t<header class=\"owc-hp-section-head\">\n"
-					. "\t\t\t\t\t<div class=\"owc-hp-review-title\"><h2 id=\"owc-hp-reviews-title\">" . $v->t( 'title' ) . '</h2><p>' . $v->t( 'subtitle' ) . "</p></div>\n"
+					. "\t\t\t\t\t<div class=\"owc-hp-review-title\"><{$tag} id=\"owc-hp-reviews-title\" class=\"owc-hp-h2\">" . $v->t( 'title' ) . "</{$tag}><p>" . $v->t( 'subtitle' ) . "</p></div>\n"
 					. "\t\t\t\t\t<div class=\"owc-hp-review-summary\">\n\t\t\t\t\t\t{$rating}\t\t\t\t\t\t<a class=\"owc-hp-link\" href=\"" . esc_url( $v->raw( 'link_url' ) ) . '" target="_blank" rel="noopener">' . $v->t( 'link_label' ) . " <span aria-hidden=\"true\">&rarr;</span></a>\n"
 					. "\t\t\t\t\t</div>\n\t\t\t\t</header>\n"
 					. "\t\t\t\t<div class=\"owc-hp-review-widget\"><div class=\"et_pb_code_inner\">" . do_shortcode( $v->raw( 'widget' ) ) . "</div></div>\n"
@@ -205,7 +233,8 @@ add_filter(
 			'child'       => 'owc_hp_item',
 			'child_label' => 'Directory link',
 			'fields'      => array(
-				'title'    => owc_f( 'text', 'Heading (H2)' ),
+				'title'     => owc_f( 'text', 'Heading (H2)' ),
+				'group_tag' => owc_spec_hp_level( 'Group labels (e.g. Clinical Services): level', array( 'h3' => 'H3', 'h4' => 'H4' ) ),
 				'photo_id' => owc_f( 'config', 'Photo (media library ID)' ),
 			),
 			'render'      => static function ( $v, $items ) {
@@ -222,13 +251,14 @@ add_filter(
 				}
 				$g_html = '';
 				$i      = 0;
+				$gtag   = owc_spec_hp_tag( $v, 'group_tag', array( 'h3' => 1, 'h4' => 1 ), 'h3' );
 				foreach ( $groups as $label => $links ) {
 					$li = '';
 					foreach ( $links as $l ) {
 						$li .= '<li><a href="' . esc_url( $l->raw( 'url' ) ) . '">' . $l->t( 'title' ) . '</a></li>';
 					}
 					$g_html .= "\n\t\t\t\t\t\t\t<section class=\"owc-directory-group\" aria-labelledby=\"owc-directory-label-{$i}\">\n"
-						. "\t\t\t\t\t\t\t<h3 id=\"owc-directory-label-{$i}\">" . esc_html( $label ) . "</h3>\n"
+						. "\t\t\t\t\t\t\t<{$gtag} id=\"owc-directory-label-{$i}\" class=\"owc-hp-h3\">" . esc_html( $label ) . "</{$gtag}>\n"
 						. "\t\t\t\t\t\t\t<ul class=\"owc-directory-links\">{$li}</ul>\n\t\t\t\t\t\t</section>\n\t\t\t\t\t";
 					++$i;
 				}
@@ -246,18 +276,20 @@ add_filter(
 			'child'       => 'owc_hp_item',
 			'child_label' => 'Option card',
 			'fields'      => array(
-				'heading'   => owc_f( 'text', 'Heading (H2)', array( 'description' => '<br> allowed.' ) ),
-				'text'      => owc_f( 'textarea', 'Text' ),
+				'heading'     => owc_f( 'text', 'Heading', array( 'description' => '<br> allowed.' ) ),
+				'heading_tag' => owc_spec_hp_level( 'Heading: level' ),
+				'text'        => owc_f( 'textarea', 'Text' ),
 				'btn_label' => owc_f( 'text', 'Button text' ),
 				'btn_url'   => owc_f( 'url', 'Button URL', array( 'description' => 'Opens the clinic picker; this URL is the fallback.' ) ),
 			),
 			'render'      => static function ( $v, $items ) {
 				$opts = '';
+				$tag  = owc_spec_hp_tag( $v, 'heading_tag', array( 'h2' => 1, 'h3' => 1, 'h4' => 1 ), 'h2' );
 				foreach ( owc_spec_hp_items( $items, 'option' ) as $it ) {
 					$opts .= "\n\t\t\t\t\t<a href=\"" . esc_url( $it->raw( 'url' ) ) . '"><strong>' . $it->t( 'title' ) . '</strong><span>' . $it->t( 'text' ) . '</span><span class="owc-hp-option-arrow" aria-hidden="true">&rarr;</span></a>';
 				}
 				return "\n\t\t<section class=\"owc-hp-injuries owc-hp-band\" aria-labelledby=\"owc-hp-injuries-title\">\n\t\t\t<div class=\"owc-hp-container owc-hp-injuries-grid\">\n\t\t\t\t<div>\n"
-					. "\t\t\t\t\t<h2 id=\"owc-hp-injuries-title\">" . $v->t( 'heading' ) . "</h2>\n"
+					. "\t\t\t\t\t<{$tag} id=\"owc-hp-injuries-title\" class=\"owc-hp-h2\">" . $v->t( 'heading' ) . "</{$tag}>\n"
 					. "\t\t\t\t\t<p>" . $v->t( 'text' ) . "</p>\n"
 					. "\t\t\t\t\t<a class=\"owc-btn\" data-owc-book-open aria-haspopup=\"dialog\" href=\"" . esc_url( $v->raw( 'btn_url' ) ) . '">' . $v->t( 'btn_label' ) . "</a>\n"
 					. "\t\t\t\t</div>\n\t\t\t\t<div class=\"owc-hp-injury-options\">{$opts}\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</section>\n";
@@ -268,11 +300,12 @@ add_filter(
 		$s['owc_hp_journal'] = array(
 			'name'   => 'OWC Home: Latest articles',
 			'fields' => array(
-				'heading'   => owc_f( 'text', 'Heading (H2)', array( 'description' => 'The three newest blog posts are shown automatically.' ) ),
-				'all_label' => owc_f( 'text', '"All articles" link' ),
+				'heading'     => owc_f( 'text', 'Heading', array( 'description' => 'The three newest blog posts are shown automatically.' ) ),
+				'heading_tag' => owc_spec_hp_level( 'Heading: level' ),
+				'all_label'   => owc_f( 'text', '"All articles" link' ),
 			),
 			'render' => static function ( $v ) {
-				return "\n\t\t<div class=\"owc-hp-journal owc-hp-container owc-hp-space\">" . owc_home_blog_shortcode( array_filter( array( 'heading' => $v->raw( 'heading' ), 'all_label' => $v->raw( 'all_label' ) ), 'strlen' ) ) . "</div>\n";
+				return "\n\t\t<div class=\"owc-hp-journal owc-hp-container owc-hp-space\">" . owc_home_blog_shortcode( array_filter( array( 'heading' => $v->raw( 'heading' ), 'all_label' => $v->raw( 'all_label' ), 'tag' => owc_spec_hp_tag( $v, 'heading_tag', array( 'h2' => 1, 'h3' => 1, 'h4' => 1 ), 'h2' ) ), 'strlen' ) ) . "</div>\n";
 			},
 		);
 
@@ -282,7 +315,9 @@ add_filter(
 			'child'       => 'owc_hp_item',
 			'child_label' => 'Question',
 			'fields'      => array(
-				'heading'        => owc_f( 'text', 'Heading (H2)', array( 'description' => '<br> allowed.' ) ),
+				'heading'        => owc_f( 'text', 'Heading', array( 'description' => '<br> allowed.' ) ),
+				'heading_tag'    => owc_spec_hp_level( 'Heading: level' ),
+				'q_tag'          => owc_spec_hp_level( 'Questions: level', array( 'none' => 'Not headings', 'h3' => 'H3', 'h4' => 'H4' ) ),
 				'text'           => owc_f( 'textarea', 'Text' ),
 				'link_label'     => owc_f( 'text', 'FAQ link text' ),
 				'link_url'       => owc_f( 'url', 'FAQ link URL' ),
@@ -290,12 +325,15 @@ add_filter(
 				'map_link_url'   => owc_f( 'url', 'Map link URL' ),
 			),
 			'render'      => static function ( $v, $items ) {
-				$q = '';
+				$q    = '';
+				$tag  = owc_spec_hp_tag( $v, 'heading_tag', array( 'h2' => 1, 'h3' => 1, 'h4' => 1 ), 'h2' );
+				$qtag = owc_spec_hp_tag( $v, 'q_tag', array( 'none' => 1, 'h3' => 1, 'h4' => 1 ), 'none' );
 				foreach ( owc_spec_hp_items( $items, 'question' ) as $it ) {
-					$q .= "\n\t\t\t\t\t\t\t\t\t<details><summary>" . $it->t( 'title' ) . '<span aria-hidden="true">+</span></summary><div class="owc-hp-answer">' . $it->content() . "</div></details>\n\t\t\t\t\t\t\t";
+					$qt = 'none' === $qtag ? $it->t( 'title' ) : "<{$qtag} class=\"owc-hp-q\">" . $it->t( 'title' ) . "</{$qtag}>";
+					$q .= "\n\t\t\t\t\t\t\t\t\t<details><summary>" . $qt . '<span aria-hidden="true">+</span></summary><div class="owc-hp-answer">' . $it->content() . "</div></details>\n\t\t\t\t\t\t\t";
 				}
 				return "\n\t\t<section class=\"owc-hp-faq owc-hp-container owc-hp-space\" aria-labelledby=\"owc-hp-faq-title\">\n"
-					. "\t\t\t<div class=\"owc-hp-faq-intro\"><h2 id=\"owc-hp-faq-title\">" . $v->t( 'heading' ) . '</h2><p>' . $v->t( 'text' ) . '</p><a class="owc-hp-link" href="' . esc_url( $v->raw( 'link_url' ) ) . '">' . $v->t( 'link_label' ) . ' <span aria-hidden="true">&rarr;</span></a>'
+					. "\t\t\t<div class=\"owc-hp-faq-intro\"><{$tag} id=\"owc-hp-faq-title\" class=\"owc-hp-h2\">" . $v->t( 'heading' ) . "</{$tag}><p>" . $v->t( 'text' ) . '</p><a class="owc-hp-link" href="' . esc_url( $v->raw( 'link_url' ) ) . '">' . $v->t( 'link_label' ) . ' <span aria-hidden="true">&rarr;</span></a>'
 					. '<div class="owc-hp-map-panel"><div id="owc-locations-map" class="owc-hp-clinic-map" data-compact="true" role="region" aria-label="Map of Optimum clinic locations"></div><a class="owc-hp-link" href="' . esc_url( $v->raw( 'map_link_url' ) ) . '">' . $v->t( 'map_link_label' ) . " <span aria-hidden=\"true\">&rarr;</span></a></div></div>\n"
 					. "\t\t\t<div class=\"owc-hp-questions\">{$q}\t\t\t</div>\n\t\t</section>\n";
 			},

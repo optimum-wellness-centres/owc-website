@@ -59,7 +59,8 @@ function owc_blog_card_html( $post ) {
 }
 
 function owc_home_blog_shortcode( $atts = array() ) {
-	$t = shortcode_atts( array( 'heading' => 'From the journal', 'all_label' => 'All articles' ), (array) $atts );
+	$t   = shortcode_atts( array( 'heading' => 'From the journal', 'all_label' => 'All articles', 'tag' => 'h2' ), (array) $atts );
+	$tag = in_array( $t['tag'], array( 'h2', 'h3', 'h4' ), true ) ? $t['tag'] : 'h2';
 	$atts = shortcode_atts( array( 'posts' => 3 ), $atts, 'owc_home_blog' );
 
 	$posts = get_posts(
@@ -83,7 +84,7 @@ function owc_home_blog_shortcode( $atts = array() ) {
 
 	return '<section class="owc-home-blog">'
 		. '<div class="owc-home-blog-head">'
-		. '<h2 class="owc-home-blog-heading">' . wp_kses_post( $t['heading'] ) . '</h2>'
+		. '<' . $tag . ' class="owc-home-blog-heading owc-hp-h2">' . wp_kses_post( $t['heading'] ) . '</' . $tag . '>'
 		. '<a class="owc-home-blog-all" href="' . esc_url( get_permalink( 40 ) ) . '">' . wp_kses_post( $t['all_label'] ) . ' <span aria-hidden="true">&rarr;</span></a>'
 		. '</div>'
 		. '<ul class="owc-home-blog-grid">' . $cards . '</ul>'

@@ -73,7 +73,7 @@
 	padding: 32px 0;
 }
 
-.owc-home-section h2 {
+.owc-home-section :is(h2,:where(.owc-hp-h2)) {
 	margin: 0 0 32px;
 	font-size: 2.25rem !important;
 	font-weight: 700 !important;
@@ -88,7 +88,7 @@
 		padding: 40px 0;
 	}
 
-	.owc-home-section h2 {
+	.owc-home-section :is(h2,:where(.owc-hp-h2)) {
 		font-size: 1.65rem !important;
 	}
 }
@@ -255,7 +255,7 @@
    block); here it's paired with a button on the same row, so left-aligned
    reads as the deliberate pairing instead of two unrelated centered
    things. */
-.owc-home-reviews-section .owc-home-section h2 {
+.owc-home-reviews-section .owc-home-section :is(h2,:where(.owc-hp-h2)) {
 	color: #ffffff !important;
 	margin: 0 !important;
 	text-align: left !important;
@@ -287,7 +287,7 @@
 		display: block;
 	}
 
-	.owc-home-reviews-section .owc-home-section h2,
+	.owc-home-reviews-section .owc-home-section :is(h2,:where(.owc-hp-h2)),
 	.owc-home-reviews-section .owc-home-reviews-heading p {
 		text-align: center !important;
 	}
@@ -428,8 +428,8 @@
 	padding: 0 0 clamp(36px, 4vw, 60px) !important;
 }
 
-.owc-home-services-modern > .et_pb_row:first-child h2,
-.owc-home-services-modern > .et_pb_row:first-child h3,
+.owc-home-services-modern > .et_pb_row:first-child :is(h2,:where(.owc-hp-h2)),
+.owc-home-services-modern > .et_pb_row:first-child :is(h3,:where(.owc-hp-h3)),
 .owc-home-services-modern > .et_pb_row:first-child h4 {
 	font-size: clamp(2.6rem, 5vw, 4.5rem) !important;
 	font-weight: 600 !important;
@@ -504,7 +504,7 @@
 	margin-bottom: 0 !important;
 }
 
-.owc-home-services-modern .owc-service-featured h3,
+.owc-home-services-modern .owc-service-featured :is(h3,:where(.owc-hp-h3)),
 .owc-home-services-modern .owc-service-featured h4,
 .owc-home-services-modern .owc-service-featured h5,
 .owc-home-services-modern .owc-service-featured h6 {
@@ -520,7 +520,7 @@
 	text-transform: none !important;
 }
 
-.owc-home-services-modern .owc-service-featured h3 a::after,
+.owc-home-services-modern .owc-service-featured :is(h3,:where(.owc-hp-h3)) a::after,
 .owc-home-services-modern .owc-service-featured h4 a::after,
 .owc-home-services-modern .owc-service-featured h5 a::after,
 .owc-home-services-modern .owc-service-featured h6 a::after {
@@ -538,14 +538,14 @@
 	transition: transform 220ms ease;
 }
 
-.owc-home-services-modern .owc-service-tile:hover h3 a::after,
+.owc-home-services-modern .owc-service-tile:hover :is(h3,:where(.owc-hp-h3)) a::after,
 .owc-home-services-modern .owc-service-tile:hover h4 a::after,
 .owc-home-services-modern .owc-service-tile:hover h5 a::after,
 .owc-home-services-modern .owc-service-tile:hover h6 a::after {
 	transform: translate(3px, -3px);
 }
 
-.owc-home-services-modern .owc-service-tile h3 a,
+.owc-home-services-modern .owc-service-tile :is(h3,:where(.owc-hp-h3)) a,
 .owc-home-services-modern .owc-service-tile h4 a,
 .owc-home-services-modern .owc-service-tile h5 a,
 .owc-home-services-modern .owc-service-tile h6 a {
@@ -575,9 +575,9 @@
 	background: #f3e2eb !important;
 }
 
-.owc-home-conditions-modern .owc-home-section h2,
-.owc-home-directory-modern .owc-home-section h2,
-.owc-home-journal-modern .owc-home-section h2 {
+.owc-home-conditions-modern .owc-home-section :is(h2,:where(.owc-hp-h2)),
+.owc-home-directory-modern .owc-home-section :is(h2,:where(.owc-hp-h2)),
+.owc-home-journal-modern .owc-home-section :is(h2,:where(.owc-hp-h2)) {
 	font-size: clamp(2.2rem, 4vw, 4rem) !important;
 	line-height: 1.08 !important;
 	letter-spacing: -0.035em !important;
@@ -662,7 +662,7 @@
 	box-shadow: none !important;
 }
 
-.owc-home-conditions-modern .owc-condition-header h3 {
+.owc-home-conditions-modern .owc-condition-header :is(h3,:where(.owc-hp-h3)) {
 	margin: 0 !important;
 	padding: 0 !important;
 	font-size: 14px !important;
@@ -746,7 +746,7 @@
 	line-height: 1.7 !important;
 }
 
-.owc-home-directory-modern .owc-home-directory-group h3,
+.owc-home-directory-modern .owc-home-directory-group :is(h3,:where(.owc-hp-h3)),
 .owc-home-directory-modern .owc-home-directory-group h4,
 .owc-home-directory-modern .owc-home-directory-group h5 {
 	font-size: clamp(1.25rem, 1.7vw, 1.7rem) !important;
@@ -834,7 +834,7 @@
 	gap: 36px;
 }
 
-.owc-directory-ready .owc-directory-group h3 {
+.owc-directory-ready .owc-directory-group :is(h3,:where(.owc-hp-h3)) {
 	margin: 0 0 18px !important;
 	padding: 0 0 22px !important;
 	border-bottom: 1px solid rgb(255 255 255 / 40%);
@@ -1007,7 +1007,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.owc-home-services-modern .owc-service-featured .et_pb_image img,
-	.owc-home-services-modern .owc-service-tile h3 a::after,
+	.owc-home-services-modern .owc-service-tile :is(h3,:where(.owc-hp-h3)) a::after,
 	.owc-home-services-modern .owc-service-tile h4 a::after,
 	.owc-home-services-modern .owc-service-tile h5 a::after,
 	.owc-home-services-modern .owc-service-tile h6 a::after {
@@ -1212,7 +1212,7 @@
 	color: #511439;
 }
 
-.owc-home-conditions-modern .owc-condition-header h3 {
+.owc-home-conditions-modern .owc-condition-header :is(h3,:where(.owc-hp-h3)) {
 	font-size: 0.75rem !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.12em !important;

@@ -15,8 +15,8 @@
 	background: #f3e2eb !important;
 }
 
-#main-content .owc-homepage .owc-home-conditions-modern .owc-home-section h2,
-#main-content .owc-homepage .owc-home-directory-modern .owc-home-section h2 {
+#main-content .owc-homepage .owc-home-conditions-modern .owc-home-section :is(h2,:where(.owc-hp-h2)),
+#main-content .owc-homepage .owc-home-directory-modern .owc-home-section :is(h2,:where(.owc-hp-h2)) {
 	font-size: clamp(2.2rem, 4vw, 4rem) !important;
 	line-height: 1.08 !important;
 	letter-spacing: -0.035em !important;
@@ -95,7 +95,7 @@
 	box-shadow: none !important;
 }
 
-#main-content .owc-homepage .owc-home-conditions-modern .owc-condition-header h3 {
+#main-content .owc-homepage .owc-home-conditions-modern .owc-condition-header :is(h3,:where(.owc-hp-h3)) {
 	margin: 0 !important;
 	padding: 0 !important;
 	font-size: 14px !important;
@@ -178,7 +178,7 @@
 	line-height: 1.7 !important;
 }
 
-#main-content .owc-homepage .owc-home-directory-modern .owc-home-directory-group h3,
+#main-content .owc-homepage .owc-home-directory-modern .owc-home-directory-group :is(h3,:where(.owc-hp-h3)),
 #main-content .owc-homepage .owc-home-directory-modern .owc-home-directory-group h4,
 #main-content .owc-homepage .owc-home-directory-modern .owc-home-directory-group h5 {
 	font-size: clamp(1.25rem, 1.7vw, 1.7rem) !important;
@@ -264,7 +264,7 @@
 	gap: 36px;
 }
 
-#main-content .owc-homepage .owc-directory-ready .owc-directory-group h3 {
+#main-content .owc-homepage .owc-directory-ready .owc-directory-group :is(h3,:where(.owc-hp-h3)) {
 	margin: 0 0 18px !important;
 	padding: 0 0 22px !important;
 	border-bottom: 1px solid rgb(255 255 255 / 40%);
@@ -444,7 +444,7 @@
 	color: #511439;
 }
 
-#main-content .owc-homepage .owc-home-conditions-modern .owc-condition-header h3 {
+#main-content .owc-homepage .owc-home-conditions-modern .owc-condition-header :is(h3,:where(.owc-hp-h3)) {
 	font-size: 0.75rem !important;
 	font-weight: 600 !important;
 	letter-spacing: 0.12em !important;
@@ -497,18 +497,18 @@
 }
 
 /* Retain the local font families while preserving staging's type sizes. */
-#main-content .owc-homepage .owc-staging-reference :is(h2,h4) {
+#main-content .owc-homepage .owc-staging-reference :is(h2,h4):not(:where(.owc-hp-h3)) {
  font-family: var(--owc-font-display) !important;
 }
-#main-content .owc-homepage .owc-staging-reference h3 {
+#main-content .owc-homepage .owc-staging-reference :is(h3,:where(.owc-hp-h3)) {
  font-family: var(--owc-font-body) !important;
 }
 /* Palette overrides; layout rules above are unchanged from staging. */
 #main-content .owc-homepage .owc-staging-reference.et_pb_section { background: #fff !important; background-image: none !important; color: #171717; }
-#main-content .owc-homepage .owc-staging-reference.owc-staging-reference :is(h2,h3,h4,p,li,a,strong,span),
+#main-content .owc-homepage .owc-staging-reference.owc-staging-reference :is(h2,h3,h4,p,li,a,strong,span,:where(.owc-hp-h2,.owc-hp-h3)),
 #main-content .owc-homepage .owc-staging-reference .owc-condition-header::before,
 #main-content .owc-homepage .owc-staging-reference a::after { color: #171717 !important; }
-#main-content .owc-homepage .owc-staging-reference .owc-directory-group h3 { border-bottom-color: #737373; }
+#main-content .owc-homepage .owc-staging-reference .owc-directory-group :is(h3,:where(.owc-hp-h3)) { border-bottom-color: #737373; }
 #main-content .owc-homepage .owc-staging-reference .owc-directory-links li { border-bottom-color: #dedede; }
 #main-content .owc-homepage .owc-staging-reference .owc-directory-accent::before { border-top-color: #171717 !important; }
 #main-content .owc-homepage .owc-staging-reference .owc-condition { border-top-color: #171717; }
@@ -518,24 +518,24 @@
 
 /* Staging wraps condition/category labels normally. */
 #main-content .owc-homepage .owc-staging-reference .owc-conditions-title,
-#main-content .owc-homepage .owc-staging-reference .owc-condition-header h3,
-#main-content .owc-homepage .owc-staging-reference .owc-directory-group h3 { text-wrap: wrap; }
+#main-content .owc-homepage .owc-staging-reference .owc-condition-header :is(h3,:where(.owc-hp-h3)),
+#main-content .owc-homepage .owc-staging-reference .owc-directory-group :is(h3,:where(.owc-hp-h3)) { text-wrap: wrap; }
 
 #main-content .owc-homepage .owc-staging-reference.owc-staging-reference a:hover { color: #171717 !important; }
 
 /* Service directory: white background and black details, retaining the established geometry. */
 #main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference.et_pb_section { background: #fff !important; color: #000; }
-#main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference.owc-staging-reference :is(h2,h3,p,li,a,strong,span),
+#main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference.owc-staging-reference :is(h2,h3,p,li,a,strong,span,:where(.owc-hp-h2,.owc-hp-h3)),
 #main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference a::after,
 #main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference.owc-staging-reference a:hover { color: #000 !important; }
-#main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference .owc-directory-group h3,
+#main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference .owc-directory-group :is(h3,:where(.owc-hp-h3)),
 #main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference .owc-directory-links li { border-bottom-color: #000; }
 #main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference .owc-directory-accent::before { border-top-color: #000 !important; }
 #main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference a:hover { background-color: #f5f5f5; }
 #main-content .owc-homepage .owc-home-directory-modern.owc-staging-reference :focus-visible { outline-color: #000 !important; }
 
 /* Strengthen the two service-directory column headings. */
-#main-content .owc-homepage .owc-home-directory-modern .owc-directory-group h3 {
+#main-content .owc-homepage .owc-home-directory-modern .owc-directory-group :is(h3,:where(.owc-hp-h3)) {
  font-family: var(--owc-font-display) !important;
  font-size: clamp(15px, 1.25vw, 18px) !important;
  letter-spacing: 0 !important;

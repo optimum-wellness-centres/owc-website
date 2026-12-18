@@ -107,3 +107,14 @@ function owc_get_practitioner_location_names( $practitioner_id ) {
 	$last = array_pop( $names );
 	return implode( ', ', $names ) . ' & ' . $last;
 }
+
+/**
+ * [owc_year] = the current year, for the footer copyright line (Theme Builder
+ * footer layout 175) so it never goes stale again.
+ */
+add_shortcode(
+	'owc_year',
+	static function () {
+		return esc_html( wp_date( 'Y' ) );
+	}
+);

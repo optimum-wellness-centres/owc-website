@@ -56,10 +56,13 @@ function owc_home_hero_html( $o = array() ) {
 			// Top-left line: '' = the eyebrow text; 'rating' = the combined
 			// Google rating (same figures as the homepage panels); 'none' = nothing.
 			'top_line'      => '',
+			// Heading level of slides 2+ (slide 1 is always the page H1).
+			'slide_tag'     => 'h2',
 		),
 		array_filter( (array) $o, static fn( $x ) => '' !== $x && array() !== $x )
 	);
-	$wide   = 'wide' === $o['layout'];
+	$wide      = 'wide' === $o['layout'];
+	$slide_tag = in_array( $o['slide_tag'], array( 'h2', 'h3', 'h4' ), true ) ? $o['slide_tag'] : 'h2';
 	$rotate = $wide && ! empty( $o['rotate_words'] );
 
 	// Wide layout with rotating words: slide 1's headline becomes
@@ -145,7 +148,7 @@ function owc_home_hero_html( $o = array() ) {
 			. ( ( $rotate && 0 === $index )
 				? '<h1 class="owc-hero-heading owc-hero-heading--rotate">' . $rotate_heading . '</h1>'
 					. '<p class="owc-hero-description">' . nl2br( esc_html( '' !== $o['hero_text'] ? $o['hero_text'] : $slot['description'] ) ) . '</p>'
-				: '<' . ( 0 === $index ? 'h1' : 'h2' ) . ' class="owc-hero-heading">' . ( isset( $slot['heading_html'] ) ? wp_kses_post( $slot['heading_html'] ) : esc_html( $slot['heading'] ) ) . '</' . ( 0 === $index ? 'h1' : 'h2' ) . '>'
+				: '<' . ( 0 === $index ? 'h1' : $slide_tag ) . ' class="owc-hero-heading' . ( 0 === $index ? '' : ' owc-hp-h2' ) . '">' . ( isset( $slot['heading_html'] ) ? wp_kses_post( $slot['heading_html'] ) : esc_html( $slot['heading'] ) ) . '</' . ( 0 === $index ? 'h1' : $slide_tag ) . '>'
 					. '<p class="owc-hero-description">' . nl2br( esc_html( $slot['description'] ) ) . '</p>' )
 			. ( isset( $slot['buttons'] ) ? $slot['buttons'] : $button_row )
 			. '</div></div>'

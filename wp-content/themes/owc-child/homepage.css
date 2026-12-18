@@ -6,10 +6,10 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-homepage .owc-hp-space { padding-block: clamp(56px, 7vw, 96px); }
 .owc-homepage .owc-hp-band { padding-block: clamp(56px, 7vw, 88px); }
 .owc-homepage p { padding-bottom: 0; }
-#main-content .owc-homepage h2 { font-size: clamp(34px, 3.5vw, 50px) !important; line-height: 1.12 !important; padding: 0; margin: 0 0 24px; color: var(--owc-ink); letter-spacing: -.025em; text-wrap: pretty; }
+#main-content .owc-homepage :is(h2,:where(.owc-hp-h2)) { font-size: clamp(34px, 3.5vw, 50px) !important; line-height: 1.12 !important; padding: 0; margin: 0 0 24px; color: var(--owc-ink); letter-spacing: -.025em; text-wrap: pretty; }
 .owc-homepage a.owc-hp-link { display: inline-block; font: 600 14px/1.6 var(--owc-font-body); color: var(--owc-brand); text-decoration: underline; text-underline-offset: 5px; }
 .owc-hp-section-head { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
-#main-content .owc-homepage .owc-hp-section-head h2 { margin-bottom: 0; }
+#main-content .owc-homepage .owc-hp-section-head :is(h2,:where(.owc-hp-h2)) { margin-bottom: 0; }
 .owc-hp-section-head > a { flex-shrink: 0; }
 .owc-homepage .owc-hero { min-height: 540px; height: 72vh; max-height: 720px; }
 .owc-homepage .owc-hero-content { width: min(88%, 1200px); padding: 64px 0 104px; }
@@ -30,7 +30,7 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-hp-service-list a:hover { color: var(--owc-brand); padding-inline: 8px; }
 .owc-hp-injuries { background: var(--owc-brand); color: #fff; }
 .owc-hp-injuries-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 112px); align-items: center; }
-#main-content .owc-homepage .owc-hp-injuries h2 { color: #fff; }
+#main-content .owc-homepage .owc-hp-injuries :is(h2,:where(.owc-hp-h2)) { color: #fff; }
 .owc-hp-injuries p { max-width: 46ch; color: rgba(255, 255, 255, .85); font-size: 16px; line-height: 1.75; margin-bottom: 28px; }
 .owc-homepage .owc-hp-injuries .owc-btn { color: var(--owc-brand) !important; background: #fff !important; border-color: #fff !important; }
 .owc-hp-injury-options a { display: block; position: relative; padding: 24px 40px 24px 0; border-top: 1px solid rgba(255, 255, 255, .3); color: #fff; text-decoration: none; }
@@ -70,7 +70,7 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-homepage .owc-cform-grid { gap: clamp(32px, 6vw, 88px); }
 .owc-homepage .owc-cform-form { background: #fff; border: 1px solid var(--owc-line); padding: clamp(24px, 3vw, 40px); border-radius: 5px; }
 .owc-homepage .owc-cform-details { padding-top: 16px; }
-.owc-homepage .owc-cform-details > h3, .owc-homepage .owc-cform-form > h3 { font-family: var(--owc-font-body) !important; font-size: 19px; letter-spacing: -.015em; }
+.owc-homepage .owc-cform-details > :is(h3,:where(.owc-hp-h3)), .owc-homepage .owc-cform-form > :is(h3,:where(.owc-hp-h3)) { font-family: var(--owc-font-body) !important; font-size: 19px; letter-spacing: -.015em; }
 .owc-homepage .owc-cform-award { max-width: 120px; height: auto; margin-top: 20px; }
 @media (max-width: 900px) {
 	.owc-homepage .owc-hp-services, .owc-hp-injuries-grid, .owc-homepage .owc-hp-faq { grid-template-columns: 1fr; gap: 32px; }
@@ -129,11 +129,11 @@ body.home #main-content { background: var(--owc-paper); }
 
 /* A shallow service dock, with chiropractic given the lead position. */
 .owc-homepage .owc-care-intro { grid-template-columns: .75fr 2fr; gap: 40px; padding: 52px 0 60px; align-items: center; }
-#main-content .owc-care-story .owc-care-intro h2 { font-size: clamp(28px, 2.5vw, 36px) !important; line-height: 1.12 !important; margin-bottom: 18px; }
+#main-content .owc-care-story .owc-care-intro :is(h2,:where(.owc-hp-h2)) { font-size: clamp(28px, 2.5vw, 36px) !important; line-height: 1.12 !important; margin-bottom: 18px; }
 .owc-homepage .owc-care-services { display: grid; grid-template-columns: 1.1fr 1fr 1fr; border: 0; }
 .owc-homepage .owc-care-services a { position: relative; display: block; padding: 20px 22px 26px; border: 0; border-left: 1px solid #d8cfd6; min-height: 120px; }
 .owc-homepage .owc-care-services a:first-child { background: #eee7ed; border-left: 0; }
-.owc-homepage .owc-care-services strong { font-size: clamp(17px, 1.65vw, 23px); padding-right: 18px; }
+.owc-homepage .owc-care-services :is(strong,:where(.owc-hp-strong)) { font-size: clamp(17px, 1.65vw, 23px); padding-right: 18px; }
 .owc-homepage .owc-care-services small { margin-top: 12px; font-size: 12px; }
 .owc-homepage .owc-care-services a > span[aria-hidden] { position: absolute; right: 18px; top: 17px; font-size: 20px; }
 .owc-homepage .owc-care-services a:hover { background: #e8dce5; }
@@ -143,7 +143,7 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-homepage .owc-first-visit__image { grid-column: 2; grid-row: 1; margin: -12px 0 36px; }
 .owc-homepage .owc-first-visit__image img { object-position: 50% 35%; }
 .owc-homepage .owc-first-visit__content { grid-column: 1; grid-row: 1; padding: 48px clamp(28px, 4vw, 60px); }
-#main-content .owc-care-story .owc-first-visit h2 { font-size: clamp(38px, 4vw, 58px) !important; line-height: 1.05 !important; letter-spacing: -.035em; }
+#main-content .owc-care-story .owc-first-visit :is(h2,:where(.owc-hp-h2)) { font-size: clamp(38px, 4vw, 58px) !important; line-height: 1.05 !important; letter-spacing: -.035em; }
 .owc-homepage .owc-first-visit__eyebrow { font-weight: 500; margin-bottom: 22px; }
 .owc-homepage .owc-first-visit__lede { max-width: 43ch; font-size: 14px; }
 .owc-homepage .owc-first-visit__steps > li { border-color: #cfc0cb; }
@@ -151,7 +151,7 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-homepage .owc-hp-reviews { background: #fff; border-top: 1px solid #e0d9df; }
 .owc-homepage .owc-hp-injuries { background: #30242e; }
 .owc-homepage .owc-hp-injuries-grid { grid-template-columns: 1.15fr 1fr; }
-#main-content .owc-homepage .owc-hp-injuries h2 { font-size: clamp(40px, 4.4vw, 62px) !important; max-width: 15ch; }
+#main-content .owc-homepage .owc-hp-injuries :is(h2,:where(.owc-hp-h2)) { font-size: clamp(40px, 4.4vw, 62px) !important; max-width: 15ch; }
 .owc-homepage .owc-hp-journal { background: #f0edf1; width: 100%; max-width: none; padding-inline: max(6%, calc((100% - 1200px)/2)); }
 .owc-homepage .owc-blog-card .owc-blog-photo { border-radius: 0; aspect-ratio: 1.35; overflow: hidden; }
 .owc-homepage .owc-blog-card .owc-blog-photo img { transition: transform .3s; }
@@ -167,7 +167,7 @@ body.home #main-content { background: var(--owc-paper); }
  #main-content .owc-homepage .owc-hero-heading { font-size: 54px !important; }
  .owc-homepage .owc-care-intro { grid-template-columns: 1fr; gap: 24px; }
  .owc-care-intro__lead { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
- #main-content .owc-care-story .owc-care-intro h2 { margin-bottom: 0; }
+ #main-content .owc-care-story .owc-care-intro :is(h2,:where(.owc-hp-h2)) { margin-bottom: 0; }
  .owc-homepage .owc-hp-injuries-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
@@ -187,17 +187,17 @@ body.home #main-content { background: var(--owc-paper); }
  .owc-homepage .owc-hero-motion { top: auto; bottom: 16px; right: 16px; }
  .owc-homepage .owc-care-intro { padding: 34px 0 44px; }
  .owc-care-intro__lead { display: block; }
- #main-content .owc-care-story .owc-care-intro h2 { font-size: 32px !important; margin-bottom: 14px; }
+ #main-content .owc-care-story .owc-care-intro :is(h2,:where(.owc-hp-h2)) { font-size: 32px !important; margin-bottom: 14px; }
  .owc-homepage .owc-care-services { grid-template-columns: 1fr; }
  .owc-homepage .owc-care-services a { min-height: 0; padding: 20px; border-left: 0; border-bottom: 1px solid #d8cfd6; }
- .owc-homepage .owc-care-services strong { font-size: 21px; }
+ .owc-homepage .owc-care-services :is(strong,:where(.owc-hp-strong)) { font-size: 21px; }
  .owc-homepage .owc-care-services small { margin-top: 5px; }
  .owc-homepage .owc-care-services a > span[aria-hidden] { top: 27px; }
  .owc-homepage .owc-first-visit { display: flex; flex-direction: column; }
  .owc-homepage .owc-first-visit__image { order: 0; margin: 0; }
  .owc-homepage .owc-first-visit__image img { height: 460px; max-height: none; object-position: 50% 28%; }
  .owc-homepage .owc-first-visit__content { order: 1; padding: 32px 24px; }
- #main-content .owc-care-story .owc-first-visit h2 { font-size: 40px !important; }
+ #main-content .owc-care-story .owc-first-visit :is(h2,:where(.owc-hp-h2)) { font-size: 40px !important; }
  .owc-homepage .owc-hp-faq { padding-top: 52px; }
  .owc-homepage .owc-hp-journal { padding-inline: 5%; }
 }
@@ -216,10 +216,10 @@ body.home #main-content { background: var(--owc-paper); }
 
 /* Give the care introduction its own generous interval after the hero. */
 .owc-homepage .owc-care-intro { padding-block: clamp(72px, 7vw, 104px); row-gap: 48px; }
-#main-content .owc-care-story .owc-care-intro h2 { font-size: clamp(32px, 3vw, 42px) !important; }
+#main-content .owc-care-story .owc-care-intro :is(h2,:where(.owc-hp-h2)) { font-size: clamp(32px, 3vw, 42px) !important; }
 .owc-homepage .owc-care-services a { min-height: 170px; padding: 32px 26px; }
 .owc-homepage .owc-care-services a:first-child { background: transparent; border-left: 1px solid #d8cfd6; }
-.owc-homepage .owc-care-services strong { font-size: clamp(19px, 1.7vw, 24px); }
+.owc-homepage .owc-care-services :is(strong,:where(.owc-hp-strong)) { font-size: clamp(19px, 1.7vw, 24px); }
 .owc-homepage .owc-care-services small { margin-top: 18px; font-size: 13px; }
 .owc-homepage .owc-care-services a > span[aria-hidden] { top: 28px; right: 20px; }
 .owc-care-intro__stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding-top: 36px; border-top: 1px solid #d8cfd6; }
@@ -243,8 +243,8 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-homepage .owc-care-services a:first-child:hover,
 .owc-homepage .owc-care-services a:focus-visible { background: #e8dce5; }
 .owc-homepage .owc-care-services a,
-.owc-homepage .owc-care-services a:hover strong,
-.owc-homepage .owc-care-services a:focus-visible strong { text-decoration: none !important; }
+.owc-homepage .owc-care-services a:hover :is(strong,:where(.owc-hp-strong)),
+.owc-homepage .owc-care-services a:focus-visible :is(strong,:where(.owc-hp-strong)) { text-decoration: none !important; }
 
 /* Welcome copy sits with the service choices; practical details form one quiet row. */
 .owc-homepage .owc-care-intro__welcome { max-width: 76ch; margin: 0 0 28px; font-size: 15px; line-height: 1.75; }
@@ -263,14 +263,14 @@ body.home #main-content { background: var(--owc-paper); }
 /* The introduction reads as one composition, rather than stacked data strips. */
 .owc-homepage .owc-care-intro { grid-template-columns: 1fr 1fr; column-gap: 80px; row-gap: 40px; padding-block: 76px; align-items: start; }
 .owc-homepage .owc-care-intro__lead { display: block; }
-#main-content .owc-care-story .owc-care-intro h2 { font-size: clamp(38px, 3.8vw, 54px) !important; margin-bottom: 22px; max-width: 17ch; }
+#main-content .owc-care-story .owc-care-intro :is(h2,:where(.owc-hp-h2)) { font-size: clamp(38px, 3.8vw, 54px) !important; margin-bottom: 22px; max-width: 17ch; }
 .owc-homepage .owc-care-intro__welcome { align-self: center; max-width: 54ch; margin: 0; font-size: 17px; line-height: 1.8; }
 .owc-homepage .owc-care-intro__options { grid-column: 1 / -1; }
 .owc-homepage .owc-care-services { grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .owc-homepage .owc-care-services a,
 .owc-homepage .owc-care-services a:first-child { min-height: 146px; padding: 30px; background: #eee7ed; border: 0; }
 .owc-homepage .owc-care-services a > span[aria-hidden] { top: 27px; right: 28px; }
-.owc-homepage .owc-care-services strong { padding-right: 24px; font-size: 23px; }
+.owc-homepage .owc-care-services :is(strong,:where(.owc-hp-strong)) { padding-right: 24px; font-size: 23px; }
 .owc-homepage .owc-care-services small { margin-top: 16px; font-size: 14px; }
 .owc-homepage ul.owc-care-intro__highlights { grid-column: 1; align-self: center; grid-template-columns: 1fr 1fr; gap: 14px 20px; border: 0; padding: 0 !important; }
 .owc-homepage .owc-care-intro__highlights li,
@@ -281,14 +281,14 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-homepage .owc-care-intro__stats dt { font-size: 12px; font-weight: 400; }
 @media (max-width: 1000px) {
  .owc-homepage .owc-care-intro { column-gap: 40px; }
- .owc-homepage .owc-care-services strong { font-size: 20px; }
+ .owc-homepage .owc-care-services :is(strong,:where(.owc-hp-strong)) { font-size: 20px; }
  .owc-homepage .owc-care-services a { padding: 26px 22px; }
  .owc-homepage .owc-care-services a > span[aria-hidden] { right: 20px; top: 23px; }
  .owc-homepage .owc-care-intro__welcome { font-size: 15px; }
 }
 @media (max-width: 767px) {
  .owc-homepage .owc-care-intro { grid-template-columns: 1fr; padding-block: 48px; gap: 28px; }
- #main-content .owc-care-story .owc-care-intro h2 { font-size: 38px !important; margin-bottom: 16px; }
+ #main-content .owc-care-story .owc-care-intro :is(h2,:where(.owc-hp-h2)) { font-size: 38px !important; margin-bottom: 16px; }
  .owc-homepage .owc-care-intro__welcome { font-size: 15px; }
  .owc-homepage .owc-care-services { grid-template-columns: 1fr; gap: 10px; }
  .owc-homepage .owc-care-services a,
@@ -312,7 +312,7 @@ body.home #main-content { background: var(--owc-paper); }
 
 /* Practical access details and experience belong to one trust panel. */
 .owc-homepage .owc-care-trust { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px 48px; padding: 30px 34px 34px; border: 1px solid #ded5dd; background: #fff; }
-#main-content .owc-homepage .owc-care-trust > h3 { grid-column: 1 / -1; margin: 0; padding: 0; color: #511439; font-family: var(--owc-font-body) !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.4; letter-spacing: 0; }
+#main-content .owc-homepage .owc-care-trust > :is(h3,:where(.owc-hp-h3)) { grid-column: 1 / -1; margin: 0; padding: 0; color: #511439; font-family: var(--owc-font-body) !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.4; letter-spacing: 0; }
 .owc-homepage .owc-care-trust .owc-care-intro__stats { padding: 0 0 0 30px; border-top: 0; border-left: 1px solid #ded5dd; }
 @media (max-width: 900px) {
  .owc-homepage .owc-care-trust { grid-template-columns: 1fr; padding: 26px; gap: 24px; }
@@ -333,10 +333,10 @@ body.home #main-content { background: var(--owc-paper); }
 .owc-homepage .owc-care-services small { margin-top: 9px; }
 .owc-homepage .owc-care-services a > span[aria-hidden] { top: 25px; }
 .owc-homepage .owc-care-services a.owc-care-services__browse { min-height: 72px; background: transparent; border: 1px solid #d8cfd6; padding-block: 22px; }
-.owc-homepage .owc-care-services a.owc-care-services__browse strong { font-size: 17px; font-weight: 600; }
+.owc-homepage .owc-care-services a.owc-care-services__browse :is(strong,:where(.owc-hp-strong)) { font-size: 17px; font-weight: 600; }
 .owc-homepage .owc-care-services a.owc-care-services__browse > span[aria-hidden] { top: 19px; }
 .owc-homepage .owc-care-trust { grid-column: 2; grid-template-columns: 1fr; align-content: space-between; align-self: stretch; gap: 28px; padding: 32px 36px; }
-#main-content .owc-homepage .owc-care-trust > h3 { grid-column: 1; font-size: 20px !important; }
+#main-content .owc-homepage .owc-care-trust > :is(h3,:where(.owc-hp-h3)) { grid-column: 1; font-size: 20px !important; }
 .owc-homepage .owc-care-trust ul.owc-care-intro__highlights { grid-column: 1; grid-template-columns: 1fr; gap: 17px; }
 .owc-homepage .owc-care-trust .owc-care-intro__highlights li { font-size: 14px; }
 .owc-homepage .owc-care-trust .owc-care-intro__stats { grid-column: 1; grid-template-columns: 1fr; gap: 0; border-left: 0; border-top: 1px solid #ded5dd; padding: 8px 0 0; }
@@ -386,7 +386,7 @@ body.home #main-content { background: var(--owc-paper); }
 /* Patient reviews: tighter spacing, aligned proof, and quieter quotation cards. */
 .owc-homepage .owc-hp-reviews { padding-block: 48px; border-top: 0; background: #f4f0f4; }
 .owc-hp-reviews .owc-hp-section-head { display: flex; align-items: center; gap: 28px; margin-bottom: 28px; }
-#main-content .owc-homepage .owc-hp-reviews h2 { font-size: clamp(32px, 3.2vw, 44px) !important; }
+#main-content .owc-homepage .owc-hp-reviews :is(h2,:where(.owc-hp-h2)) { font-size: clamp(32px, 3.2vw, 44px) !important; }
 .owc-hp-reviews .owc-hp-review-summary { display: flex; align-items: center; gap: 24px; padding: 0; border: 0; }
 .owc-hp-reviews .owc-grating { gap: 12px; }
 .owc-hp-reviews .owc-grating-score { font-size: 40px; }
@@ -492,7 +492,7 @@ body.home #main-content { background: var(--owc-paper); }
 /* Compact contact introduction and align its action with the heading. */
 .owc-homepage .owc-hp-contact { padding-block: 48px; }
 .owc-homepage .owc-hp-contact .owc-hp-section-head { align-items: center; margin-bottom: 28px; }
-#main-content .owc-homepage .owc-hp-contact h2 { font-size: clamp(32px, 3.2vw, 44px) !important; }
+#main-content .owc-homepage .owc-hp-contact :is(h2,:where(.owc-hp-h2)) { font-size: clamp(32px, 3.2vw, 44px) !important; }
 .owc-homepage .owc-hp-contact .owc-hp-section-head p { margin-top: 14px; }
 .owc-homepage .owc-hp-contact .owc-cform { padding: 0; }
 .owc-homepage .owc-hp-contact .owc-cform-form,
@@ -523,7 +523,7 @@ body.home #main-content { background: var(--owc-paper); }
 
 /* Trust panel: practical details above one clearly grouped row of figures. */
 .owc-homepage .owc-care-trust { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 24px; padding: 28px 30px; }
-#main-content .owc-homepage .owc-care-trust > h3 { font-family: var(--owc-font-display) !important; font-size: clamp(24px, 2.1vw, 30px) !important; line-height: 1.2; font-weight: 500 !important; }
+#main-content .owc-homepage .owc-care-trust > :is(h3,:where(.owc-hp-h3)) { font-family: var(--owc-font-display) !important; font-size: clamp(24px, 2.1vw, 30px) !important; line-height: 1.2; font-weight: 500 !important; }
 .owc-homepage .owc-care-trust ul.owc-care-intro__highlights { width: 100%; gap: 20px 18px; }
 .owc-homepage .owc-care-trust .owc-care-intro__stats { display: grid; grid-template-columns: .8fr .7fr 1.5fr; gap: 0; padding: 24px 0 0; margin: 0; border-top: 1px solid #cfc0cc; }
 .owc-homepage .owc-care-trust .owc-care-intro__stats > div { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; padding: 0 10px; gap: 10px; }
@@ -709,4 +709,44 @@ body.home #main-content { background: var(--owc-paper); }
 	.owc-hero .owc-hero-location--rating span.owc-hero-rating-score { font-size: 19px; }
 	.owc-hero .owc-hero-location--rating span.owc-hero-rating-stars { font-size: 13px; }
 	.owc-hero .owc-hero-location--rating span.owc-hero-rating-count { font-size: 12px; }
+}
+
+/* ---- Editable heading levels ----
+   Each homepage heading's level (H2/H3/H4, or plain text) is a dropdown on its
+   Divi module, for SEO. The element keeps the look it was designed with, whatever
+   its level: owc-hp-h2 = styled as the original H2, owc-hp-h3 = as the original
+   H3, owc-hp-strong = the service link names (plain bold text originally). The
+   section rules above match these classes; the rules below undo the site-wide
+   heading styles (modern.css, Divi) a new level would otherwise bring along. */
+#main-content .owc-homepage p.owc-hp-h2 {
+	font-family: var(--owc-font-display) !important;
+	font-optical-sizing: auto;
+	font-variation-settings: "opsz" 32;
+	font-weight: 500 !important;
+}
+#main-content .owc-homepage :is(h3, h4).owc-hp-h2 { font-weight: 500 !important; }
+#main-content .owc-care-services .owc-hp-strong:is(h3, h4) {
+	margin: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	font-family: var(--owc-font-body) !important;
+	font-variation-settings: normal;
+	font-weight: 500 !important;
+	letter-spacing: -.02em;
+	text-wrap: wrap;
+}
+#main-content .owc-care-services .owc-care-services__primary .owc-hp-strong:is(h3, h4) { font-weight: 600 !important; }
+.owc-care-services :where(h3, h4).owc-hp-strong { color: inherit; }
+#main-content .owc-hp-questions summary > .owc-hp-q {
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font-family: inherit !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	font-variation-settings: inherit;
+	line-height: inherit !important;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-wrap: inherit;
 }

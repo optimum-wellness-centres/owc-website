@@ -27,7 +27,19 @@ function owc_home_intro_defaults() {
 		'fv_prepare'    => 'What to bring &amp; how to prepare',
 		'follow_text'   => 'Coming in for physiotherapy, massage or another service? Your visit will be tailored to the care you’re booking.',
 		'follow_link'   => 'We can help you choose',
+		// Heading levels (SEO), editable in the Divi module. 'p' = plain text, no heading.
+		'heading_tag'   => 'h2',
+		'care_tag'      => 'strong',
+		'trust_tag'     => 'h3',
+		'fv_tag'        => 'h2',
+		'step_tag'      => 'h3',
 	);
+}
+
+/** A heading level from the module, limited to $allowed; falls back to the default. */
+function owc_home_tag( $tag, $allowed, $default ) {
+	$tag = strtolower( trim( (string) $tag ) );
+	return in_array( $tag, $allowed, true ) ? $tag : $default;
 }
 
 function owc_home_intro_shortcode( $o = array() ) {
@@ -36,13 +48,19 @@ function owc_home_intro_shortcode( $o = array() ) {
 	$booking = 'https://booking.example.org/';
 	$images  = get_stylesheet_directory_uri() . '/images/first-visit/';
 	$care    = $o['care'];
+	$levels  = array( 'h2', 'h3', 'h4', 'p' );
+	$t_head  = owc_home_tag( $o['heading_tag'], $levels, 'h2' );
+	$t_care  = owc_home_tag( $o['care_tag'], array( 'strong', 'h3', 'h4' ), 'strong' );
+	$t_trust = owc_home_tag( $o['trust_tag'], $levels, 'h3' );
+	$t_fv    = owc_home_tag( $o['fv_tag'], $levels, 'h2' );
+	$t_step  = owc_home_tag( $o['step_tag'], array( 'h3', 'h4', 'strong' ), 'h3' );
 
 	ob_start();
 	?>
 	<div class="owc-care-story">
 		<section class="owc-care-intro" aria-labelledby="owc-intro-title">
 			<div class="owc-care-intro__lead">
-				<h2 id="owc-intro-title"><?php echo $k( $o['heading'] ); ?></h2>
+				<<?php echo $t_head; ?> id="owc-intro-title" class="owc-hp-h2"><?php echo $k( $o['heading'] ); ?></<?php echo $t_head; ?>>
 				<a class="owc-care-link" href="<?php echo esc_url( get_permalink( 12 ) ); ?>"><?php echo $k( $o['explore_label'] ); ?> <span aria-hidden="true">&rarr;</span></a>
 			</div>
 				<p class="owc-care-intro__welcome"><?php echo $k( $o['welcome'] ); ?></p>
@@ -50,7 +68,7 @@ function owc_home_intro_shortcode( $o = array() ) {
 				<nav class="owc-care-services" aria-label="Explore our services">
 					<?php foreach ( $care as $index => $service ) : ?>
 						<a href="<?php echo esc_url( $service[0] ); ?>"<?php echo 0 === $index ? ' class="owc-care-services__primary"' : ''; ?>>
-							<span><strong><?php echo esc_html( $service[1] ); ?></strong><small><?php echo esc_html( $service[2] ); ?></small></span>
+							<span><<?php echo $t_care; ?> class="owc-hp-strong"><?php echo esc_html( $service[1] ); ?></<?php echo $t_care; ?>><small><?php echo esc_html( $service[2] ); ?></small></span>
 							<span aria-hidden="true">&rarr;</span>
 						</a>
 					<?php endforeach; ?>
@@ -58,7 +76,7 @@ function owc_home_intro_shortcode( $o = array() ) {
 				</nav>
 			</div>
 			<section class="owc-care-trust" aria-labelledby="owc-care-trust-title">
-				<h3 id="owc-care-trust-title"><?php echo $k( $o['trust_title'] ); ?></h3>
+				<<?php echo $t_trust; ?> id="owc-care-trust-title" class="owc-hp-h3"><?php echo $k( $o['trust_title'] ); ?></<?php echo $t_trust; ?>>
 			<ul class="owc-care-intro__highlights" aria-label="Access to care"><?php foreach ( $o['highlights'] as $h ) : ?>
 				<li><?php echo $k( $h ); ?></li>
 			<?php endforeach; ?>
@@ -80,10 +98,10 @@ function owc_home_intro_shortcode( $o = array() ) {
 			</figure>
 			<div class="owc-first-visit__content">
 				<p class="owc-first-visit__eyebrow"><?php echo $k( $o['fv_eyebrow'] ); ?></p>
-				<h2 id="owc-first-visit-title"><?php echo $k( $o['fv_title'] ); ?></h2>
+				<<?php echo $t_fv; ?> id="owc-first-visit-title" class="owc-hp-h2"><?php echo $k( $o['fv_title'] ); ?></<?php echo $t_fv; ?>>
 				<p class="owc-first-visit__lede"><?php echo $k( $o['fv_lede'] ); ?></p>
 				<ol class="owc-first-visit__steps">
-					<?php foreach ( $o['fv_steps'] as $step ) : ?><li><h3><?php echo $k( $step[0] ); ?></h3><p><?php echo $k( $step[1] ); ?></p></li>
+					<?php foreach ( $o['fv_steps'] as $step ) : ?><li><<?php echo $t_step; ?> class="owc-hp-h3"><?php echo $k( $step[0] ); ?></<?php echo $t_step; ?>><p><?php echo $k( $step[1] ); ?></p></li>
 					<?php endforeach; ?>
 				</ol>
 				<a class="owc-first-visit__prepare" href="<?php echo esc_url( get_permalink( 39 ) ); ?>"><?php echo $k( $o['fv_prepare'] ); ?> <span aria-hidden="true">&rarr;</span></a>
