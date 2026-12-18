@@ -126,7 +126,7 @@ function owc_services_override_photo_url( $spec ) {
 function owc_services_tile_image( $page_id ) {
 	$overrides = owc_services_tile_photo_overrides();
 	if ( isset( $overrides[ $page_id ] ) ) {
-		return '<img src="' . esc_url( owc_services_override_photo_url( $overrides[ $page_id ][0] ) ) . '" alt="' . esc_attr( $overrides[ $page_id ][1] ) . '" loading="lazy" decoding="async">';
+		return '<img data-owc-alt-brand src="' . esc_url( owc_services_override_photo_url( $overrides[ $page_id ][0] ) ) . '" alt="' . esc_attr( $overrides[ $page_id ][1] ) . '" loading="lazy" decoding="async">';
 	}
 
 	if ( has_post_thumbnail( $page_id ) ) {

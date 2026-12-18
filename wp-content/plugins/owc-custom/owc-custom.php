@@ -30,6 +30,7 @@ require_once __DIR__ . '/includes/homepage.php';
 require_once __DIR__ . '/includes/blogs-page.php';
 require_once __DIR__ . '/includes/services-page.php';
 require_once __DIR__ . '/includes/seo-cleanup.php';
+require_once __DIR__ . '/includes/alt-brand.php';
 require_once __DIR__ . '/includes/yoast-rendered-analysis.php';
 require_once __DIR__ . '/includes/faq-schema.php';
 require_once __DIR__ . '/includes/about-page.php';

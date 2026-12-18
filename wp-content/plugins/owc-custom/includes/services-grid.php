@@ -43,7 +43,7 @@ function owc_services_grid_shortcode( $atts ) {
 	$tiles = '';
 	foreach ( owc_services_grid_tiles() as $t ) {
 		$tiles .= '<a class="owc-svc-tile" href="' . esc_url( home_url( $t[1] ) ) . '">'
-			. '<span class="owc-svc-photo"><img src="' . esc_url( $t[2] ) . '" alt="' . esc_attr( $t[3] ) . '" loading="lazy" decoding="async"></span>'
+			. '<span class="owc-svc-photo"><img data-owc-alt-brand src="' . esc_url( $t[2] ) . '" alt="' . esc_attr( $t[3] ) . '" loading="lazy" decoding="async"></span>'
 			. '<span class="owc-svc-title">' . esc_html( strtoupper( $t[0] ) ) . '<span class="owc-svc-arrow" aria-hidden="true"></span></span>'
 			. '</a>';
 	}

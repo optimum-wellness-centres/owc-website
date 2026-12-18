@@ -247,7 +247,7 @@ add_filter(
 				if ( $id && ( $src = wp_get_attachment_image_src( $id, 'full' ) ) ) {
 					$small = wp_get_attachment_image_src( $id, 'et-pb-image--responsive--phone' );
 					$srcset = esc_url( $src[0] ) . ' ' . (int) $src[1] . 'w' . ( $small && $small[0] !== $src[0] ? ', ' . esc_url( $small[0] ) . ' ' . (int) $small[1] . 'w' : '' );
-					$photo  = '<div class="owc-directory-photo"><img loading="lazy" decoding="async" width="' . (int) $src[1] . '" height="' . (int) $src[2] . '" src="' . esc_url( $src[0] ) . '" alt="" srcset="' . $srcset . '" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) ' . (int) $src[1] . 'px, 100vw" class="wp-image-' . $id . '"></div>';
+					$photo  = '<div class="owc-directory-photo"><img loading="lazy" decoding="async" width="' . (int) $src[1] . '" height="' . (int) $src[2] . '" src="' . esc_url( $src[0] ) . '" alt="' . esc_attr( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) ) . '" srcset="' . $srcset . '" sizes="(min-width: 0px) and (max-width: 480px) 480px, (min-width: 481px) ' . (int) $src[1] . 'px, 100vw" class="wp-image-' . $id . '"></div>';
 				}
 				$g_html = '';
 				$i      = 0;

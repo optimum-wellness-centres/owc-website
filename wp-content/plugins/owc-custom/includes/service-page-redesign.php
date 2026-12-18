@@ -314,7 +314,7 @@ function owc_svc_html_cards() {
 	$out = '<section class="owc-svc-next"><div class="owc-svc-wrap"><' . owc_svc_tag( 'next_tag' ) . ' class="owc-svc-next__title">' . esc_html( owc_svc_t( 'next_title' ) ) . '</' . owc_svc_tag( 'next_tag' ) . '><div class="owc-svc-next__grid">';
 	foreach ( $cards as $c ) {
 		$media = $c[4]
-			? '<img src="' . esc_url( $c[4] ) . '" alt="' . esc_attr( $c[5] ) . '" loading="lazy" decoding="async" style="object-position:' . esc_attr( $c[6] ) . '">'
+			? '<img data-owc-alt-brand src="' . esc_url( $c[4] ) . '" alt="' . esc_attr( $c[5] ) . '" loading="lazy" decoding="async" style="object-position:' . esc_attr( $c[6] ) . '">'
 			: '';
 		$out .= '<a class="owc-svc-next__card" href="' . esc_url( $c[2] ) . '">'
 			. '<span class="owc-svc-next__media">' . $media . '</span>'

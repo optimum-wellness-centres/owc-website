@@ -15,13 +15,17 @@ defined( 'ABSPATH' ) || exit;
  * Attributes: posts — how many to show (default 3).
  */
 function owc_blog_card_image( $post_id ) {
+	// Alt: the image's own alt text (Media Library), else the post title, as the
+	// old site's blog module did (SEO review, Dec 2026).
+	$title = trim( wp_strip_all_tags( get_the_title( $post_id ) ) );
 	if ( has_post_thumbnail( $post_id ) ) {
-		return get_the_post_thumbnail( $post_id, 'large', array( 'loading' => 'lazy', 'alt' => '' ) );
+		$alt = trim( (string) get_post_meta( get_post_thumbnail_id( $post_id ), '_wp_attachment_image_alt', true ) );
+		return get_the_post_thumbnail( $post_id, 'large', array( 'loading' => 'lazy', 'alt' => '' !== $alt ? $alt : $title ) );
 	}
 
 	// Same fallback Divi's own blog module used: the first image in the post.
 	if ( preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', (string) get_post_field( 'post_content', $post_id ), $m ) ) {
-		return '<img src="' . esc_url( $m[1] ) . '" alt="" loading="lazy">';
+		return '<img src="' . esc_url( $m[1] ) . '" alt="' . esc_attr( $title ) . '" loading="lazy">';
 	}
 
 	return '';
