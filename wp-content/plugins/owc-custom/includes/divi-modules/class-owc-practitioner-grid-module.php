@@ -62,6 +62,7 @@ class OWC_Practitioner_Grid_Module extends ET_Builder_Module {
 		}
 
 		$booking_url = get_post_meta( $page_id, 'owc_location_booking_url', true );
+		$clinic_name = get_the_title( $page_id );
 
 		ob_start();
 		?>
@@ -80,6 +81,16 @@ class OWC_Practitioner_Grid_Module extends ET_Builder_Module {
 				$title_text     = trim( implode( ', ', $role_names ) . ( $credentials ? ' — ' . $credentials : '' ), ' —' );
 				$panel_id        = 'owc-practitioner-panel-' . $practitioner->ID;
 
+				// Describe this clinic's listing even when the practitioner works at several clinics.
+				// The shared alt-brand filter appends the organization once for either image source.
+				$card_alt = get_the_title( $practitioner );
+				if ( $role_names ) {
+					$card_alt .= ', ' . implode( ', ', array_unique( $role_names ) );
+				}
+				if ( $clinic_name ) {
+					$card_alt .= ' at ' . $clinic_name;
+				}
+
 				$modality_items = array();
 				if ( $modalities ) {
 					// Source text is comma-separated natural-language prose (e.g.
@@ -96,7 +107,7 @@ class OWC_Practitioner_Grid_Module extends ET_Builder_Module {
 					) );
 				}
 				?>
-				<button type="button" class="owc-practitioner-tile-trigger" data-owc-panel="<?php echo esc_attr( $panel_id ); ?>" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">
+				<button type="button" class="owc-practitioner-tile-trigger" data-owc-panel="<?php echo esc_attr( $panel_id ); ?>" aria-labelledby="<?php echo esc_attr( $panel_id ); ?>-label" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">
 					<span class="owc-practitioner-photo">
 						<?php
 						// Pre-cropped card photo (3:4, same chest-up framing for everyone):
@@ -110,7 +121,7 @@ class OWC_Practitioner_Grid_Module extends ET_Builder_Module {
 							<?php
 							$card_size = getimagesize( $card_path );
 							echo '<img src="' . esc_url( get_stylesheet_directory_uri() . $card_rel . '?ver=' . filemtime( $card_path ) ) . '"'
-								. ' alt="' . esc_attr( get_the_title( $practitioner ) ) . '"'
+								. ' alt="' . esc_attr( $card_alt ) . '"'
 								. ( $card_size ? ' width="' . (int) $card_size[0] . '" height="' . (int) $card_size[1] . '"' : '' )
 								. ' loading="lazy" decoding="async">';
 							?>
@@ -128,14 +139,18 @@ class OWC_Practitioner_Grid_Module extends ET_Builder_Module {
 							echo get_the_post_thumbnail(
 								$practitioner->ID,
 								'large',
-								array( 'sizes' => '(min-width: 981px) 25vw, (min-width: 640px) 33vw, 50vw' )
+								array(
+									'alt'                => $card_alt,
+									'data-owc-alt-brand' => '1',
+									'sizes'              => '(min-width: 981px) 25vw, (min-width: 640px) 33vw, 50vw',
+								)
 							);
 							?>
 						<?php else : ?>
 							<span class="owc-practitioner-photo-placeholder" aria-hidden="true"></span>
 						<?php endif; ?>
 					</span>
-					<span class="owc-practitioner-overlay">
+					<span class="owc-practitioner-overlay" id="<?php echo esc_attr( $panel_id ); ?>-label">
 						<span class="owc-practitioner-name"><?php echo esc_html( get_the_title( $practitioner ) ); ?></span>
 						<?php if ( $title_text ) : ?>
 							<span class="owc-practitioner-title"><?php echo esc_html( $title_text ); ?></span>

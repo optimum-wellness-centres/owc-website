@@ -74,7 +74,12 @@ function owc_contact_form_defaults() {
 function owc_contact_form_details_html( $full = false, $o = array() ) {
 	$o = array_merge( owc_contact_form_defaults(), array_filter( (array) $o, static fn( $x ) => '' !== $x && array() !== $x ) );
 
-	$badge = '<img class="owc-cform-award" src="' . esc_url( $o['award_src'] ) . '" '
+	// Divi can retain an HTTP image URL saved before HTTPS was enabled.
+	$award_src = $o['award_src'];
+	if ( is_ssl() || 'https' === wp_parse_url( home_url(), PHP_URL_SCHEME ) ) {
+		$award_src = set_url_scheme( $award_src, 'https' );
+	}
+	$badge = '<img class="owc-cform-award" src="' . esc_url( $award_src ) . '" '
 		. 'alt="' . $o['award_alt'] . '" loading="lazy">';
 
 	$details = '';
