@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a clinic | Optimum Wellness Centres</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf8;color:#192849;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{background:white;border-bottom:1px solid #dfdfdf}header>div,main{max-width:1180px;margin:auto;padding:0 36px}header>div,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header>div{height:88px}header img{width:142px}header small{color:#635c68;font-size:14px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 47px/1.1 Georgia,serif;letter-spacing:-1.2px}h2{font-size:37px;margin-bottom:12px}
+h3,.region{font-size:12px;letter-spacing:1.55px;color:#770e46;text-transform:uppercase;font-weight:650}
+.toolbar{margin:36px 0 30px}.toolbar label{display:flex;align-items:center;gap:12px;font-size:14px}button,select{font:inherit;color:inherit;cursor:pointer}
+select{padding:10px 36px 10px 14px;border:1px solid #c1bfbe;border-radius:5px;background:#fff}
+.grid{display:grid;grid-template-columns:31% 1fr;border-top:1px solid #cfcfce;padding-top:22px;gap:32px}
+nav button{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;border:none;border-bottom:1px solid #d4d7db;text-align:left;padding:13px 17px;font-size:18px;font-weight:600}
+nav button small{display:block;font-size:14px;margin-top:2px;font-weight:400;opacity:.85}
+nav button:after{content:'›';font-size:26px;font-weight:400}
+nav button:hover{background:#f3e9ec}nav button[aria-pressed=true]{background:#661035;border-radius:5px;color:white}
+#detail{display:grid;grid-template-columns:53% auto;gap:30px;align-items:start}
+figure{padding:0;margin:0}figure img{width:100%;height:345px;display:block;object-fit:cover;border-radius:6px}
+figcaption{margin-top:15px;font-size:14px;color:#545f71}.region{margin:4px 0 9px}
+h3{margin-top:23px;border-top:1px solid #d3d2d1;padding-top:14px}#services{margin-top:6px;font-size:16px}
+dl{margin:6px 0 0}dl div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px}dd{margin:0;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #26778a;outline-offset:3px}
+@media(max-width:1010px){.grid{grid-template-columns:25% 1fr;gap:20px}#detail{grid-template-columns:45% auto;gap:15px}figure img{height:275px}}
+@media(max-width:830px){main,header>div{padding:0 18px}header>div{height:70px}header img{width:106px}header small{font-size:12px;max-width:45%}.toolbar{margin:24px 0 16px;flex-wrap:wrap}.grid,#detail{display:block}h1{font-size:38px}nav{display:flex;overflow-x:auto;gap:6px;margin-bottom:20px}nav button{min-width:max-content;gap:15px;font-size:16px}figure img{height:240px}.region{margin-top:20px}dl{margin-bottom:26px}}
+</style>
+<header><div><img src="photos/owc.jpg" alt="Optimum Wellness Centres"><small>Directory demo &nbsp; / &nbsp; Sample hours and services</small></div></header>
+<main>
+<div class="toolbar"><h1>Find a clinic</h1><label>Service <select id="service"><option value="">All services</option></select></label></div>
+<div class="grid"><nav aria-label="Matching clinics"></nav>
+<section id="detail" aria-live="polite">
+<figure><img id="photo" alt=""><figcaption>Clinic entrance</figcaption></figure>
+<div><p class="region"></p><h2></h2><h3>Services</h3><p id="services"></p><h3>Sample hours</h3><dl></dl></div>
+</section></div>
+</main>
+<script src="clinics.js"></script>
+<script>
+const el=s=>document.querySelector(s), service=el('#service');
+for (const name of [...new Set(clinics.flatMap(c=>c.services))].sort()) service.add(new Option(name,name));
+function node(t,value){const n=document.createElement(t);n.textContent=value;return n}
+function select(c){
+ for(const button of document.querySelectorAll('nav button'))button.setAttribute('aria-pressed',button.dataset.name===c.name);
+ el('h2').textContent=c.name;el('.region').textContent=c.region;
+ el('#photo').src='photos/'+c.image+'.jpg';el('#photo').alt=c.name+' clinic exterior';
+ el('figcaption').textContent='Optimum Wellness Centres  /  '+c.name;
+ el('#services').textContent=c.services.join('  ·  ');
+ el('dl').replaceChildren(...c.hours.map(day=>{const row=document.createElement('div');row.append(node('dt',day.label),node('dd',day.text));return row}));
+ el('dl').previousElementSibling.hidden=!c.hours.length;
+}
+function filter(){
+ const matches=clinics.filter(c=>!service.value||c.services.includes(service.value));
+ el('nav').replaceChildren(...matches.map(c=>{
+ const b=document.createElement('button'),span=node('span',c.name);
+ b.dataset.name=c.name;span.append(node('small',c.region));b.append(span);b.onclick=()=>select(c);return b}));
+ select(matches[0]);
+}
+service.onchange=filter;filter();
+</script>
+</html>
